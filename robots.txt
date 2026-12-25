@@ -1,4 +1,2 @@
 User-agent: *
 Allow: /
-Disallow: /folifly/demo/
-Sitemap: https://progetti.aigenerated.it/sitemap.xml
