@@ -69,7 +69,8 @@ h1 b.on{color:#fff;text-shadow:0 0 .08em #d7ffe4,0 0 .35em #35e07a;transition-du
 /* la cornice sta dentro il campo; il bordo trasparente si vede solo con i colori ad alto contrasto del sistema */
 #idea:focus-visible{outline:2px solid transparent}
 .campo:focus-within{box-shadow:inset 2px 0 #35e07a,inset -2px 0 #35e07a,inset 0 2px #35e07a}
-.bot{grid-area:b;min-width:165px;min-height:52px;padding:0 12px;background:#35e07a;color:#050807;font-size:17px;white-space:nowrap}
+/* largo quanto la scritta più lunga: quando diventa «Copiato» non si stringe */
+.bot{grid-area:b;min-width:calc(15ch + 26px);min-height:52px;padding:0 12px;background:#35e07a;color:#050807;font-size:17px;white-space:nowrap}
 .bot:hover{background:#6cf0a0}
 .bot.fatta,.bot.fatta:hover{background:#d7ffe4}
 .mis{grid-area:m;display:flex;align-items:center;gap:10px;height:24px;overflow:hidden;font-size:13px;color:#9cc4ad}
@@ -78,14 +79,12 @@ h1 b.on{color:#fff;text-shadow:0 0 .08em #d7ffe4,0 0 .35em #35e07a;transition-du
 #scia b.on{color:#35e07a}
 #conta{white-space:nowrap}
 #conta:empty{display:none}
-.riga-esito{margin-top:6px;font-size:14px;line-height:1.45;color:#9ff0bd;text-wrap:balance}
+.riga-esito{margin-top:4px;font-size:14px;line-height:1.45;color:#9ff0bd;text-wrap:balance}
 #detta{min-height:2.9em}
 #detta.viva,#mail{color:#fff}
-#dove{margin-top:2px;font-size:clamp(14px,3.9vw,16px)}
-#copia{min-width:7.5ch;min-height:36px;padding:0 4px;font-size:inherit;line-height:inherit;color:#9ff0bd;text-decoration:underline;text-underline-offset:3px}
-.ind{white-space:nowrap}
+#dove{margin-top:4px;font-size:clamp(15px,4.4vw,17px)}
 #mail{user-select:all;-webkit-user-select:all}
-#nati{margin-top:12px;font-size:13px;line-height:1.3;color:#9cc4ad}
+#nati{margin-top:4px;font-size:13px;line-height:1.3;color:#9cc4ad}
 #nati .et{display:block}
 #nati>span:last-child{display:flex;justify-content:center;flex-wrap:nowrap;gap:0 clamp(16px,3vw,32px)}
 .nato{pointer-events:auto;display:inline-flex;align-items:center;min-height:36px;font-size:clamp(13px,3.6vw,16px);line-height:1.2;text-decoration:none;white-space:nowrap}
@@ -120,6 +119,8 @@ footer{padding:0 clamp(20px,4.4vw,56px) calc(10px + env(safe-area-inset-bottom))
 .fine .nati{display:none!important}
 #info{min-height:32px;padding:0 6px;font-size:inherit;color:#d7ffe4;text-decoration:underline;text-underline-offset:3px}
 .corta span{white-space:nowrap}
+/* a computer i dati aziendali stanno tutti in vista; sotto, sono in «Info» */
+@media (max-width:1099px){.corta .esteso{display:none}}
 .corta{display:flex;justify-content:space-between;align-items:center;gap:0 10px;min-height:36px;border-top:1px solid rgba(156,196,173,.28)}
 .corta button{min-height:32px;padding:0 6px;font-size:inherit;color:#d7ffe4;text-decoration:underline;text-underline-offset:3px}
 #piede{display:none;position:absolute;left:0;right:0;bottom:100%;padding:12px clamp(20px,4.4vw,56px) 14px;background:#050807;border-top:1px solid #35e07a;text-align:center;z-index:3}
@@ -147,7 +148,7 @@ nav li button:focus-visible{outline-offset:-3px}
 .tast #motto,.tast #nati,.tast #dopo,.tast footer{display:none!important}
 .tast #scrivi{margin-top:7px}
 /* orizzontale basso: il finale sta nella colonna di destra */
-@media (max-height:480px) and (min-width:560px){.fine #frase{min-height:0;font-size:17px;line-height:1.25;margin-top:0}.fine main{padding-bottom:4px}#scrivi{margin-top:4px}.ctx{font-size:13px;margin-bottom:3px}#idea,#eco{min-height:48px;max-height:88px;font-size:16px;line-height:20px;padding:4px 8px}.bot{min-width:112px;min-height:40px;padding:0 4px;font-size:14px}.mis{height:18px;font-size:12px}.riga-esito{margin-top:2px;font-size:12px;line-height:1.35}#dove{margin-top:0;font-size:13px}#copia{min-height:24px}.troppo .ctx{display:none}#nati{margin-top:0}#nati .et{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#nati .nato{min-height:26px}#dopo{justify-content:center;gap:0 12px;align-self:flex-end}#nati,#scrivi{align-self:flex-end}}
+@media (max-height:480px) and (min-width:560px){.fine #frase{min-height:0;font-size:17px;line-height:1.25;margin-top:0}.fine main{padding-bottom:4px}#scrivi{margin-top:4px}.ctx{font-size:13px;margin-bottom:3px}#idea,#eco{min-height:48px;max-height:88px;font-size:16px;line-height:20px;padding:4px 8px}.bot{min-width:calc(15ch + 10px);min-height:40px;padding:0 4px;font-size:14px}.mis{height:18px;font-size:12px}.riga-esito{margin-top:2px;font-size:12px;line-height:1.35}#dove{margin-top:0;font-size:13px}.troppo .ctx{display:none}#nati{margin-top:0}#nati .et{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#nati .nato{min-height:26px}#dopo{justify-content:center;gap:0 12px;align-self:flex-end}#nati,#scrivi{align-self:flex-end}}
 @media (max-height:380px) and (min-width:560px){.fine #frase{font-size:16px}.bot{min-height:34px}#idea,#eco{max-height:68px}.ctx{display:none}.nato{min-height:24px}#dopo button{min-height:24px;font-size:11.5px}#motto{display:none}header{min-height:0}}
 @media (max-height:340px) and (min-width:560px){.mis{display:none}#idea,#eco{max-height:48px}}
 /* iPhone con le barre del browser aperte: domanda su una riga, il pesce cresce */
@@ -157,23 +158,26 @@ nav li button:focus-visible{outline-offset:-3px}
 @media (max-width:350px) and (max-height:620px){.fine #frase{font-size:14px}.ctx{font-size:12px}}
 @media (max-width:559px) and (max-height:540px){.ctx{display:none}.fine #frase{margin-bottom:6px}}
 /* telefono piccolo, anche di lato: l'indirizzo resta su una riga */
-@media (max-width:350px),(max-width:599px) and (max-height:480px){#dove{font-size:12.5px;white-space:nowrap}#copia{min-width:7ch;padding:0}}
-@media (min-width:560px) and (max-width:599px) and (max-height:480px){#dove{margin-left:-14px;margin-right:-14px}}
+@media (max-width:350px),(max-width:599px) and (max-height:480px){#dove{font-size:14px;white-space:nowrap}}
 /* telefono: piede più fitto */
 @media (max-width:599px),(max-height:480px){
 footer{padding-bottom:calc(2px + env(safe-area-inset-bottom))!important}
-.corta{font-size:11px;line-height:1.3}
+.corta{gap:0 4px;font-size:11px;line-height:1.3}
 .corta button{padding:0 3px}
 #piede{padding:14px 20px 16px;font-size:13px;line-height:1.6}
 #piede .dati{font-size:13px;justify-content:center;gap:0 14px}
+@media (max-width:480px){#piede .dati{flex-direction:column}}
 #piede .nati,#piede .fatto{display:block!important;font-size:13px;margin:0;padding-top:6px}
 nav{padding-bottom:6px}
 }
+@media (min-width:351px) and (max-width:374px){.corta{gap:0 3px;font-size:10.5px}.corta a{padding-left:2px;padding-right:2px}.corta button{padding:0 1px}}
 @media (max-width:599px){main{padding-bottom:6px}}
-@media (max-width:559px){.ctx{font-size:15px;margin-bottom:10px}.blocco{grid-template:"c" auto "m" auto "b" auto/minmax(0,1fr);gap:0}#idea,#eco{font-size:16px;line-height:24px;min-height:58px;max-height:104px;padding:4px 8px}.bot{min-height:48px;font-size:16px;margin-top:8px}.mis+.bot{margin-top:6px}.riga-esito{font-size:13px}#nati{margin-top:10px}}
-@media (max-width:350px){#scia{font-size:9.5px}#conta{font-size:12px}.ctx{font-size:13px;margin-bottom:6px}#idea,#eco{min-height:52px;line-height:22px}.bot{min-height:44px;margin-top:5px}.riga-esito{margin-top:4px;font-size:12px}#nati{margin-top:4px}.troppo~#nati{display:none}.bassa #idea,.bassa #eco{max-height:74px}}
+@media (max-width:559px){.ctx{font-size:15px;margin-bottom:10px}.blocco{grid-template:"c" auto "m" auto "b" auto/minmax(0,1fr);gap:0}#idea,#eco{font-size:16px;line-height:24px;min-height:58px;max-height:104px;padding:4px 8px}.bot{min-height:48px;font-size:16px;margin-top:8px}.mis+.bot{margin-top:6px}.riga-esito{font-size:13px}#dove{margin-top:12px;font-size:clamp(15px,4.4vw,17px)}#nati{margin-top:0}}
+@media (max-width:350px){#scia{font-size:9.5px}#conta{font-size:12px}.ctx{font-size:13px;margin-bottom:6px}#idea,#eco{min-height:52px;line-height:22px}.bot{min-height:44px;margin-top:5px}.riga-esito{margin-top:4px;font-size:12px}#dove{margin-top:8px;font-size:14px}#nati{margin-top:4px}.troppo~#nati{display:none}.bassa #idea,.bassa #eco{max-height:74px}}
 @media (min-width:760px) and (min-height:481px){.ctx{margin-left:-40px;margin-right:-40px}}
 @media (min-width:821px) and (min-height:481px){#detta{margin-left:-64px;margin-right:-64px;min-height:1.45em}}
+/* dove c'è spazio, il messaggio dopo la copia non tocca «I miei progetti» */
+@media (min-height:760px){#nati{margin-top:10px}}
 /* tastiera aperta: .bassa = resta poco spazio. Lo misura la pagina, perché le misure dello stile non vedono la tastiera */
 .tast .ctx{font-size:13px;margin-bottom:6px}
 .bassa #frase,.bassa .ctx{display:none}
@@ -202,10 +206,10 @@ nav{padding-bottom:6px}
 <div class="blocco" id="riga">
 <div class="campo"><div id="eco" aria-hidden="true"></div><textarea id="idea" rows="1" autocomplete="off" enterkeyhint="done" aria-label="Your idea, in one sentence" aria-describedby="ctx detta" placeholder="your idea"></textarea></div>
 <div class="mis" aria-hidden="true"><span id="scia"></span><span id="conta"></span></div>
-<button class="bot" id="prendi" type="button">Copy idea</button>
+<button class="bot" id="prendi" type="button">Copy message</button>
 </div>
-<p class="riga-esito" id="detta">Your idea stays yours: this page doesn&#x27;t send it. Nothing confidential, please.</p>
-<p class="riga-esito" id="dove">Email it to <span class="ind"><span id="mail">info@vedeasy.com</span> <button type="button" id="copia" aria-label="Copy the address info@vedeasy.com">Copy</button></span></p>
+<p class="riga-esito" id="dove">Email it to <span id="mail">info@vedeasy.com</span></p>
+<p class="riga-esito" id="detta"></p>
 </div>
 <p id="nati" hidden><span class="et">My projects</span> <span><a class="nato" href="https://vedeasy.com" target="_blank" rel="noopener" aria-label="vedeasy.com, opens in a new tab">vedeasy.com</a><a class="nato" href="https://www.grattaparola.com" target="_blank" rel="noopener" aria-label="grattaparola.com, opens in a new tab">grattaparola.com</a></span></p>
 <p id="dopo" hidden><button type="button" id="rivedi">Watch it again</button></p>
@@ -217,12 +221,13 @@ nav{padding-bottom:6px}
 <div class="com"><button id="ind" type="button" aria-label="Previous step">&lt;</button><button id="p" type="button">Pause</button><button id="ava" type="button" aria-label="Next step">&gt;</button></div>
 </nav>
 <footer>
-<p class="corta"><span>VAT no. 03124310842</span><span>Made with AI</span><a href="privacy.html" target="_blank" rel="noopener">Privacy</a><button id="info" type="button" aria-expanded="false" aria-controls="piede">Info</button></p>
+<p class="corta"><span class="esteso">Vedeasy di Castronovo Giuseppe</span><span class="esteso">Via Aosta 4, 20155 Milan, Italy</span><span class="esteso">Tax code: CSTGPP76D15G273A</span><span>VAT no.: 03124310842</span><span>Made with AI</span><a href="privacy.html" target="_blank" rel="noopener">Privacy</a><button id="info" type="button" aria-expanded="false" aria-controls="piede">Info</button></p>
 <div id="piede">
 <address class="dati">
 <span>Vedeasy di Castronovo Giuseppe</span>
-<span>Via Aosta n. 4, 20155 Milan, Italy</span>
-<span>VAT no. 03124310842</span>
+<span>Via Aosta 4, 20155 Milan, Italy</span>
+<span>Tax code: CSTGPP76D15G273A</span>
+<span>VAT no.: 03124310842</span>
 <a href="mailto:info@vedeasy.com">info@vedeasy.com</a>
 </address>
 <p class="nati">My projects: <a href="https://vedeasy.com" target="_blank" rel="noopener">Vedeasy</a> and <a href="https://www.grattaparola.com" target="_blank" rel="noopener">Grattaparola</a></p>
@@ -235,7 +240,7 @@ nav{padding-bottom:6px}
    IDEE: n = una parola, a = anno, s = segno della scia, p = passi [frase, disegno o più disegni in fila, attesa in più].
    Protagonista: Giuseppe, in prima persona. Un passo solo se l'immagine cambia; circa due secondi l'uno; frasi fino a 38 caratteri.
    Regola: c'è un solo oggetto rosso ed è l'idea. Nasce punto, esce storta come sesto dito, finisce pesce. */
-var TX={"titolo":"Giuseppe Castronovo, my story with AI","descrizione":"Entrepreneur. With AI I take an idea all the way to a prototype you can try. Before AI, there was a food truck.","og_descrizione":"I can't code. With AI I get ideas out of the drawer. Here is how I got there.","og_locale":"en_US","sotto_nome":"I get ideas out of the drawer","storia":"Giuseppe Castronovo, my story with AI","chi":"Entrepreneur. With AI I take an idea all the way to a prototype you can try.","senza_js":"Turn on JavaScript to watch the animated story.","guarda":"Watch the story","nati":"My projects","e_":"and","nuova_scheda":"opens in a new tab","tappe":"Chapters","indietro":"Previous step","avanti":"Next step","pausa":"Pause","riprendi":"Resume","ricomincia":"Replay","ferma":"Stop the animation","riavvia":"Restart the animation","tutto":"The whole story","fatto":"Made with AI","fatto_lungo":"Text, drawings and page made with AI, guided and checked by a person.","info":"Info","chiudi":"Close","fino_a":"to","mese_lungo":"December","mese_breve":"Dec.","pioggia":["AIGENERATED","IDEA","TRY","HAND","RETRY","PAPER"],"alfabeto":"AIGENRTDPOVMSCYH01","contesto":"What it does and who it's for, in one sentence that fits the fish.","idea_label":"Your idea, in one sentence","idea_segnaposto":"your idea","ancora":"{n} left","vuoto":"The fish is empty. Write your idea.","mandamela":"Email it to","copia_idea":"Copy idea","copiata":"Copied","resta_tua":"Your idea stays yours: this page doesn't send it. Nothing confidential, please.","incolla":"Copied. Paste it into an email to me, or into your reply if I wrote to you first.","copia_idea_no":"It didn't copy. Your idea is already selected: copy it yourself.","sostituita":"Address copied in place of your idea. Paste it, then come back for the idea.","copia_no":"It didn't copy. The address is already selected: copy it yourself.","troppo_uno":"The fish is full: 1 character stays outside, but gets copied.","troppo":"The fish is full: {n} characters stay outside, but get copied.","copia":"Copy","copiato":"Copied","copia_aria":"Copy the address info@vedeasy.com","copiato_voce":"Address copied","rivedi":"Watch it again","torna":"Back to the story","piva":"VAT no.","via":"Via Aosta n. 4, 20155 Milan, Italy","privacy":"Privacy"},
+var TX={"titolo":"Giuseppe Castronovo, my story with AI","descrizione":"Entrepreneur. With AI I take an idea all the way to a prototype you can try. Before AI, there was a food truck.","og_descrizione":"I can't code. With AI I get ideas out of the drawer. Here is how I got there.","og_locale":"en_US","sotto_nome":"I get ideas out of the drawer","storia":"Giuseppe Castronovo, my story with AI","chi":"Entrepreneur. With AI I take an idea all the way to a prototype you can try.","senza_js":"Turn on JavaScript to watch the animated story.","guarda":"Watch the story","nati":"My projects","e_":"and","nuova_scheda":"opens in a new tab","tappe":"Chapters","indietro":"Previous step","avanti":"Next step","pausa":"Pause","riprendi":"Resume","ricomincia":"Replay","ferma":"Stop the animation","riavvia":"Restart the animation","tutto":"The whole story","fatto":"Made with AI","fatto_lungo":"Text, drawings and page made with AI, guided and checked by a person.","info":"Info","chiudi":"Close","fino_a":"to","mese_lungo":"December","mese_breve":"Dec.","pioggia":["AIGENERATED","IDEA","TRY","HAND","RETRY","PAPER"],"alfabeto":"AIGENRTDPOVMSCYH01","email":"info@vedeasy.com\n\nHi Giuseppe,\nI just watched your story with AI. Here's my idea:\n\n{idea}\n\nDo you think it could become something people can try?","contesto":"What it does and who it's for, in one sentence that fits the fish.","idea_label":"Your idea, in one sentence","idea_segnaposto":"your idea","ancora":"{n} left","vuoto":"The fish is empty. Write your idea.","mandamela":"Email it to","copia_idea":"Copy message","copiata":"Copied","incolla":"Copied. Paste it into a new email and move the address to the \"To\" field.","copia_idea_no":"It didn't copy. Your idea is selected: copy it and email it to me.","troppo_uno":"The fish is full: 1 character stays outside, but gets copied.","troppo":"The fish is full: {n} characters stay outside, but get copied.","rivedi":"Watch it again","torna":"Back to the story","cf":"Tax code:","piva":"VAT no.:","via":"Via Aosta 4, 20155 Milan, Italy","privacy":"Privacy"},
 IDEE=[{"n":"Before","a":"2015 > 2022","s":".","p":[["In 2015 I built a food truck network.",["punto","furgone"],0],["In 2020 I put lunch in smart lockers.",["locker"],200],["In 2022 I sold the startup.",["furgonevia"],0],["I have ideas, but I can't code.",["graffe"],300]]},{"n":"Mistake","a":"2023","s":":","p":[["In 2023 I asked AI for a hand.",["mano6"],0],["I got one. With six fingers.",["mano6r"],300],["Wrong. But it wasn't there before.",["ditofine"],400]]},{"n":"Trials","a":"2023 > 2025","s":"-","p":[["I kept trying, day after day.",["mano6r","mano5"],0],["Almost two years of it. No courses.",["giorni"],0],["I made images, voices, music.",["imm","onda","nota"],0],["Then a miniseries in six episodes.",["episodi"],0],["All that trying became a method.",["metodo"],300],["Tools change. The method stays.",["flusso","bussola"],300]]},{"n":"Words","a":"2025 > 2026","s":"=","p":[["I built a prototype just by talking.",["fumetto","prova"],0],["It felt like I had superpowers.",["potere"],300],["And I still can't code.",["graffe2"],200],["Over twenty AI assistants. I decide.",["squadra"],0]]},{"n":"Method","a":"2026","s":"+","p":[["My method, in agencies and companies.",["team","tavolo"],500],["Their ideas, stuck in a drawer.",["cassetto"],200],["They become things you can try.",["manoidea","premi"],0],["Then they go to the developers.",["passa"],0]]},{"n":"Idea","a":"December 2026","s":"*","p":[["What about an idea of my own?",["punto"],0],["AI can clone a voice.",["voce","voce2"],0],["How do I know it's really you?",["chi"],300],["On Tuesday I thought of an answer.",["difesa"],0],["It's paper. Scratch it, read a word.",["tessera"],300],["On Friday I filed to protect it.",["deposito"],0],["My rule: use AI",["griglia"],200],["to find where we still need",["cerca"],200],["something human.",["umano"],700]]},{"n":"Next","a":"now","s":"#","p":[["Where will it take me?",["punto"],0],["Ideas on screen. Ideas you can hold.",["prova","tocca"],300],["AI has changed the rules of the game.",["pedone","regina"],600],["For me, and for anyone with an idea.",["gente"],300],["Got an idea stuck in a drawer?",["aperto","libero"],1500]]}];
 var W='AIGENERATED',$=function(i){return document.getElementById(i)},cv=$('c'),g=cv.getContext('2d'),t=$('t'),r=$('r'),pb=$('p');
 var calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,ferma=calmo,dentro=false;
@@ -603,38 +608,36 @@ function parole(){
   su.forEach(function(k){g.fillStyle=k[3];g.fillText(k[0],k[1],k[2])})
 }
 /* ---------- IL FINALE: la pagina non spedisce niente, l'idea si copia e la si manda per email ---------- */
-var detto=0,copiata=false;
-/* una riga sola, sempre allo stesso posto: di norma dice che l'idea resta di chi scrive, dopo un tocco dice cosa è successo */
-function dico(q,voce){$('detta').textContent=q||TX.resta_tua;$('detta').classList.toggle('viva',!!q);
+var detto=0;
+/* una riga sola, sempre allo stesso posto: di norma è vuota, dopo un tocco dice cosa è successo */
+function dico(q,voce){$('detta').textContent=q;$('detta').classList.toggle('viva',!!q);
   /* svuotata e riscritta: così anche il secondo tocco uguale viene letto */
   if(voce){clearTimeout(detto);$('voce').textContent='';detto=setTimeout(function(){$('voce').textContent=voce},80)}}
 function scritta(b,q,torna){clearTimeout(b.t);b.textContent=q;b.classList.toggle('fatta',q!==torna);if(q!==torna)b.t=setTimeout(function(){scritta(b,torna,torna)},2500)}
-function riposo(){scritta($('prendi'),TX.copia_idea,TX.copia_idea);scritta($('copia'),TX.copia,TX.copia);conto()}
-/* prima la strada nuova; se manca o rifiuta (pagina senza https, browser dentro altre app) si seleziona il testo e si prova la vecchia */
-function copiaTesto(t,scegli,si,no){
-  function vecchia(){scegli();var ok=false;try{ok=document.execCommand('copy')}catch(e){}if(ok)si();else no()}
+function riposo(){scritta($('prendi'),TX.copia_idea,TX.copia_idea);conto()}
+/* prima la strada nuova; se manca o rifiuta (pagina senza https, browser dentro altre app) si passa da un campo fuori vista e si prova la vecchia */
+function copiaTesto(t,si,no){
+  function vecchia(){var prima=document.activeElement,x=document.createElement('textarea'),ok=false;
+    x.value=t;x.readOnly=true;x.setAttribute('aria-hidden','true');x.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px';
+    document.body.appendChild(x);x.focus({preventScroll:true});x.setSelectionRange(0,t.length);
+    try{ok=document.execCommand('copy')}catch(e){}
+    x.remove();if(prima&&prima.focus)prima.focus({preventScroll:true});if(ok)si();else no()}
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(si,vecchia);else vecchia()}
+/* negli appunti va l'email intera: indirizzo, saluto, idea, chiusura (parole in cantiere/lingue/) */
 function prendi(){
   var q=idea.value.trim();
   if(!q){dico(TX.vuoto,TX.vuoto);idea.focus({preventScroll:true});return}
-  copiaTesto(q,function(){idea.focus({preventScroll:true});idea.setSelectionRange(0,idea.value.length)},function(){
-    copiata=true;scritta($('copia'),TX.copia,TX.copia);scritta($('prendi'),TX.copiata,TX.copia_idea);dico(TX.incolla,TX.incolla+' info@vedeasy.com');if(!ferma)guizzo=performance.now();
+  copiaTesto(TX.email.replace('{idea}',function(){return q}),function(){
+    scritta($('prendi'),TX.copiata,TX.copia_idea);dico(TX.incolla,TX.incolla);if(!ferma)guizzo=performance.now();
     if(idea.selectionStart!==idea.selectionEnd)idea.setSelectionRange(idea.value.length,idea.value.length);
-    /* sul telefono la tastiera si chiude, così si vede dove mandarla */
+    /* sul telefono la tastiera si chiude, così si vede cosa fare adesso */
     if(document.activeElement===idea&&matchMedia('(pointer:coarse)').matches)$('prendi').focus({preventScroll:true})
-  },function(){dico(TX.copia_idea_no,TX.copia_idea_no)})
-}
-function prendiIndirizzo(){
-  copiaTesto('info@vedeasy.com',function(){var x=document.createRange();x.selectNodeContents($('mail'));var s=getSelection();s.removeAllRanges();s.addRange(x)},function(){
-    getSelection().removeAllRanges();scritta($('copia'),TX.copiato,TX.copia);scritta($('prendi'),TX.copia_idea,TX.copia_idea);
-    /* negli appunti sta una cosa sola: se prima c'era l'idea, va detto, anche al secondo tocco */
-    if(copiata){dico(TX.sostituita,TX.sostituita)}else dico('',TX.copiato_voce)
-  },function(){dico(TX.copia_no,TX.copia_no)})
+  },function(){scritta($('prendi'),TX.copia_idea,TX.copia_idea);idea.focus({preventScroll:true});idea.setSelectionRange(0,idea.value.length);dico(TX.copia_idea_no,TX.copia_idea_no)})
 }
 idea.addEventListener('input',function(){scritta($('prendi'),TX.copia_idea,TX.copia_idea);scrivo()});
 idea.addEventListener('scroll',function(){eco.scrollTop=idea.scrollTop});
 idea.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(!e.repeat)prendi()}});
-$('prendi').onclick=prendi;$('copia').onclick=prendiIndirizzo;
+$('prendi').onclick=prendi;
 /* quando il finale cambia altezza il pesce si rimette nello spazio che resta */
 function sistema(){if(!dentro||!document.body.classList.contains('fine'))return;luoghi();ritaglia();if(ferma){salda();disegna()}}
 if(window.ResizeObserver){var guarda=new ResizeObserver(sistema);guarda.observe($('scrivi'));guarda.observe($('frase'))}
