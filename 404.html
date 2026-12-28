@@ -36,11 +36,9 @@ header{padding:calc(14px + env(safe-area-inset-top)) clamp(20px,4.4vw,56px) 0;fo
 header small{font-size:12px;color:#9ff0bd;white-space:nowrap}
 .dx{display:flex;align-items:baseline;gap:10px;margin-left:auto}
 header em{font-style:normal;color:#9ff0bd;text-align:right;white-space:nowrap}
-/* le aree da toccare crescono solo verso l'esterno («EN» in su, «Scrivimi» in giù): così non si coprono */
-#lingue a,#scr{display:inline-block;pointer-events:auto;color:#fff;text-decoration:underline;text-underline-offset:4px;padding:0 6px;margin:0 -6px;line-height:1.3}
+#lingue a{display:inline-block;pointer-events:auto;color:#fff;text-decoration:underline;text-underline-offset:4px;padding:0 6px;margin:0 -6px;line-height:1.3}
 #lingue a{padding-top:12px;margin-top:-12px}
 #lingue a[aria-current]{display:none}
-#scr{margin-left:auto;font-size:13px;padding-bottom:12px;margin-bottom:-12px}
 main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 20px 14px;pointer-events:none}
 #apre{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 20px}
 h1{font-size:clamp(34px,13.2vw,176px);font-weight:500;line-height:1;white-space:nowrap;font-variant-ligatures:none}
@@ -55,19 +53,39 @@ h1 b.on{color:#fff;text-shadow:0 0 .08em #d7ffe4,0 0 .35em #35e07a;transition-du
 #frase{width:100%;max-width:22em;min-height:2.7em;display:flex;align-items:center;justify-content:center;font-size:clamp(21px,3vw,38px);line-height:1.3;color:#fff;text-wrap:balance}
 #frase i{display:inline-block;width:.55em;height:1.05em;margin-left:.2em;vertical-align:-.15em;background:#35e07a;animation:c 1.1s steps(1) infinite}
 @keyframes c{50%{opacity:0}}
-/* il finale: una riga per l'idea, l'indirizzo in chiaro, i due link piccoli */
-#scrivi{width:min(608px,100%);display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:10px;pointer-events:auto}
-.idea-riga{display:flex;gap:8px;width:100%}
-#idea{flex:1;min-width:0;height:52px;padding:0 12px;border:0;border-bottom:2px solid #35e07a;border-radius:0;background:rgba(5,8,7,.86);color:#fff;font:inherit;font-size:clamp(16px,1.4vw,20px);caret-color:#35e07a}
+/* il finale: l'idea, il bottone che la copia, l'indirizzo a cui mandarla. La pagina non spedisce niente */
+#scrivi{width:min(608px,100%);margin-top:4px;pointer-events:auto}
+.ctx{color:#d7ffe4;font-size:17px;line-height:1.45;text-wrap:balance;margin-bottom:14px}
+.blocco{display:grid;grid-template:"c b" auto "m ." auto/minmax(0,1fr) auto;gap:0 8px;text-align:left}
+.campo{grid-area:c;display:grid;background:rgba(5,8,7,.86);border-bottom:2px solid #35e07a}
+/* #eco sta sotto #idea con lo stesso testo: dà l'altezza alla riga, dice dove sta ogni lettera e colora quelle di troppo */
+#idea,#eco{grid-area:1/1;width:100%;min-height:68px;max-height:128px;padding:4px 12px;border:0;border-radius:0;background:none;color:#fff;font:inherit;font-size:20px;line-height:30px;letter-spacing:0;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;scrollbar-width:none}
+#idea{display:block;height:100%;resize:none;overflow:hidden auto;caret-color:#35e07a;-webkit-appearance:none;appearance:none}
+#eco{overflow:hidden;visibility:hidden;pointer-events:none}
+#eco b{font-weight:500;color:#ff7a5e}
+.troppo #eco{visibility:visible}
+.troppo #idea{-webkit-text-fill-color:transparent}
 #idea::placeholder{color:#8ac7a3;opacity:1}
-#idea:focus-visible{outline:2px solid #35e07a;outline-offset:2px}
-#posta{display:flex;flex:none;align-items:center;justify-content:center;min-height:52px;min-width:clamp(88px,10vw,140px);padding:0 14px;background:#35e07a;color:#050807;font-size:clamp(15px,1.2vw,17px);text-decoration:none;white-space:nowrap}
-#posta:hover{background:#6cf0a0}
-#esito{min-height:1.4em;font-size:13px;line-height:1.4;color:#9ff0bd;text-wrap:balance}
-.indirizzo{display:flex;justify-content:center;align-items:center;gap:6px;font-size:15px;color:#d7ffe4}
+/* la cornice sta dentro il campo; il bordo trasparente si vede solo con i colori ad alto contrasto del sistema */
+#idea:focus-visible{outline:2px solid transparent}
+.campo:focus-within{box-shadow:inset 2px 0 #35e07a,inset -2px 0 #35e07a,inset 0 2px #35e07a}
+.bot{grid-area:b;min-width:165px;min-height:52px;padding:0 12px;background:#35e07a;color:#050807;font-size:17px;white-space:nowrap}
+.bot:hover{background:#6cf0a0}
+.bot.fatta,.bot.fatta:hover{background:#d7ffe4}
+.mis{grid-area:m;display:flex;align-items:center;gap:10px;height:24px;overflow:hidden;font-size:13px;color:#9cc4ad}
+#scia{flex:1;min-width:0;overflow:hidden;display:flex;justify-content:space-between;font-size:11px;color:rgba(156,196,173,.62)}
+#scia b{font-weight:500}
+#scia b.on{color:#35e07a}
+#conta{white-space:nowrap}
+#conta:empty{display:none}
+.riga-esito{margin-top:6px;font-size:14px;line-height:1.45;color:#9ff0bd;text-wrap:balance}
+#detta{min-height:2.9em}
+#detta.viva,#mail{color:#fff}
+#dove{margin-top:2px;font-size:clamp(14px,3.9vw,16px)}
+#copia{min-width:7.5ch;min-height:36px;padding:0 4px;font-size:inherit;line-height:inherit;color:#9ff0bd;text-decoration:underline;text-underline-offset:3px}
+.ind{white-space:nowrap}
 #mail{user-select:all;-webkit-user-select:all}
-#copia{min-height:44px;min-width:44px;padding:0 10px;font-size:15px;color:#9ff0bd;text-decoration:underline;text-underline-offset:3px}
-#nati{margin-top:6px;font-size:13px;line-height:1.3;color:#9cc4ad}
+#nati{margin-top:12px;font-size:13px;line-height:1.3;color:#9cc4ad}
 #nati .et{display:block}
 #nati>span:last-child{display:flex;justify-content:center;flex-wrap:nowrap;gap:0 clamp(16px,3vw,32px)}
 .nato{pointer-events:auto;display:inline-flex;align-items:center;min-height:36px;font-size:clamp(13px,3.6vw,16px);line-height:1.2;text-decoration:none;white-space:nowrap}
@@ -78,8 +96,6 @@ h1 b.on{color:#fff;text-shadow:0 0 .08em #d7ffe4,0 0 .35em #35e07a;transition-du
 .fine #frase i{display:none}
 #dopo{display:flex;justify-content:center;flex-wrap:wrap;gap:0 18px;pointer-events:auto}
 #dopo button{min-height:36px;padding:0 4px;font-size:13px;color:#9ff0bd;text-decoration:underline;text-underline-offset:3px}
-.cmsg{min-height:32px;padding:0 4px;font-size:inherit;color:#fff;text-decoration:underline;text-underline-offset:3px}
-#scrivi textarea{display:block;width:100%;height:5.5em;background:#050807;color:#d7ffe4;border:1px solid #35e07a;font:inherit;font-size:13px;padding:8px}
 .corta a{display:inline-block;padding:8px 4px}
 nav{padding:0 clamp(12px,4.4vw,56px) 10px}
 nav ol{list-style:none;padding:0;display:flex;justify-content:center;max-width:1000px;margin:auto;position:relative}
@@ -117,23 +133,32 @@ nav li button:focus-visible{outline-offset:-3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 [hidden]{display:none!important}
 @media (min-width:821px){footer{font-size:12px}}
-@media (max-width:599px){#nati{font-size:12px}header small,#scr{font-size:11.5px}}
+@media (max-width:599px){#nati{font-size:12px}header small{font-size:11.5px}}
 @media (max-width:820px){.dati{justify-content:center;gap:0 14px;text-align:center}nav li button{font-size:11.5px}}
-@media (max-height:660px) and (max-width:559px),(max-height:660px) and (min-height:481px){header{padding-top:8px;min-height:30px}#frase{font-size:19px;min-height:2.65em}main{padding-bottom:4px}#scrivi{margin-top:4px;gap:0}#idea,#posta{height:46px;min-height:46px}#esito{font-size:12px;min-height:0}.indirizzo{font-size:13px}#copia{min-height:34px;font-size:13px}#nati{margin-top:0;font-size:12px}.nato{min-height:28px}#dopo button{min-height:28px;font-size:12px}nav{padding-bottom:5px}.com button{min-height:38px;font-size:14px}footer{font-size:10.5px;line-height:1.4;padding-bottom:5px}.dati{padding-top:4px;gap:0 10px}footer a{padding:0}.fatto{padding:0}}
-@media (max-height:480px) and (min-width:560px){body{min-height:320px}main{align-items:flex-end;padding:0 4vw 6px}#apre{align-items:center}#frase{font-size:22px;width:48%;min-height:3.6em}#scrivi,#nati{width:48%;font-size:13px}.nato{font-size:13px;min-height:30px}#idea,#posta{height:40px;min-height:40px}#esito{font-size:11.5px;min-height:0}.indirizzo{font-size:12.5px}#copia{min-height:30px;font-size:12.5px}#dopo{width:48%}#dopo button{min-height:26px;font-size:12px}#frase{align-self:flex-end}footer{padding-bottom:4px}.dati{padding-top:3px;gap:0 12px}footer a{padding:0}.fatto{padding:0}nav{display:flex;align-items:center;gap:22px;padding-bottom:4px}.riga{flex:1;min-width:0;margin:0}nav li button{min-height:38px}h1{font-size:min(11vw,64px)}.sotto{margin-top:6px;font-size:20px;line-height:1.3}footer{text-align:center}.nati,.fatto{display:inline;font-size:10.5px}.nati{margin-right:10px}.dati{font-size:10.5px;gap:0 9px}.chi{margin-top:2px;font-size:14px;max-width:none}#entra{margin-top:8px;min-height:40px}}
+@media (max-height:660px) and (max-width:559px),(max-height:660px) and (min-height:481px){header{padding-top:8px;min-height:30px}#frase{font-size:19px;min-height:2.65em}main{padding-bottom:4px}#nati{margin-top:8px;font-size:12px}.nato{min-height:28px}#dopo button{min-height:28px;font-size:12px}nav{padding-bottom:5px}.com button{min-height:38px;font-size:14px}footer{font-size:10.5px;line-height:1.4;padding-bottom:5px}.dati{padding-top:4px;gap:0 10px}footer a{padding:0}.fatto{padding:0}}
+@media (max-height:480px) and (min-width:560px){body{min-height:320px}main{align-items:flex-end;padding:0 4vw 6px}#apre{align-items:center}#frase{font-size:22px;width:48%;min-height:3.6em}#scrivi,#nati{width:48%;font-size:13px}.nato{font-size:13px;min-height:30px}#dopo{width:48%}#dopo button{min-height:26px;font-size:12px}#frase{align-self:flex-end}footer{padding-bottom:4px}.dati{padding-top:3px;gap:0 12px}footer a{padding:0}.fatto{padding:0}nav{display:flex;align-items:center;gap:22px;padding-bottom:4px}.riga{flex:1;min-width:0;margin:0}nav li button{min-height:38px}h1{font-size:min(11vw,64px)}.sotto{margin-top:6px;font-size:20px;line-height:1.3}footer{text-align:center}.nati,.fatto{display:inline;font-size:10.5px}.nati{margin-right:10px}.dati{font-size:10.5px;gap:0 9px}.chi{margin-top:2px;font-size:14px;max-width:none}#entra{margin-top:8px;min-height:40px}}
 @media (max-height:640px) and (min-width:821px){h1{font-size:min(13.2vw,110px)}.sotto{margin-top:10px;font-size:26px}#entra{margin-top:12px}}
 @media (max-height:350px) and (min-width:560px){h1{font-size:46px}.sotto{font-size:18px}.chi{font-size:13px;line-height:1.35}#entra{margin-top:5px;min-height:34px}}
-@media (max-width:350px){header{font-size:12px}header small,#scr{font-size:11px}nav li button{font-size:10.5px}#esito{font-size:12px}footer{padding-left:10px;padding-right:10px;font-size:10.5px}.corta{gap:0 4px;font-size:10.5px}.corta a,.corta button{padding-left:1px;padding-right:1px}}
+@media (max-width:350px){header{font-size:12px}header small{font-size:11px}nav li button{font-size:10.5px}footer{padding-left:10px;padding-right:10px;font-size:10.5px}.corta{gap:0 4px;font-size:10px!important}.corta a,.corta button{padding-left:1px;padding-right:1px}}
 @media (prefers-reduced-motion:reduce){i,.nato b{animation:none!important}h1 b,.scia b,#qui{transition:none}}
 .tast{min-height:0}
 .tast main{justify-content:flex-end;padding-bottom:8px}
 .tast #frase{font-size:17px;min-height:0}
-.tast #motto,.tast #scr,.tast #esito,.tast .indirizzo,.tast #nati,.tast #dopo,.tast footer{display:none!important}
-.tast #scrivi{margin-top:6px}
+.tast #motto,.tast #nati,.tast #dopo,.tast footer{display:none!important}
+.tast #scrivi{margin-top:7px}
 /* orizzontale basso: il finale sta nella colonna di destra */
-@media (max-height:480px) and (min-width:560px){.fine #frase{min-height:0;font-size:19px;margin-top:0}.fine main{padding-bottom:4px}#scrivi{margin-top:6px;gap:0}#posta{padding:0 10px;font-size:13.5px}#dopo{justify-content:center;gap:0 12px;align-self:flex-end}#nati,#scrivi{align-self:flex-end}}
-@media (max-height:360px) and (min-width:560px){.fine #frase{font-size:16px}#idea,#posta{height:34px;min-height:34px}#esito{line-height:1.25}#copia{min-height:26px}#nati .et{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.nato{min-height:24px}#dopo button{min-height:24px;font-size:11.5px}#motto{display:none}header{min-height:0}}
-@media (max-height:480px){#scrivi textarea{height:2.9em;padding:2px 6px;line-height:1.3}}
+@media (max-height:480px) and (min-width:560px){.fine #frase{min-height:0;font-size:17px;line-height:1.25;margin-top:0}.fine main{padding-bottom:4px}#scrivi{margin-top:4px}.ctx{font-size:13px;margin-bottom:3px}#idea,#eco{min-height:48px;max-height:88px;font-size:16px;line-height:20px;padding:4px 8px}.bot{min-width:112px;min-height:40px;padding:0 4px;font-size:14px}.mis{height:18px;font-size:12px}.riga-esito{margin-top:2px;font-size:12px;line-height:1.35}#dove{margin-top:0;font-size:13px}#copia{min-height:24px}.troppo .ctx{display:none}#nati{margin-top:0}#nati .et{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#nati .nato{min-height:26px}#dopo{justify-content:center;gap:0 12px;align-self:flex-end}#nati,#scrivi{align-self:flex-end}}
+@media (max-height:380px) and (min-width:560px){.fine #frase{font-size:16px}.bot{min-height:34px}#idea,#eco{max-height:68px}.ctx{display:none}.nato{min-height:24px}#dopo button{min-height:24px;font-size:11.5px}#motto{display:none}header{min-height:0}}
+@media (max-height:340px) and (min-width:560px){.mis{display:none}#idea,#eco{max-height:48px}}
+/* iPhone con le barre del browser aperte: domanda su una riga, il pesce cresce */
+@media (max-width:559px) and (max-height:700px){.fine #frase{font-size:min(17px,4.4vw);min-height:0;white-space:nowrap}#nati{margin-top:6px}}
+/* telefoni bassi (iPhone SE): domanda su una riga e niente scia, così il pesce ha il suo spazio */
+@media (max-width:559px) and (max-height:620px){.fine #frase{font-size:16px;min-height:0;white-space:nowrap}.ctx{font-size:13px;margin:2px 0 6px}.mis{display:none}#nati{margin-top:4px}#nati .et{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media (max-width:350px) and (max-height:620px){.fine #frase{font-size:14px}.ctx{font-size:12px}}
+@media (max-width:559px) and (max-height:540px){.ctx{display:none}.fine #frase{margin-bottom:6px}}
+/* telefono piccolo, anche di lato: l'indirizzo resta su una riga */
+@media (max-width:350px),(max-width:599px) and (max-height:480px){#dove{font-size:12.5px;white-space:nowrap}#copia{min-width:7ch;padding:0}}
+@media (min-width:560px) and (max-width:599px) and (max-height:480px){#dove{margin-left:-14px;margin-right:-14px}}
 /* telefono: piede più fitto */
 @media (max-width:599px),(max-height:480px){
 footer{padding-bottom:calc(2px + env(safe-area-inset-bottom))!important}
@@ -144,14 +169,24 @@ footer{padding-bottom:calc(2px + env(safe-area-inset-bottom))!important}
 #piede .nati,#piede .fatto{display:block!important;font-size:13px;margin:0;padding-top:6px}
 nav{padding-bottom:6px}
 }
-@media (max-width:599px){main{padding-bottom:6px}#posta{padding:0 10px}#idea{padding:0 8px}}
+@media (max-width:599px){main{padding-bottom:6px}}
+@media (max-width:559px){.ctx{font-size:15px;margin-bottom:10px}.blocco{grid-template:"c" auto "m" auto "b" auto/minmax(0,1fr);gap:0}#idea,#eco{font-size:16px;line-height:24px;min-height:58px;max-height:104px;padding:4px 8px}.bot{min-height:48px;font-size:16px;margin-top:8px}.mis+.bot{margin-top:6px}.riga-esito{font-size:13px}#nati{margin-top:10px}}
+@media (max-width:350px){#scia{font-size:9.5px}#conta{font-size:12px}.ctx{font-size:13px;margin-bottom:6px}#idea,#eco{min-height:52px;line-height:22px}.bot{min-height:44px;margin-top:5px}.riga-esito{margin-top:4px;font-size:12px}#nati{margin-top:4px}.troppo~#nati{display:none}.bassa #idea,.bassa #eco{max-height:74px}}
+@media (min-width:760px) and (min-height:481px){.ctx{margin-left:-40px;margin-right:-40px}}
+@media (min-width:821px) and (min-height:481px){#detta{margin-left:-64px;margin-right:-64px;min-height:1.45em}}
+/* tastiera aperta: .bassa = resta poco spazio. Lo misura la pagina, perché le misure dello stile non vedono la tastiera */
+.tast .ctx{font-size:13px;margin-bottom:6px}
+.bassa #frase,.bassa .ctx{display:none}
+.bassa #idea,.bassa #eco{min-height:0}
+.bassa .riga-esito{font-size:12px;line-height:1.35}
+@media (max-height:480px) and (min-width:560px){.bassa #detta:not(.viva),.bassa #dove{display:none}}
 </style>
 </head>
 <body>
 <canvas id="c" aria-hidden="true"></canvas>
 <header>
 <div class="testa"><span id="nome" hidden>Giuseppe Castronovo</span><span class="dx"><em id="titolo"></em><span id="lingue" hidden><a href="/" hreflang="it" lang="it" aria-label="Italiano" aria-current="true">IT</a><a href="/en/" hreflang="en" lang="en" aria-label="English">EN</a></span></span></div>
-<div class="testa"><small id="motto" hidden>Porto le idee fuori dal cassetto</small><button id="scr" type="button" aria-label="Scrivimi: vai al finale" hidden>Scrivimi</button></div>
+<div class="testa"><small id="motto" hidden>Porto le idee fuori dal cassetto</small></div>
 </header>
 <main>
 <div id="apre">
@@ -162,13 +197,18 @@ nav{padding-bottom:6px}
 </div>
 <p id="frase" hidden aria-hidden="true"><span><span id="r"></span><i></i></span></p>
 <h2 class="sr" id="domanda" tabindex="-1" hidden></h2>
-<div id="scrivi" role="group" aria-label="La tua idea, in una riga" hidden>
-<div class="idea-riga"><input id="idea" type="text" maxlength="70" autocomplete="off" enterkeyhint="go" aria-label="La tua idea, in una riga" placeholder="la tua idea"><a id="posta" href="mailto:info@vedeasy.com">Scrivimela</a></div>
-<p id="esito" role="status">Si apre la tua email: la invii tu.</p>
-<p class="indirizzo"><span id="mail">info@vedeasy.com</span><button type="button" id="copia" aria-label="Copia l&#x27;indirizzo info@vedeasy.com">Copia</button></p>
+<div id="scrivi" role="group" aria-labelledby="domanda" hidden>
+<p class="ctx" id="ctx">Dimmi cosa fa e per chi, in una frase che stia nel pesce.</p>
+<div class="blocco" id="riga">
+<div class="campo"><div id="eco" aria-hidden="true"></div><textarea id="idea" rows="1" autocomplete="off" enterkeyhint="done" aria-label="La tua idea, in una frase" aria-describedby="ctx detta" placeholder="la tua idea"></textarea></div>
+<div class="mis" aria-hidden="true"><span id="scia"></span><span id="conta"></span></div>
+<button class="bot" id="prendi" type="button">Copia l&#x27;idea</button>
 </div>
-<p id="nati" hidden><span class="et">Da qui sono nati</span> <span><a class="nato" href="https://vedeasy.com" target="_blank" rel="noopener" aria-label="vedeasy.com, si apre in una scheda nuova">vedeasy.com</a><a class="nato" href="https://www.grattaparola.com" target="_blank" rel="noopener" aria-label="grattaparola.com, si apre in una scheda nuova">grattaparola.com</a></span></p>
-<p id="dopo" hidden><button type="button" id="rivedi">Rivedi la storia</button><button type="button" id="f2">Ferma il movimento</button></p>
+<p class="riga-esito" id="detta">L&#x27;idea resta tua: la pagina non la spedisce. Non scrivere cose riservate.</p>
+<p class="riga-esito" id="dove">Mandamela a <span class="ind"><span id="mail">info@vedeasy.com</span> <button type="button" id="copia" aria-label="Copia l&#x27;indirizzo info@vedeasy.com">Copia</button></span></p>
+</div>
+<p id="nati" hidden><span class="et">I miei progetti</span> <span><a class="nato" href="https://vedeasy.com" target="_blank" rel="noopener" aria-label="vedeasy.com, si apre in una scheda nuova">vedeasy.com</a><a class="nato" href="https://www.grattaparola.com" target="_blank" rel="noopener" aria-label="grattaparola.com, si apre in una scheda nuova">grattaparola.com</a></span></p>
+<p id="dopo" hidden><button type="button" id="rivedi">Rivedi la storia</button></p>
 <p class="sr" id="voce" aria-live="polite"></p>
 <ol class="sr" id="tutto" aria-label="Tutto il racconto"></ol>
 </main>
@@ -185,7 +225,7 @@ nav{padding-bottom:6px}
 <span>P.IVA 03124310842</span>
 <a href="mailto:info@vedeasy.com">info@vedeasy.com</a>
 </address>
-<p class="nati">Da qui sono nati <a href="https://vedeasy.com" target="_blank" rel="noopener">Vedeasy</a> e <a href="https://www.grattaparola.com" target="_blank" rel="noopener">Grattaparola</a></p>
+<p class="nati">I miei progetti: <a href="https://vedeasy.com" target="_blank" rel="noopener">Vedeasy</a> e <a href="https://www.grattaparola.com" target="_blank" rel="noopener">Grattaparola</a></p>
 <p class="fatto">Testi, disegni e pagina realizzati con l&#x27;AI, con la guida e il controllo di una persona. <button id="f" type="button">Ferma il movimento</button></p>
 </div>
 </footer>
@@ -195,7 +235,7 @@ nav{padding-bottom:6px}
    IDEE: n = una parola, a = anno, s = segno della scia, p = passi [frase, disegno o più disegni in fila, attesa in più].
    Protagonista: Giuseppe, in prima persona. Un passo solo se l'immagine cambia; circa due secondi l'uno; frasi fino a 38 caratteri.
    Regola: c'è un solo oggetto rosso ed è l'idea. Nasce punto, esce storta come sesto dito, finisce pesce. */
-var TX={"titolo":"Giuseppe Castronovo, la mia storia con l'AI","descrizione":"Imprenditore. Con l'AI porto un'idea fino a un prototipo che si può provare. Prima dell'AI c'era un food truck.","og_descrizione":"Non so scrivere codice. Con l'AI porto le idee fuori dal cassetto. Ecco come ci sono arrivato.","og_locale":"it_IT","sotto_nome":"Porto le idee fuori dal cassetto","storia":"Giuseppe Castronovo, la mia storia con l'AI","chi":"Imprenditore. Con l'AI porto un'idea fino a un prototipo che si può provare.","senza_js":"La storia animata si vede con JavaScript acceso.","guarda":"Guarda la storia","nati":"Da qui sono nati","e_":"e","nuova_scheda":"si apre in una scheda nuova","tappe":"Le tappe","indietro":"Passo indietro","avanti":"Passo avanti","pausa":"Pausa","riprendi":"Riprendi","ricomincia":"Ricomincia","ferma":"Ferma il movimento","riavvia":"Riavvia il movimento","tutto":"Tutto il racconto","fatto":"Fatto con l'AI","fatto_lungo":"Testi, disegni e pagina realizzati con l'AI, con la guida e il controllo di una persona.","info":"Info","chiudi":"Chiudi","fino_a":"a","mese_lungo":"dicembre","mese_breve":"dic.","pioggia":["AIGENERATED","IDEA","PROVA","MANO","RIPROVA","CARTA"],"alfabeto":"AIGENRTDPOVMSC01","idea_label":"La tua idea, in una riga","idea_segnaposto":"la tua idea","bottone":"Scrivimela","nota_invio":"Si apre la tua email: la invii tu.","dopo_invio":"Non si è aperta?","copia_msg":"Copia il messaggio","msg_copiato":"Messaggio copiato","copia":"Copia","copiato":"Copiato","copia_aria":"Copia l'indirizzo info@vedeasy.com","copiato_voce":"Indirizzo copiato","copia_no":"Selezionalo e copialo","mail_oggetto":"Un'idea nel cassetto","mail_con":"Buongiorno Giuseppe,\n\nho visto la tua storia su aigenerated.it.\nLa mia idea: {idea}\n\nDa dove si comincia?","mail_senza":"Buongiorno Giuseppe,\n\nho visto la tua storia su aigenerated.it.\nHo anch'io un'idea ferma in un cassetto.\n\nPossiamo parlarne?","scrivimi":"Scrivimi","scrivimi_aria":"Scrivimi: vai al finale","rivedi":"Rivedi la storia","torna":"Torna alla storia","piva":"P.IVA","via":"Via Aosta n. 4, 20155 Milano","privacy":"Privacy"},
+var TX={"titolo":"Giuseppe Castronovo, la mia storia con l'AI","descrizione":"Imprenditore. Con l'AI porto un'idea fino a un prototipo che si può provare. Prima dell'AI c'era un food truck.","og_descrizione":"Non so scrivere codice. Con l'AI porto le idee fuori dal cassetto. Ecco come ci sono arrivato.","og_locale":"it_IT","sotto_nome":"Porto le idee fuori dal cassetto","storia":"Giuseppe Castronovo, la mia storia con l'AI","chi":"Imprenditore. Con l'AI porto un'idea fino a un prototipo che si può provare.","senza_js":"La storia animata si vede con JavaScript acceso.","guarda":"Guarda la storia","nati":"I miei progetti","e_":"e","nuova_scheda":"si apre in una scheda nuova","tappe":"Le tappe","indietro":"Passo indietro","avanti":"Passo avanti","pausa":"Pausa","riprendi":"Riprendi","ricomincia":"Ricomincia","ferma":"Ferma il movimento","riavvia":"Riavvia il movimento","tutto":"Tutto il racconto","fatto":"Fatto con l'AI","fatto_lungo":"Testi, disegni e pagina realizzati con l'AI, con la guida e il controllo di una persona.","info":"Info","chiudi":"Chiudi","fino_a":"a","mese_lungo":"dicembre","mese_breve":"dic.","pioggia":["AIGENERATED","IDEA","PROVA","MANO","RIPROVA","CARTA"],"alfabeto":"AIGENRTDPOVMSC01","contesto":"Dimmi cosa fa e per chi, in una frase che stia nel pesce.","idea_label":"La tua idea, in una frase","idea_segnaposto":"la tua idea","ancora":"ancora {n}","vuoto":"Il pesce è vuoto. Scrivi la tua idea.","mandamela":"Mandamela a","copia_idea":"Copia l'idea","copiata":"Copiata","resta_tua":"L'idea resta tua: la pagina non la spedisce. Non scrivere cose riservate.","incolla":"Copiata. Incollala in un'email per me. Se ti ho già scritto, rispondi lì.","copia_idea_no":"La copia non è riuscita. L'idea è già selezionata: copiala tu.","sostituita":"Indirizzo copiato al posto dell'idea. Incollalo, poi torna a copiare l'idea.","copia_no":"La copia non è riuscita. L'indirizzo è già selezionato: copialo tu.","troppo_uno":"Il pesce è pieno: 1 carattere resta fuori, ma si copia.","troppo":"Il pesce è pieno: {n} caratteri restano fuori, ma si copiano.","copia":"Copia","copiato":"Copiato","copia_aria":"Copia l'indirizzo info@vedeasy.com","copiato_voce":"Indirizzo copiato","rivedi":"Rivedi la storia","torna":"Torna alla storia","piva":"P.IVA","via":"Via Aosta n. 4, 20155 Milano","privacy":"Privacy"},
 IDEE=[{"n":"Prima","a":"2015 > 2022","s":".","p":[["Nel 2015 fondo una rete di food truck.",["punto","furgone"],0],["Nel 2020 metto il pranzo in un locker.",["locker"],200],["Nel 2022 vendo la startup.",["furgonevia"],0],["Ho idee, ma non so scrivere codice.",["graffe"],300]]},{"n":"Errore","a":"2023","s":":","p":[["Nel 2023 chiedo una mano all'AI.",["mano6"],0],["Eccola. Con sei dita.",["mano6r"],300],["Sbagliata. Ma un attimo fa non c'era.",["ditofine"],400]]},{"n":"Prove","a":"2023 > 2025","s":"-","p":[["Riprovo ogni giorno.",["mano6r","mano5"],0],["Quasi due anni così. Niente corsi.",["giorni"],0],["Creo immagini, voci, musica.",["imm","onda","nota"],0],["Poi una miniserie in sei episodi.",["episodi"],0],["Dalle prove nasce un metodo.",["metodo"],300],["I tool cambiano. Il metodo resta.",["flusso","bussola"],300]]},{"n":"Parola","a":"2025 > 2026","s":"=","p":[["Costruisco un prototipo parlando.",["fumetto","prova"],0],["Mi sento con i super poteri.",["potere"],300],["E ancora non so scrivere codice.",["graffe2"],200],["Oltre venti assistenti AI. Decido io.",["squadra"],0]]},{"n":"Metodo","a":"2026","s":"+","p":[["Porto il metodo in agenzie e aziende.",["team","tavolo"],500],["Le loro idee, ferme in un cassetto.",["cassetto"],200],["Diventano cose da provare.",["manoidea","premi"],0],["Poi passano a chi sviluppa.",["passa"],0]]},{"n":"Idea","a":"dicembre 2026","s":"*","p":[["E un'idea tutta mia?",["punto"],0],["L'AI può clonare una voce.",["voce","voce2"],0],["Come so che sei davvero tu?",["chi"],300],["Martedì penso a una risposta.",["difesa"],0],["È di carta. Una parola da grattare.",["tessera"],300],["Venerdì deposito la domanda.",["deposito"],0],["La mia regola: usare l'AI",["griglia"],200],["per trovare dove serve ancora",["cerca"],200],["qualcosa di umano.",["umano"],700]]},{"n":"Domani","a":"adesso","s":"#","p":[["Dove mi porterà?",["punto"],0],["Idee sullo schermo. Idee tra le mani.",["prova","tocca"],300],["L'AI ha cambiato le regole del gioco.",["pedone","regina"],600],["Per me, e per chi ha un'idea.",["gente"],300],["Hai un'idea ferma in un cassetto?",["aperto","libero"],1500]]}];
 var W='AIGENERATED',$=function(i){return document.getElementById(i)},cv=$('c'),g=cv.getContext('2d'),t=$('t'),r=$('r'),pb=$('p');
 var calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,ferma=calmo,dentro=false;
@@ -362,11 +402,11 @@ function misura(){
 /* dove stanno i testi (la pioggia si abbassa) e quanto spazio ha il disegno */
 function luoghi(){
   vie=[];if(dentro)['nome','titolo'].forEach(function(k){var q=$(k).getBoundingClientRect();vie.push([q.left-4,q.top-2,q.right+4,q.bottom+2,.15])});(dentro?['frase','scrivi','nati','nav']:['apre']).forEach(function(k){var e=$(k);if(k==='apre'){var a=t.getBoundingClientRect(),b=$('entra');vie.push([a.left-10,a.top-ch,a.right+10,a.bottom+ch,.4]);if(calmo){b=b.getBoundingClientRect();vie.push([b.left-6,b.top-6,b.right+6,b.bottom+6,.1])}}else{var q=e.getBoundingClientRect();if(q.height)vie.push([q.left,q.top-4,q.right,q.bottom+2,k==='nav'?.18:.12])}});
-  var h=document.querySelector('header').getBoundingClientRect(),f=$('frase').getBoundingClientRect();
+  var h=document.querySelector('header').getBoundingClientRect(),f=($('frase').getClientRects().length?$('frase'):$('scrivi')).getBoundingClientRect();
   var basso=innerHeight<=480&&innerWidth>=560,nv=$('nav').getBoundingClientRect(),pie=document.querySelector('footer').getBoundingClientRect();
   /* con la tastiera aperta capitoli e piede non ci sono: il fondo è quello della pagina */
   var fondo=nv.height?nv.top:pie.height?pie.top:document.body.getBoundingClientRect().bottom;
-  area=!dentro?null:basso?{x:12,y:h.bottom,w:innerWidth*.46,h:fondo-h.bottom-4}:{x:12,y:h.bottom+4,w:innerWidth-24,h:Math.max(80,f.top-h.bottom-14)};
+  area=!dentro?null:basso?{x:12,y:h.bottom,w:innerWidth*.46,h:fondo-h.bottom-4}:{x:12,y:h.bottom+4,w:innerWidth-24,h:Math.max(document.body.classList.contains('fine')?24:80,f.top-h.bottom-14)};
 }
 function accendi(i){var b=lettere[i];if(!b||b.className==='x')return;b.className='on';setTimeout(function(){if(b.className==='on')b.className=''},130)}
 function passo(){
@@ -432,7 +472,7 @@ function anni(d){return d.a.replace('>',TX.fino_a)}
 IDEE.forEach(function(d,i){var l=document.createElement('li'),b=document.createElement('button'),z=document.createElement('span'),l2=document.createElement('b'),riga=new Array(60).join(d.s);b.type='button';z.className='scia';z.setAttribute('aria-hidden','true');z.textContent=riga;l2.textContent=riga;z.appendChild(l2);b.appendChild(z);b.appendChild(document.createTextNode(d.n));b.setAttribute('aria-label',anni(d)+', '+d.n);b.onclick=function(){auto=false;vai(i,0)};l.appendChild(b);$('cap').appendChild(l);
   var e=document.createElement('li');e.textContent=anni(d)+', '+d.n+': '+d.p.map(function(k){return k[0]}).join(' ');$('tutto').appendChild(e)});
 var bott=[].slice.call($('cap').querySelectorAll('button'));
-function stato(){document.body.classList.toggle('fermo',ferma);$('f').hidden=$('f2').hidden=calmo;$('f').textContent=$('f2').textContent=ferma?TX.riavvia:TX.ferma;$('rivedi').textContent=ritorno?TX.torna:TX.rivedi;pb.textContent=finito?TX.ricomincia:auto?TX.pausa:TX.riprendi;if(dentro)lingua(ci,pi)}
+function stato(){document.body.classList.toggle('fermo',ferma);$('f').hidden=calmo;$('f').textContent=ferma?TX.riavvia:TX.ferma;pb.textContent=finito?TX.ricomincia:auto?TX.pausa:TX.riprendi;if(dentro)lingua(ci,pi)}
 function titolo(){var d=IDEE[ci];$('titolo').textContent=innerWidth<600?d.a.replace(TX.mese_lungo,TX.mese_breve):d.a+' · '+d.n}
 function vai(c,q){
   clearTimeout(orol);clearTimeout(seq);finito=false;
@@ -440,10 +480,12 @@ function vai(c,q){
     /* il nome si scioglie nella prima mano */
     if(!ferma)for(var j=Math.max(0,h.top/ch|0);j<=h.bottom/ch&&j<rows;j++)for(var i=Math.max(0,h.left/cw|0);i<=h.right/cw&&i<cols;i++)if(Math.random()<.7)cl[j*cols+i]=.9;luoghi()}
   var nuova=c!==ci;ci=c;pi=q;var d=IDEE[c],s=d.p[q],ultimo=q===d.p.length-1,coda=c===IDEE.length-1&&ultimo;
-  if(!coda)ritorno=ritorno&&c===IDEE.length-1?ritorno:null;stato();titolo();var fa=document.activeElement,spare=coda&&($('nav').contains(fa)||fa===$('scr'));if(!c&&!q&&fa===$('ind'))pb.focus({preventScroll:true});$('ava').disabled=coda;$('ind').disabled=!c&&!q;
+  /* chi torna al finale ritrova l'idea che ha scritto */
+  if(coda&&!document.body.classList.contains('fine'))riposo();
+  stato();titolo();var fa=document.activeElement,spare=coda&&$('nav').contains(fa);if(!c&&!q&&fa===$('ind'))pb.focus({preventScroll:true});$('ava').disabled=coda;$('ind').disabled=!c&&!q;
   bott.forEach(function(b,i){if(i===c)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');b.style.setProperty('--q',i<c?'100%':i>c?'0%':(q+1)/d.p.length*100+'%')});
   $('qui').style.left=(c+(q+1)/d.p.length)/IDEE.length*100+'%';$('qui').className=coda?'via':'';
-  $('scrivi').hidden=$('nati').hidden=$('dopo').hidden=$('domanda').hidden=!coda;$('scr').hidden=coda;document.body.classList.toggle('fine',coda);$('domanda').textContent=coda?s[0]:'';if(spare)$('domanda').focus({preventScroll:true});spegni();if(coda){if(ferma)nati.forEach(nasci);else semina=setTimeout(semini,2300)}if(nuova||coda||era_)luoghi();era_=coda;
+  $('scrivi').hidden=$('nati').hidden=$('dopo').hidden=$('domanda').hidden=!coda;document.body.classList.toggle('fine',coda);$('domanda').textContent=coda?s[0]:'';if(spare)$('domanda').focus({preventScroll:true});spegni();if(coda){if(ferma)nati.forEach(nasci);else semina=setTimeout(semini,2300)}if(nuova||coda||era_)luoghi();era_=coda;
   /* la domanda finale si annuncia anche quando il racconto va da solo */
   $('voce').textContent=coda?(spare?'':s[0]):auto?'':(nuova?anni(d)+', '+d.n+'. ':'')+s[0];
   lingua(c,q);
@@ -470,7 +512,7 @@ function info(q){$('piede').className=q?'su':'';$('info').setAttribute('aria-exp
 $('info').onclick=function(){info(!$('piede').className)};
 document.addEventListener('pointerdown',function(e){if($('piede').className&&!document.querySelector('footer').contains(e.target))info(false)});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&$('piede').className){info(false);$('info').focus()}});
-$('f').onclick=$('f2').onclick=function(){voluto=!ferma;if(ferma){sblocca();if(!dentro)orol=setTimeout(parti,900);else vai(ci,pi)}else blocca();stato()};
+$('f').onclick=function(){voluto=!ferma;if(ferma){sblocca();if(!dentro)orol=setTimeout(parti,900);else vai(ci,pi)}else blocca();stato()};
 pb.onclick=function(){
   if(finito){auto=true;sblocca();vai(0,0);return}
   if(auto){blocca();return}
@@ -483,13 +525,15 @@ $('ava').onclick=function(){manda(1)};$('ind').onclick=function(){manda(-1)};$('
 addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey||/^(INPUT|TEXTAREA)$/.test(e.target.tagName)||(e.target.closest&&e.target.closest('#scrivi,#nati,#dopo,footer')))return;if(e.key==='ArrowRight')manda(1);else if(e.key==='ArrowLeft'&&dentro)manda(-1)});
 
 /* ---------- LA TUA IDEA: le lettere scritte volano nel pesce e ci restano ---------- */
-var idea=$('idea'),posta=$('posta'),lett=[],cascate=[],scritto=[],guizzo=0,schema=null,misur=document.createElement('canvas').getContext('2d');
+var MAX=70,idea=$('idea'),eco=$('eco'),lett=[],cascate=[],scritto=[],guizzo=0,schema=null;
 function scatto(){var q=(performance.now()-guizzo)/700;return q>=0&&q<1&&area?Math.sin(q*Math.PI)*24/scala:0}
 function inVolo(){var o=performance.now();return cascate.length>0||o-guizzo<700||lett.some(function(e){return o-e.t<560})}
 /* righe dentro il corpo del pesce, sotto l'occhio: posizioni in pixel rispetto al centro.
    Se lo spazio è poco (tastiera aperta) si usa tutto il corpo e poi anche un po' oltre: nessuna lettera si perde */
 function impagina(s,R){
-  var modi=[{su:.04,giu:.93,min:9},{su:-.72,giu:.93,min:8},{su:-.9,giu:9,min:8,largo:2.4}],esce;
+  var modi=[{su:.04,giu:.93,min:9},{su:-.2,giu:.98,min:8},{su:-.72,giu:.93,min:8},{su:0,giu:1e4,min:8,largo:2.4}],esce;
+  /* ultima strada: righe larghe quanto serve per stare in altezza, centrate sul pesce */
+  if(area){var righe=Math.max(1,Math.floor((area.h-2)/9.3)),serve=Math.ceil(s.length/righe*1.35)*4.8;modi[3].largo=Math.min(area.w*.86,Math.max(R*2.4,serve))/R}
   for(var m=0;m<modi.length;m++){var M=modi[m];
     for(var fs=Math.max(M.min,Math.min(21,R*.15));fs>=M.min;fs--){
       var p=[],da=0,riga=0,w=fs*.6,alt=fs*1.16;
@@ -500,6 +544,7 @@ function impagina(s,R){
         var n=a-da;for(var j=da;j<a;j++)p[j]=[(j-da-(n-1)/2)*w,y];
         da=a;if(s[da]===' '){p[da]=[(n+1)/2*w,y];da++}riga++
       }
+      if(M.largo)p.forEach(function(k){k[1]-=riga*alt/2});
       esce={fs:fs,p:p};if(da>=s.length)return esce
     }
   }
@@ -508,19 +553,35 @@ function impagina(s,R){
 /* un'emoji è un segno solo */
 var spezza=window.Intl&&Intl.Segmenter?new Intl.Segmenter():null;
 function segni(q){return spezza?Array.from(spezza.segment(q),function(x){return x.segment}):Array.from(q)}
-function cursore(prima){var b=idea.getBoundingClientRect(),st=getComputedStyle(idea),sx=parseFloat(st.paddingLeft)||0;misur.font=st.fontSize+' '+st.fontFamily;
-  return[Math.min(b.right-sx,b.left+sx+misur.measureText(prima).width-idea.scrollLeft),b.top+b.height/2]}
+function cursore(da,a){var n=eco.firstChild;if(!n)return null;var q=document.createRange();q.setStart(n,da);q.setEnd(n,a);var b=q.getBoundingClientRect(),c=idea.getBoundingClientRect();return[b.left+b.width/2,Math.max(c.top+8,Math.min(c.bottom-8,b.top+b.height/2))]}
+function quanti(){return segni(idea.value.replace(/\s+$/,'')).length}
 function scrivo(){
-  var pezzi=segni(idea.value),nuovo=pezzi.map(function(x){return x.toUpperCase()}),o=performance.now(),a=0,z=0,v=scritto;
+  if(/\n/.test(idea.value)){var k=idea.selectionStart;idea.value=idea.value.replace(/\n/g,' ');idea.setSelectionRange(k,k)}
+  /* nel pesce entrano le prime 70 lettere; le altre restano nella riga, in rosso, e si copiano lo stesso */
+  var tutti=segni(idea.value),pezzi=tutti.slice(0,MAX),nuovo=pezzi.map(function(x){return x.toUpperCase()}),o=performance.now(),a=0,z=0,v=scritto;
+  eco.textContent=pezzi.join('');if(tutti.length>MAX){var di=document.createElement('b');di.textContent=tutti.slice(MAX).join('');eco.appendChild(di)}
+  conto();eco.scrollTop=idea.scrollTop;
   while(a<v.length&&a<nuovo.length&&v[a]===nuovo[a])a++;
   while(z<v.length-a&&z<nuovo.length-a&&v[v.length-1-z]===nuovo[nuovo.length-1-z])z++;
   var via=lett.splice(a,v.length-a-z),entra=[];
-  if(!ferma)via.forEach(function(e){if(e.c!==' '&&e.px!==undefined&&cascate.length<60)cascate.push({c:e.c,x:e.px,y:e.py,v:0,l:1})});
-  for(var j=a;j<nuovo.length-z;j++){var q=ferma||!area?null:cursore(pezzi.slice(0,j+1).join(''));entra.push({c:nuovo[j],t:q?o+(j-a)*18:-1e4,da:q,x:null,y:null})}
-  [].splice.apply(lett,[a,0].concat(entra));scritto=nuovo;schema=null;esito(TX.nota_invio);
-  posta.href=indirizzo();tocco(forma);
+  /* chi cancella vede cadere le lettere */
+  if(!ferma)via.forEach(function(e){if(e.c!==' '&&e.px!==undefined&&cascate.length<80)cascate.push({c:e.c,x:e.px,y:e.py,v:0,l:1})});
+  for(var j=a,qui=pezzi.slice(0,a).join('').length;j<nuovo.length-z;j++){var q=ferma||!area?null:cursore(qui,qui+pezzi[j].length);qui+=pezzi[j].length;entra.push({c:nuovo[j],t:q?o+(j-a)*18:-1e4,da:q,x:null,y:null})}
+  [].splice.apply(lett,[a,0].concat(entra));scritto=nuovo;schema=null;tocco(forma);
   if(forma!=='libero'&&dentro&&document.body.classList.contains('fine')){clearTimeout(seq);mostra('libero')}
   if(ferma){if(forma==='libero'){gr=lett.length?1:.74;pX=lett.length?12:0;pY=0;verso=meta=1;ritaglia();salda()}disegna()}
+}
+/* la scia si accende con i caratteri scritti; oltre 70 non si taglia niente, si dice quanti restano fuori dal pesce */
+function conto(){
+  var n=quanti(),segni_=innerWidth<560||innerHeight<=480&&innerWidth>=740?35:innerHeight<=480?11:50,h=$('scia'),t='';
+  if(h.childNodes.length!==segni_){h.textContent='';for(var i=0;i<segni_;i++){var b=document.createElement('b');b.textContent=GL[(i*7+(i>>3))%GL.length];h.appendChild(b)}}
+  for(i=0;i<segni_;i++)h.childNodes[i].className=i<Math.round(Math.min(n,MAX)/MAX*segni_)?'on':'';
+  var di=n-MAX;$('scrivi').classList.toggle('troppo',di>0);
+  $('conta').textContent=di<=0&&di>=-20?TX.ancora.replace('{n}',-di):'';
+  if(di>0)t=di===1?TX.troppo_uno:TX.troppo.replace('{n}',di);
+  dico(t);clearTimeout(detto);$('voce').textContent='';
+  /* a chi ascolta si dice solo quando smette di scrivere, non a ogni lettera */
+  if(di>=-20&&n)detto=setTimeout(function(){$('voce').textContent=t||$('conta').textContent},900);
 }
 /* le parole si disegnano sopra il pesce e si muovono con lui */
 function parole(){
@@ -541,41 +602,58 @@ function parole(){
   su.forEach(function(k){g.strokeText(k[0],k[1],k[2])});
   su.forEach(function(k){g.fillStyle=k[3];g.fillText(k[0],k[1],k[2])})
 }
-/* la funzione di ritorno evita che un $ scritto dalla persona venga interpretato; in posta le righe vanno a capo con CRLF */
-function indirizzo(){var s=idea.value.trim(),c=s?TX.mail_con.replace('{idea}',function(){return s}):TX.mail_senza;return 'mailto:info@vedeasy.com?subject='+encodeURIComponent(TX.mail_oggetto)+'&body='+encodeURIComponent(c.replace(/\n/g,'\r\n'))}
-function esito(q){$('esito').textContent=q}
-idea.addEventListener('input',scrivo);
-idea.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();posta.click()}});
-posta.addEventListener('click',function(){posta.href=indirizzo();if(!ferma){guizzo=performance.now()}
-  /* sul telefono la tastiera nasconderebbe «Non si è aperta?»: si chiude */
-  if(matchMedia('(pointer:coarse)').matches)idea.blur();
-  var q=$('esito'),b=document.createElement('button');q.textContent=TX.dopo_invio+' ';b.type='button';b.className='cmsg';b.textContent=TX.copia_msg;
-  b.onclick=function(){var s=idea.value.trim(),testo=s?TX.mail_con.replace('{idea}',function(){return s}):TX.mail_senza;
-    copiaTesto(testo,function(){b.textContent=TX.msg_copiato;$('voce').textContent=TX.msg_copiato},function(){var a=document.createElement('textarea'),q=$('esito');a.readOnly=true;a.value=testo;a.setAttribute('aria-label',TX.copia_msg);q.textContent='';q.appendChild(a);a.select()})};
-  q.appendChild(b)});
-function copiaTesto(t,si,no){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(si,no);else no()}
-$('copia').onclick=function(){copiaTesto('info@vedeasy.com',
-  function(){$('copia').textContent=TX.copiato;$('voce').textContent=TX.copiato_voce;clearTimeout($('copia').t);$('copia').t=setTimeout(function(){$('copia').textContent=TX.copia},2600)},
-  function(){var r=document.createRange();r.selectNodeContents($('mail'));var s=getSelection();s.removeAllRanges();s.addRange(r);$('voce').textContent=TX.copia_no})};
-posta.href=indirizzo();
+/* ---------- IL FINALE: la pagina non spedisce niente, l'idea si copia e la si manda per email ---------- */
+var detto=0,copiata=false;
+/* una riga sola, sempre allo stesso posto: di norma dice che l'idea resta di chi scrive, dopo un tocco dice cosa è successo */
+function dico(q,voce){$('detta').textContent=q||TX.resta_tua;$('detta').classList.toggle('viva',!!q);
+  /* svuotata e riscritta: così anche il secondo tocco uguale viene letto */
+  if(voce){clearTimeout(detto);$('voce').textContent='';detto=setTimeout(function(){$('voce').textContent=voce},80)}}
+function scritta(b,q,torna){clearTimeout(b.t);b.textContent=q;b.classList.toggle('fatta',q!==torna);if(q!==torna)b.t=setTimeout(function(){scritta(b,torna,torna)},2500)}
+function riposo(){scritta($('prendi'),TX.copia_idea,TX.copia_idea);scritta($('copia'),TX.copia,TX.copia);conto()}
+/* prima la strada nuova; se manca o rifiuta (pagina senza https, browser dentro altre app) si seleziona il testo e si prova la vecchia */
+function copiaTesto(t,scegli,si,no){
+  function vecchia(){scegli();var ok=false;try{ok=document.execCommand('copy')}catch(e){}if(ok)si();else no()}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(si,vecchia);else vecchia()}
+function prendi(){
+  var q=idea.value.trim();
+  if(!q){dico(TX.vuoto,TX.vuoto);idea.focus({preventScroll:true});return}
+  copiaTesto(q,function(){idea.focus({preventScroll:true});idea.setSelectionRange(0,idea.value.length)},function(){
+    copiata=true;scritta($('copia'),TX.copia,TX.copia);scritta($('prendi'),TX.copiata,TX.copia_idea);dico(TX.incolla,TX.incolla+' info@vedeasy.com');if(!ferma)guizzo=performance.now();
+    if(idea.selectionStart!==idea.selectionEnd)idea.setSelectionRange(idea.value.length,idea.value.length);
+    /* sul telefono la tastiera si chiude, così si vede dove mandarla */
+    if(document.activeElement===idea&&matchMedia('(pointer:coarse)').matches)$('prendi').focus({preventScroll:true})
+  },function(){dico(TX.copia_idea_no,TX.copia_idea_no)})
+}
+function prendiIndirizzo(){
+  copiaTesto('info@vedeasy.com',function(){var x=document.createRange();x.selectNodeContents($('mail'));var s=getSelection();s.removeAllRanges();s.addRange(x)},function(){
+    getSelection().removeAllRanges();scritta($('copia'),TX.copiato,TX.copia);scritta($('prendi'),TX.copia_idea,TX.copia_idea);
+    /* negli appunti sta una cosa sola: se prima c'era l'idea, va detto, anche al secondo tocco */
+    if(copiata){dico(TX.sostituita,TX.sostituita)}else dico('',TX.copiato_voce)
+  },function(){dico(TX.copia_no,TX.copia_no)})
+}
+idea.addEventListener('input',function(){scritta($('prendi'),TX.copia_idea,TX.copia_idea);scrivo()});
+idea.addEventListener('scroll',function(){eco.scrollTop=idea.scrollTop});
+idea.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(!e.repeat)prendi()}});
+$('prendi').onclick=prendi;$('copia').onclick=prendiIndirizzo;
+/* quando il finale cambia altezza il pesce si rimette nello spazio che resta */
+function sistema(){if(!dentro||!document.body.classList.contains('fine'))return;luoghi();ritaglia();if(ferma){salda();disegna()}}
+if(window.ResizeObserver){var guarda=new ResizeObserver(sistema);guarda.observe($('scrivi'));guarda.observe($('frase'))}
 
 /* la pagina scorre col dito se serve; il pesce si fa trascinare solo finché nella riga non c'è niente */
 function tocco(f){cv.style.touchAction=f==='libero'&&!lett.length&&document.documentElement.scrollHeight<=innerHeight?'none':''}
 
-/* ---------- SCRIVIMI, RIVEDI, FERMA, LINGUA ---------- */
-var ritorno=null,voluto=false,altra=document.querySelector('#lingue a:not([aria-current])'),altraBase=altra&&altra.getAttribute('href');
+/* ---------- RIVEDI, LINGUA ---------- */
+var voluto=false,altra=document.querySelector('#lingue a:not([aria-current])'),altraBase=altra&&altra.getAttribute('href');
 /* l'altra lingua si apre allo stesso passo: le storie hanno gli stessi 35 passi */
 function lingua(c,q){if(altra)altra.href=altraBase+(ferma?(voluto?'?voluto':'?fermo'):auto?'?vivo':'')+'#'+c+'-'+q}
-$('scr').onclick=function(){var da=dentro?[ci,pi]:[0,0],coda=IDEE.length-1;auto=false;vai(coda,IDEE[coda].p.length-1);ritorno=da;stato();
-  /* sul telefono la tastiera coprirebbe la domanda: il cursore va nella riga solo con il mouse */
-  if(matchMedia('(pointer:fine)').matches)idea.focus({preventScroll:true});else $('domanda').focus({preventScroll:true})};
-$('rivedi').onclick=function(){var k=ritorno||[0,0];ritorno=null;auto=!calmo&&!voluto;if(!calmo&&!voluto)sblocca();vai(k[0],k[1]);pb.focus({preventScroll:true})};
+$('rivedi').onclick=function(){auto=!calmo&&!voluto;if(!calmo&&!voluto)sblocca();vai(0,0);pb.focus({preventScroll:true})};
 
 /* ---------- LA TASTIERA DEL TELEFONO ---------- */
 var vv=window.visualViewport;
-function tastiera(){var su=!!vv&&document.activeElement===idea&&matchMedia('(pointer:coarse)').matches&&vv.height<lh-120;
+function inCampo(){var a=document.activeElement;return a===idea}
+function tastiera(){var su=!!vv&&inCampo()&&matchMedia('(pointer:coarse)').matches&&vv.height<lh-120;
   if(su===document.body.classList.contains('tast')&&!su)return;
-  document.body.classList.toggle('tast',su);document.body.style.height=su?vv.height+'px':'';if(su)scrollTo(0,0);
+  document.body.classList.toggle('tast',su);document.body.classList.toggle('bassa',su&&vv.height<=400);document.body.style.height=su?vv.height+'px':'';if(su){scrollTo(0,0);if(idea.selectionEnd===idea.value.length)idea.scrollTop=1e4}
   if(dentro){luoghi();ritaglia();if(ferma){salda();disegna()}}}
 if(vv)vv.addEventListener('resize',tastiera);
 idea.addEventListener('blur',function(){setTimeout(tastiera,60)});
@@ -593,8 +671,8 @@ document.addEventListener('visibilitychange',function(){
   if(document.hidden){if(auto||(!dentro&&!ferma)){sosp=true;clearTimeout(orol);clearTimeout(seq)}}
   else if(sosp){sosp=false;if(dentro)vai(ci,pi);else{orol=setTimeout(parti,prima?3200:1500);prima=false}}});
 var lw=0,lh=0;
-function prepara(){if(document.activeElement===idea&&innerWidth===lw&&matchMedia('(pointer:coarse)').matches){tastiera();return}
-  if(innerWidth===lw&&Math.abs(innerHeight-lh)<(matchMedia('(pointer:coarse)').matches?60:3))return;lw=innerWidth;lh=innerHeight;if(dentro)titolo();misura();ritaglia();salda();for(var i=0;i<(ferma?90:30);i++)passo();disegna()}
+function prepara(){if(inCampo()&&innerWidth===lw&&matchMedia('(pointer:coarse)').matches){tastiera();return}
+  if(innerWidth===lw&&Math.abs(innerHeight-lh)<(matchMedia('(pointer:coarse)').matches?60:3))return;lw=innerWidth;lh=innerHeight;if(dentro)titolo();conto();misura();ritaglia();salda();for(var i=0;i<(ferma?90:30);i++)passo();disegna()}
 addEventListener('resize',prepara);
 (document.fonts&&document.fonts.load?document.fonts.load('500 16px "DM Mono"'):Promise.resolve()).then(avvia,avvia);
 function avvia(){if(calmo)$('entra').className='si';stato();prepara();
