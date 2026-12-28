@@ -119,8 +119,7 @@ footer{padding:0 clamp(20px,4.4vw,56px) calc(10px + env(safe-area-inset-bottom))
 .fine .nati{display:none!important}
 #info{min-height:32px;padding:0 6px;font-size:inherit;color:#d7ffe4;text-decoration:underline;text-underline-offset:3px}
 .corta span{white-space:nowrap}
-/* a computer i dati aziendali stanno tutti in vista; sotto, sono in «Info» */
-@media (max-width:1099px){.corta .esteso{display:none}}
+/* in vista resta la partita IVA (serve nella pagina iniziale); i dati completi sono in «Info» */
 .corta{display:flex;justify-content:space-between;align-items:center;gap:0 10px;min-height:36px;border-top:1px solid rgba(156,196,173,.28)}
 .corta button{min-height:32px;padding:0 6px;font-size:inherit;color:#d7ffe4;text-decoration:underline;text-underline-offset:3px}
 #piede{display:none;position:absolute;left:0;right:0;bottom:100%;padding:12px clamp(20px,4.4vw,56px) 14px;background:#050807;border-top:1px solid #35e07a;text-align:center;z-index:3}
@@ -133,7 +132,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #35e07a;outline-offset:3p
 nav li button:focus-visible{outline-offset:-3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 [hidden]{display:none!important}
-@media (min-width:821px){footer{font-size:12px}}
+@media (min-width:821px){footer{font-size:12px}.corta,#piede .dati{justify-content:center;gap:0 32px}}
 @media (max-width:599px){#nati{font-size:12px}header small{font-size:11.5px}}
 @media (max-width:820px){.dati{justify-content:center;gap:0 14px;text-align:center}nav li button{font-size:11.5px}}
 @media (max-height:660px) and (max-width:559px),(max-height:660px) and (min-height:481px){header{padding-top:8px;min-height:30px}#frase{font-size:19px;min-height:2.65em}main{padding-bottom:4px}#nati{margin-top:8px;font-size:12px}.nato{min-height:28px}#dopo button{min-height:28px;font-size:12px}nav{padding-bottom:5px}.com button{min-height:38px;font-size:14px}footer{font-size:10.5px;line-height:1.4;padding-bottom:5px}.dati{padding-top:4px;gap:0 10px}footer a{padding:0}.fatto{padding:0}}
@@ -221,7 +220,7 @@ nav{padding-bottom:6px}
 <div class="com"><button id="ind" type="button" aria-label="Passo indietro">&lt;</button><button id="p" type="button">Pausa</button><button id="ava" type="button" aria-label="Passo avanti">&gt;</button></div>
 </nav>
 <footer>
-<p class="corta"><span class="esteso">Vedeasy di Castronovo Giuseppe</span><span class="esteso">Via Aosta n°4, 20155 Milano</span><span class="esteso">C.F.: CSTGPP76D15G273A</span><span>P.IVA: 03124310842</span><span>Fatto con l&#x27;AI</span><a href="/privacy.html" target="_blank" rel="noopener">Privacy</a><button id="info" type="button" aria-expanded="false" aria-controls="piede">Info</button></p>
+<p class="corta"><span>P.IVA: 03124310842</span><span>Fatto con l&#x27;AI</span><a href="/privacy.html" target="_blank" rel="noopener">Privacy</a><button id="info" type="button" aria-expanded="false" aria-controls="piede">Info</button></p>
 <div id="piede">
 <address class="dati">
 <span>Vedeasy di Castronovo Giuseppe</span>
