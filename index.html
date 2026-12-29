@@ -183,6 +183,30 @@ nav{padding-bottom:6px}
 .bassa #idea,.bassa #eco{min-height:0}
 .bassa .riga-esito{font-size:12px;line-height:1.35}
 @media (max-height:480px) and (min-width:560px){.bassa #detta:not(.viva),.bassa #dove{display:none}}
+.film header,.film nav,.film #apre{display:none!important}
+.film main{position:static}
+.film footer{position:fixed;left:0;right:0;bottom:0;opacity:0;transition:opacity .25s}
+.film.tocca footer,.film footer:focus-within{opacity:1}
+#film{position:fixed;z-index:2;color:#fff;font-weight:500;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;pointer-events:none;text-shadow:0 0 6px #050807,0 0 18px #050807,0 0 34px #050807,0 0 34px #050807}
+#film b{display:inline-block;font-weight:500;animation:colpo .11s ease-out both}
+@keyframes colpo{0%{opacity:0;transform:scale(1.28)}30%{opacity:1}100%{opacity:1;transform:none}}
+.ferma #film b{animation-play-state:paused}
+#film.centro,#film.titolo{inset:0;display:block;height:max-content;margin:auto;padding:0 5vw;max-width:1500px;text-align:center;font-size:clamp(46px,8.6vw,138px)}
+#film.titolo{font-size:clamp(38px,min(7vw,12.5vh),124px)}
+#film.mezzo{max-width:7.2em}
+#film.giu{top:32vh}
+#film.giu,#film.mezzo{font-size:clamp(32px,min(5.6vw,10vh),100px)}
+#film.basso{left:0;right:0;bottom:7vh;padding:0 5vw;text-align:center;font-size:clamp(28px,min(4.2vw,8.2vh),82px)}
+#film.lato{left:57vw;right:3vw;top:0;bottom:0;height:max-content;margin:auto 0;text-align:left;font-size:clamp(28px,min(4.2vw,8.2vh),82px)}
+@media (max-aspect-ratio:4/5){#film.lato,#film.basso{left:0;right:0;top:auto;bottom:11vh;margin:0;padding:0 22px;text-align:left;font-size:clamp(32px,10vw,76px)}#film.centro,#film.titolo{padding:0 22px;text-align:left;font-size:clamp(46px,14.6vw,110px)}#film.titolo{font-size:clamp(40px,12.4vw,96px)}}
+#film.muto{visibility:hidden}
+#alone{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#alone i{position:absolute;left:0;top:0;width:512px;height:512px;will-change:transform;background:radial-gradient(circle closest-side,rgba(255,84,52,.23),rgba(255,84,52,.08) 45%,rgba(255,84,52,0))}
+#regia{pointer-events:auto;position:fixed;z-index:3;top:calc(14px + env(safe-area-inset-top));right:18px;display:flex;gap:8px}
+#regia>*{opacity:0;display:inline-flex;align-items:center;text-decoration:none;transition:opacity .25s;min-height:44px;padding:0 14px;color:#d7ffe4;background:rgba(5,8,7,.86);border:1px solid rgba(156,196,173,.5);font:inherit;font-size:14px;cursor:pointer}
+.tocca #regia>*,#regia:focus-within>*,.invito #regia>*{opacity:1}
+/* a movimento fermo lo spot non c'è: resta un bottone solo, che apre già la storia intera */
+.fermo #intera{display:none}
 </style>
 </head>
 <body>
@@ -198,6 +222,8 @@ nav{padding-bottom:6px}
 <noscript><style>#entra,#f,.corta{display:none!important}#piede{display:block!important;position:static!important}body{height:auto!important}main{flex:1 0 auto}#apre{position:static;padding:24px 20px}.senza a{display:inline-block;padding:10px 8px;color:#9ff0bd}.senza a[aria-current]{display:none}</style><p class="sotto">Giuseppe Castronovo</p><p class="chi">Imprenditore. Con l&#x27;AI porto un&#x27;idea fino a un prototipo che si può provare.</p><p class="senza">La storia animata si vede con JavaScript acceso.</p><p class="senza"><a href="privacy.html">Privacy</a> <a href="./" hreflang="it" lang="it" aria-label="Italiano" aria-current="true">IT</a><a href="en/" hreflang="en" lang="en" aria-label="English">EN</a></p></noscript>
 <button id="entra" type="button">Guarda la storia</button>
 </div>
+<p id="film" aria-hidden="true" hidden></p>
+<p id="regia" hidden><button id="sosta" type="button"></button><button id="salta" type="button"></button></p>
 <p id="frase" hidden aria-hidden="true"><span><span id="r"></span><i></i></span></p>
 <h2 class="sr" id="domanda" tabindex="-1" hidden></h2>
 <div id="scrivi" role="group" aria-labelledby="domanda" hidden>
@@ -211,7 +237,7 @@ nav{padding-bottom:6px}
 <p class="riga-esito" id="detta"></p>
 </div>
 <p id="nati" hidden><span class="et">I miei progetti</span> <span><a class="nato" href="https://vedeasy.com" target="_blank" rel="noopener" aria-label="vedeasy.com, si apre in una scheda nuova">vedeasy.com</a><a class="nato" href="https://www.grattaparola.com" target="_blank" rel="noopener" aria-label="grattaparola.com, si apre in una scheda nuova">grattaparola.com</a></span></p>
-<p id="dopo" hidden><button type="button" id="rivedi">Rivedi la storia</button></p>
+<p id="dopo" hidden><button type="button" id="rivedi">Rivedi la storia</button><button type="button" id="intera">La storia intera</button></p>
 <p class="sr" id="voce" aria-live="polite"></p>
 <ol class="sr" id="tutto" aria-label="Tutto il racconto"></ol>
 </main>
@@ -239,7 +265,7 @@ nav{padding-bottom:6px}
    IDEE: n = una parola, a = anno, s = segno della scia, p = passi [frase, disegno o più disegni in fila, attesa in più].
    Protagonista: Giuseppe, in prima persona. Un passo solo se l'immagine cambia; circa due secondi l'uno; frasi fino a 38 caratteri.
    Regola: c'è un solo oggetto rosso ed è l'idea. Nasce punto, esce storta come sesto dito, finisce pesce. */
-var TX={"titolo":"Giuseppe Castronovo, la mia storia con l'AI","descrizione":"Imprenditore. Con l'AI porto un'idea fino a un prototipo che si può provare. Prima dell'AI c'era un food truck.","og_descrizione":"Non so scrivere codice. Con l'AI porto le idee fuori dal cassetto. Ecco come ci sono arrivato.","og_locale":"it_IT","sotto_nome":"Porto le idee fuori dal cassetto","storia":"Giuseppe Castronovo, la mia storia con l'AI","chi":"Imprenditore. Con l'AI porto un'idea fino a un prototipo che si può provare.","senza_js":"La storia animata si vede con JavaScript acceso.","guarda":"Guarda la storia","nati":"I miei progetti","e_":"e","nuova_scheda":"si apre in una scheda nuova","tappe":"Le tappe","indietro":"Passo indietro","avanti":"Passo avanti","pausa":"Pausa","riprendi":"Riprendi","ricomincia":"Ricomincia","ferma":"Ferma il movimento","riavvia":"Riavvia il movimento","tutto":"Tutto il racconto","fatto":"Fatto con l'AI","fatto_lungo":"Testi, disegni e pagina realizzati con l'AI, con la guida e il controllo di una persona.","info":"Info","chiudi":"Chiudi","fino_a":"a","mese_lungo":"dicembre","mese_breve":"dic.","pioggia":["AIGENERATED","IDEA","PROVA","MANO","RIPROVA","CARTA"],"alfabeto":"AIGENRTDPOVMSC01","email":"info@vedeasy.com\n\nCiao Giuseppe,\nho visto la tua storia con l'AI. La mia idea è questa:\n\n{idea}\n\nSecondo te può diventare qualcosa da provare?","contesto":"Dimmi cosa fa e per chi, in una frase che stia nel pesce.","idea_label":"La tua idea, in una frase","idea_segnaposto":"la tua idea","ancora":"ancora {n}","vuoto":"Il pesce è vuoto. Scrivi la tua idea.","mandamela":"Mandamela a","copia_idea":"Copia messaggio","copiata":"Copiato","incolla":"Copiato. Incollalo in una nuova email e sposta l'indirizzo nel campo «A».","copia_idea_no":"Copia non riuscita. L'idea è selezionata: copiala e mandamela.","troppo_uno":"Il pesce è pieno: 1 carattere resta fuori, ma si copia.","troppo":"Il pesce è pieno: {n} caratteri restano fuori, ma si copiano.","rivedi":"Rivedi la storia","torna":"Torna alla storia","cf":"C.F.:","piva":"P.IVA:","via":"Via Aosta n°4, 20155 Milano","privacy":"Privacy"},
+var TX={"titolo":"Giuseppe Castronovo, la mia storia con l'AI","descrizione":"Imprenditore. Con l'AI porto un'idea fino a un prototipo che si può provare. Prima dell'AI c'era un food truck.","og_descrizione":"Non so scrivere codice. Con l'AI porto le idee fuori dal cassetto. Ecco come ci sono arrivato.","og_locale":"it_IT","sotto_nome":"Porto le idee fuori dal cassetto","storia":"Giuseppe Castronovo, la mia storia con l'AI","chi":"Imprenditore. Con l'AI porto un'idea fino a un prototipo che si può provare.","senza_js":"La storia animata si vede con JavaScript acceso.","guarda":"Guarda la storia","nati":"I miei progetti","e_":"e","nuova_scheda":"si apre in una scheda nuova","tappe":"Le tappe","indietro":"Passo indietro","avanti":"Passo avanti","pausa":"Pausa","riprendi":"Riprendi","ricomincia":"Ricomincia","ferma":"Ferma il movimento","riavvia":"Riavvia il movimento","tutto":"Tutto il racconto","fatto":"Fatto con l'AI","fatto_lungo":"Testi, disegni e pagina realizzati con l'AI, con la guida e il controllo di una persona.","info":"Info","chiudi":"Chiudi","fino_a":"a","mese_lungo":"dicembre","mese_breve":"dic.","pioggia":["AIGENERATED","IDEA","PROVA","MANO","RIPROVA","CARTA"],"alfabeto":"AIGENRTDPOVMSC01","email":"info@vedeasy.com\n\nCiao Giuseppe,\nho visto la tua storia con l'AI. La mia idea è questa:\n\n{idea}\n\nSecondo te può diventare qualcosa da provare?","contesto":"Dimmi cosa fa e per chi, in una frase che stia nel pesce.","idea_label":"La tua idea, in una frase","idea_segnaposto":"la tua idea","ancora":"ancora {n}","vuoto":"Il pesce è vuoto. Scrivi la tua idea.","mandamela":"Mandamela a","copia_idea":"Copia messaggio","copiata":"Copiato","incolla":"Copiato. Incollalo in una nuova email e sposta l'indirizzo nel campo «A».","copia_idea_no":"Copia non riuscita. L'idea è selezionata: copiala e mandamela.","troppo_uno":"Il pesce è pieno: 1 carattere resta fuori, ma si copia.","troppo":"Il pesce è pieno: {n} caratteri restano fuori, ma si copiano.","rivedi":"Rivedi la storia","torna":"Torna alla storia","salta":"Salta","rivedi_spot":"Rivedi lo spot","intera":"La storia intera","cf":"C.F.:","piva":"P.IVA:","via":"Via Aosta n°4, 20155 Milano","privacy":"Privacy"},
 IDEE=[{"n":"Prima","a":"2015 > 2022","s":".","p":[["Nel 2015 fondo una rete di food truck.",["punto","furgone"],0],["Nel 2020 metto il pranzo in un locker.",["locker"],200],["Nel 2022 vendo la startup.",["furgonevia"],0],["Ho idee, ma non so scrivere codice.",["graffe"],300]]},{"n":"Errore","a":"2023","s":":","p":[["Nel 2023 chiedo una mano all'AI.",["mano6"],0],["Eccola. Con sei dita.",["mano6r"],300],["Sbagliata. Ma un attimo fa non c'era.",["ditofine"],400]]},{"n":"Prove","a":"2023 > 2025","s":"-","p":[["Riprovo ogni giorno.",["mano6r","mano5"],0],["Quasi due anni così. Niente corsi.",["giorni"],0],["Creo immagini, voci, musica.",["imm","onda","nota"],0],["Poi una miniserie in sei episodi.",["episodi"],0],["Dalle prove nasce un metodo.",["metodo"],300],["I tool cambiano. Il metodo resta.",["flusso","bussola"],300]]},{"n":"Parola","a":"2025 > 2026","s":"=","p":[["Costruisco un prototipo parlando.",["fumetto","prova"],0],["Mi sento con i super poteri.",["potere"],300],["E ancora non so scrivere codice.",["graffe2"],200],["Oltre venti assistenti AI. Decido io.",["squadra"],0]]},{"n":"Metodo","a":"2026","s":"+","p":[["Porto il metodo in agenzie e aziende.",["team","tavolo"],500],["Le loro idee, ferme in un cassetto.",["cassetto"],200],["Diventano cose da provare.",["manoidea","premi"],0],["Poi passano a chi sviluppa.",["passa"],0]]},{"n":"Idea","a":"dicembre 2026","s":"*","p":[["E un'idea tutta mia?",["punto"],0],["L'AI può clonare una voce.",["voce","voce2"],0],["Come so che sei davvero tu?",["chi"],300],["Martedì penso a una risposta.",["difesa"],0],["È di carta. Una parola da grattare.",["tessera"],300],["Venerdì deposito la domanda.",["deposito"],0],["La mia regola: usare l'AI",["griglia"],200],["per trovare dove serve ancora",["cerca"],200],["qualcosa di umano.",["umano"],700]]},{"n":"Domani","a":"adesso","s":"#","p":[["Dove mi porterà?",["punto"],0],["Idee sullo schermo. Idee tra le mani.",["prova","tocca"],300],["L'AI ha cambiato le regole del gioco.",["pedone","regina"],600],["Per me, e per chi ha un'idea.",["gente"],300],["Hai un'idea ferma in un cassetto?",["aperto","libero"],1500]]}];
 var W='AIGENERATED',$=function(i){return document.getElementById(i)},cv=$('c'),g=cv.getContext('2d'),t=$('t'),r=$('r'),pb=$('p');
 var calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,ferma=calmo,dentro=false;
@@ -424,7 +450,7 @@ function passo(){
   for(var yy=v0;yy<=v1;yy++)for(var xx=x0;xx<=x1;xx++){var u=Math.hypot(xx*cw-mx,yy*ch-my);if(u<q){var k=yy*cols+xx,s=.75*(1-u/q);if(lum[k]<s){lum[k]=s;if(Math.random()<.2)car[k]=mischia()}}}
   for(var o=onde.length-1;o>=0;o--){var e=onde[o];e.r+=26;e.f*=.95;for(i=0;i<n;i++){u=Math.hypot((i%cols)*cw-e.x,(i/cols|0)*ch-e.y);if(Math.abs(u-e.r)<16&&lum[i]<e.f){lum[i]=e.f;car[i]=mischia()}}if(e.f<.08)onde.splice(o,1)}
   /* le lettere scartate cadono, quelle nuove arrivano */
-  tempo+=.042;if(forma==='libero'&&!voli.length)nuota();if(VIVE[forma])ritaglia();
+  tempo+=.042;if(forma==='libero'&&!voli.length)nuota();if(VIVE[forma]&&!girando)ritaglia();
   volo(performance.now());
   for(j=cadono.length-1;j>=0;j--){var z=cadono[j];z.v+=.045;z.y+=z.v;z.l*=.95;if(z.y>rows||z.l<.08)cadono.splice(j,1)}
   for(k=0;k<n;k++){om[k]*=.965;if(att[k])continue;cl[k]+=(tl[k]-cl[k])*.45;cr[k]+=(tr_[k]-cr[k])*.45;if((cl[k]>.1||cr[k]>.1)&&Math.random()<.025)car[k]=mischia()}
@@ -450,7 +476,7 @@ function disegna(){
   g.setTransform(1,0,0,1,0,0);g.fillStyle='#050807';g.fillRect(0,0,cv.width,cv.height);
   spinta+=((performance.now()-mosso<900?1:0)-spinta)*.12;luce();if(lR>4){var G=g.createRadialGradient(lX*dpr,lY*dpr,0,lX*dpr,lY*dpr,lR*dpr);G.addColorStop(0,'rgba(255,84,52,.23)');G.addColorStop(.45,'rgba(255,84,52,.08)');G.addColorStop(1,'rgba(255,84,52,0)');g.fillStyle=G;g.fillRect((lX-lR)*dpr,(lY-lR)*dpr,2*lR*dpr,2*lR*dpr)}
   var aw=cw*dpr,ah=ch*dpr,fondo=lett.length&&forma==='libero'?.3:1;
-  for(var j=0;j<rows;j++)for(var i=0;i<cols;i++){var k=j*cols+i,a=i*cw,b=j*ch,q=lum[k]*(dentro?CALMA[ci]||.2:1),z=0,pieno=0;if(lR>4){var u=Math.hypot(a-lX,b-lY);if(u<lR*1.5)q*=1+1.5*(1-u/lR/1.5)}
+  for(var j=0;j<rows;j++)for(var i=0;i<cols;i++){var k=j*cols+i,a=i*cw,b=j*ch,q=lum[k]*(girando?(FILM[qn]&&FILM[qn].piove)||0:dentro?CALMA[ci]||.2:1),z=0,pieno=0;if(lR>4){var u=Math.hypot(a-lX,b-lY);if(u<lR*1.5)q*=1+1.5*(1-u/lR/1.5)}
     for(var m=0;m<vie.length;m++){var h=vie[m];if(b>h[1]-ch&&b<h[3]&&a>h[0]-cw&&a<h[2]){q*=h[4];break}}
     if(cr[k]>cl[k]&&cr[k]>.08){z=pieno=1;q=Math.max(q*.5,cr[k])*fondo}else if(cl[k]>.08)pieno=1,q=Math.max(q,.18+cl[k]*.8);else if(om[k]>.05)q=Math.max(q,om[k]);
     if(q<.05)continue;
@@ -462,10 +488,10 @@ function disegna(){
   parole()
 }
 var ult=0;
-function giro(ora){if(ferma)return;requestAnimationFrame(giro);if(document.hidden)return;if(ora-ult>=38){ult=ora;passo();disegna()}else if(voli.length||semi.length||inVolo()){volo(ora);disegna()}}
+function giro(ora){if(ferma)return;requestAnimationFrame(giro);if(document.hidden)return;if(ora-ult>=(girando?30:38)){var dt=Math.min(.12,(ora-ult)/1000);ult=ora;if(girando)motore(dt);passo();disegna()}else if(voli.length||semi.length||inVolo()){volo(ora);disegna()}}
 
 /* ---------- IL NOME SI SCRIVE DA SOLO ---------- */
-var timer=0;
+var timer=0,girando=false;
 function genera(){clearInterval(timer);var n=0;lettere.forEach(function(b){b.className='x'});
   timer=setInterval(function(){n++;lettere.forEach(function(b,i){var fine=6+i*3;if(n<fine)b.textContent=GL[mischia()];else if(n===fine){b.textContent=W[i];b.className='';accendi(i)}});if(n>6+W.length*3)clearInterval(timer)},45)}
 function nome(){clearInterval(timer);lettere.forEach(function(b,i){b.textContent=W[i];b.className=''})}
@@ -482,7 +508,7 @@ function vai(c,q){
   clearTimeout(orol);clearTimeout(seq);finito=false;
   if(!dentro){var h=t.getBoundingClientRect();dentro=true;clearInterval(timer);$('apre').hidden=true;$('nome').hidden=$('motto').hidden=$('lingue').hidden=$('frase').hidden=$('nav').hidden=false;$('nav').className='';
     /* il nome si scioglie nella prima mano */
-    if(!ferma)for(var j=Math.max(0,h.top/ch|0);j<=h.bottom/ch&&j<rows;j++)for(var i=Math.max(0,h.left/cw|0);i<=h.right/cw&&i<cols;i++)if(Math.random()<.7)cl[j*cols+i]=.9;luoghi()}
+    if(!ferma&&h.width)for(var j=Math.max(0,h.top/ch|0);j<=h.bottom/ch&&j<rows;j++)for(var i=Math.max(0,h.left/cw|0);i<=h.right/cw&&i<cols;i++)if(Math.random()<.7)cl[j*cols+i]=.9;luoghi()}
   var nuova=c!==ci;ci=c;pi=q;var d=IDEE[c],s=d.p[q],ultimo=q===d.p.length-1,coda=c===IDEE.length-1&&ultimo;
   /* chi torna al finale ritrova l'idea che ha scritto */
   if(coda&&!document.body.classList.contains('fine'))riposo();
@@ -524,7 +550,7 @@ pb.onclick=function(){
   if(r.textContent!==IDEE[ci].p[pi][0])vai(ci,pi);else orol=setTimeout(avanti,500);
   stato()
 };
-function manda(k){if(!dentro){auto=!calmo;vai(0,0);return}if(k>0){if(ci===IDEE.length-1&&pi===IDEE[ci].p.length-1)return;auto=false;avanti()}else if(ci||pi){auto=false;dietro()}}
+function manda(k){if(girando)return;if(!dentro){auto=!calmo;vai(0,0);return}if(k>0){if(ci===IDEE.length-1&&pi===IDEE[ci].p.length-1)return;auto=false;avanti()}else if(ci||pi){auto=false;dietro()}}
 $('ava').onclick=function(){manda(1)};$('ind').onclick=function(){manda(-1)};$('entra').onclick=function(){if(!calmo)sblocca();auto=!calmo;vai(0,0);pb.focus({preventScroll:true})};
 addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey||/^(INPUT|TEXTAREA)$/.test(e.target.tagName)||(e.target.closest&&e.target.closest('#scrivi,#nati,#dopo,footer')))return;if(e.key==='ArrowRight')manda(1);else if(e.key==='ArrowLeft'&&dentro)manda(-1)});
 
@@ -671,16 +697,120 @@ cv.addEventListener('pointercancel',function(){mx=my=-1e4},{passive:true});
 var sosp=false,prima=false;
 document.addEventListener('visibilitychange',function(){
   if(document.hidden){if(auto||(!dentro&&!ferma)){sosp=true;clearTimeout(orol);clearTimeout(seq)}}
-  else if(sosp){sosp=false;if(dentro)vai(ci,pi);else{orol=setTimeout(parti,prima?3200:1500);prima=false}}});
+  else if(sosp){sosp=false;if(dentro)vai(ci,pi);else{orol=setTimeout(parti,document.body.classList.contains('film')?250:prima?3200:1500);prima=false}}});
 var lw=0,lh=0;
 function prepara(){if(inCampo()&&innerWidth===lw&&matchMedia('(pointer:coarse)').matches){tastiera();return}
-  if(innerWidth===lw&&Math.abs(innerHeight-lh)<(matchMedia('(pointer:coarse)').matches?60:3))return;lw=innerWidth;lh=innerHeight;if(dentro)titolo();conto();misura();ritaglia();salda();for(var i=0;i<(ferma?90:30);i++)passo();disegna()}
+  if(innerWidth===lw&&Math.abs(innerHeight-lh)<(matchMedia('(pointer:coarse)').matches?60:3))return;lw=innerWidth;lh=innerHeight;if(dentro&&!girando)titolo();conto();misura();ritaglia();salda();for(var i=0;i<(ferma?90:30);i++)passo();disegna()}
 addEventListener('resize',prepara);
 (document.fonts&&document.fonts.load?document.fonts.load('500 16px "DM Mono"'):Promise.resolve()).then(avvia,avvia);
 function avvia(){if(calmo)$('entra').className='si';stato();prepara();
   var h=/^#(\d+)-(\d)$/.exec(location.hash);if(h&&IDEE[h[1]]&&IDEE[h[1]].p[h[2]]){voluto=/voluto/.test(location.search);ferma=ferma||voluto||/fermo/.test(location.search);auto=/vivo/.test(location.search);if(!ferma)requestAnimationFrame(giro);vai(+h[1],+h[2]);return}
-  if(ferma){nome();$('lingue').hidden=$('nav').hidden=false;$('nav').className='tutte';luoghi();disegna();return}genera();requestAnimationFrame(giro);if(document.hidden)sosp=prima=true;else orol=setTimeout(parti,3200)}
-function parti(){auto=true;var q=document.activeElement===$('entra');vai(0,0);if(q)pb.focus({preventScroll:true})}
+  if(ferma){nome();$('lingue').hidden=$('nav').hidden=false;$('nav').className='tutte';luoghi();disegna();return}genera();requestAnimationFrame(giro);if(document.hidden)sosp=prima=true;else orol=setTimeout(parti,document.body.classList.contains('film')?250:3200)}
+function parti(){if(document.body.classList.contains('film')){ciak();return}auto=true;var q=document.activeElement===$('entra');vai(0,0);if(q)pb.focus({preventScroll:true})}
+
+/* ---------- LO SPOT IN FORMA DI FILM: inquadrature, stacchi secchi, niente interfaccia ---------- */
+var FILM=[{"d": 0.4}, {"d": 1.9, "f": "conta", "conta": 0.3, "z": [1.9, 1.98], "zt": [1.3, 1.36], "k": [-6, -8], "c": [0.5, 0.5], "ct": [0.5, 0.47]}, {"d": 1.2, "f": "conta6", "trema": 0, "z": [1.9, 1.06], "zt": [1.3, 0.98], "k": [-2, -6], "c": [0.5, 0.5], "ct": [0.5, 0.47]}, {"d": 0.2}, {"d": 1.2, "f": "punto", "z": [0.76, 0.9], "c": [0.5, 0.8], "zt": [0.6, 0.72], "ct": [0.5, 0.5], "pt": "basso", "t": "Ho idee.", "p": "titolo giu"}, {"d": 1.9, "f": "parentesi", "attorno": 1, "z": [1.25, 1.04], "zt": [0.9, 0.98], "pt": "basso", "t": "Non so scrivere codice.", "p": "titolo mezzo"}, {"d": 0.5, "s": [["2015"], ["20", "15"]]}, {"d": 2.0, "f": "furgone", "z": [0.86, 0.92], "c": [0.08, 0.5], "c2": [0.8, 0.5], "t": "Fondo una rete di food truck.", "p": "basso"}, {"d": 0.5, "s": [["2020"], ["20", "20"]]}, {"d": 2.0, "f": "locker", "z": [0.9, 0.97], "t": "Metto il pranzo in un locker.", "p": "basso"}, {"d": 0.5, "s": [["2022"], ["20", "22"]]}, {"d": 1.4, "f": "furgonevia", "z": [0.94, 0.7], "c": [0.5, 0.5], "c2": [1, 0.4], "zt": [1, 0.8], "t": "Vendo la startup.", "p": "basso"}, {"d": 0.5, "s": [["2023"], ["20", "23"]]}, {"d": 1.6, "t": "Chiedo una mano all'AI.", "p": "titolo"}, {"d": 1.9, "f": [[0, "mano6"], [0.7, "mano6r"]], "trema": 0.7, "z": [0.94, 1], "t": "Eccola. Con sei dita.", "p": "lato"}, {"d": 1.8, "f": "ditofine", "z": [1, 2.3], "c": [0.5, 0.5], "c2": [1, 0.1], "zt": [1, 1.35], "ct": [0.5, 0.5], "ct2": [1, 1], "t": "Un attimo fa non c'era.", "p": "lato"}, {"d": 1.4, "f": [[0, "giorni"], [0.35, "imm"], [0.7, "onda"], [1.05, "nota"]], "alterna": 1, "t": "Riprovo ogni giorno.", "p": "basso"}, {"d": 1.7, "f": [[0, "volto"], [0.35, "episodi"], [0.7, "schermo"], [1.05, "mano5"]], "alterna": 1, "t": "Per quasi due anni.", "p": "basso"}, {"d": 1.5, "f": "metodo", "volo": 1, "z": [0.92, 0.92], "piove": 0.5, "t": "Nasce un metodo.", "p": "basso"}, {"d": 0.9, "f": "fumetto", "z": [0.92, 0.98], "t": "Parlo.", "p": "lato"}, {"d": 1.6, "f": "prova", "z": [0.96, 0.96], "t": "Costruisco un prototipo.", "p": "lato"}, {"d": 0.3}, {"d": 1.3, "f": "potere", "z": [0.84, 1.06], "c": [0.5, 1], "t": "Mi sento con i", "p": "basso"}, {"d": 1.5, "s": [["SUPER", "POTERI"], ["SUPER", "POTERI"]], "cresce": 1}, {"d": 2.0, "f": "graffe2", "z": [1, 1], "t": "E ancora non so scrivere codice.", "p": "lato"}, {"d": 2.4, "f": "tavolo", "z": [1, 1], "t": "Porto il metodo in agenzie e aziende.", "p": "lato"}, {"d": 1.9, "f": "cassetto", "z": [0.9, 1], "t": "Le loro idee, nel cassetto.", "p": "lato"}, {"d": 1.7, "f": "premi", "z": [1.5, 1.42], "c": [1, 0.6], "zt": [1.16, 1.1], "ct": [0.5, 1], "t": "Diventano cose da provare.", "p": "lato"}, {"d": 1.8, "f": [[0, "voce"], [0.8, "voci"]], "insieme": 1, "t": "L'AI può clonare una voce.", "p": "basso"}, {"d": 1.8, "f": "lontani", "z": [1.2, 1.2], "zt": [1, 1], "t": "Sei davvero tu?", "p": "titolo mezzo"}, {"d": 2.8, "f": "tessera", "z": [0.92, 1], "t": "La mia idea: una parola da grattare.", "p": "lato"}, {"d": 1.35, "f": "conta", "conta": 0.2, "z": [0.97, 1], "muto": 1, "t": "Serve ancora qualcosa di umano.", "p": "lato"}, {"d": 2.4, "f": "palmo", "volo": 1, "z": [1, 1], "t": "Serve ancora qualcosa di umano.", "p": "lato"}, {"d": 0.3}];
+var fil=$('film'),qn=-1,qt=0,qp=0,qf=null,ndita=0,sosta=false,scr=null,scz=1;
+function stretto(){return innerWidth<innerHeight*.8}
+/* le dita si accendono una alla volta: pollice, quattro dita, e la sesta è rossa */
+function conta(n){v(n?.3:.08);R(-24,2,38,40,12);v(.98);if(n>0)gira(-20,30,-.95,function(){R(-4,-28,8,30,4)});
+  [-20,-10.5,-1,8.5].forEach(function(k,i){if(n>i+1)gira(k,12,k*.012,function(){R(-3.8,-[32,42,45,40][i]-6,7.6,[32,42,45,40][i]+6,3.8)})})}
+D.conta=function(){conta(ndita)};
+D.conta6=function(){conta(5);x(1);dito()};
+/* nel palmo c'è la stessa tessera vista un attimo prima: un rettangolo rosso e basta sembrava un cuore */
+D.palmo=function(){mano(1);buca(function(){R(-18,1.5,26,36,3)});T(-5,19.5,.36,D.tessera)};
+D.parentesi=function(){v(.9);graffa()};
+/* due persone ai bordi, il vuoto in mezzo */
+D.lontani=function(){var q=innerWidth/scala/2;if(!stretto()){persona(20-q,0,.95);persona(q-20,0,.95);return}
+  /* in piedi: una sopra e una sotto le parole, grandi quanto lo spazio che resta */
+  var a=fil.offsetHeight/2/scala+5,b=innerHeight/2/scala-5,k=Math.min(1,(b-a)/67),y=(a+b)/2;T(17-q,-y,k,function(){persona(0,2.7,.95)});T(q-17,y,k,function(){persona(0,2.7,.95)})};
+/* la stessa voce due volte: affiancate a computer, una sopra l'altra sul telefono */
+D.voci=function(){if(stretto()){D.voce2();return}[-56,56].forEach(function(k){T(k,0,1,function(){onda(0,64,.95,false)})});x(1);C(0,0,5.5+Math.sin(tempo*4))};
+/* parole enormi fatte di caratteri, a tutto schermo */
+D.scritta=function(){var W_=oc.width,H_=oc.height,n=scr.length,l=Math.max.apply(null,scr.map(function(s){return s.length})),ax=SS/cw,ay=SS/ch,w=innerWidth*(stretto()?.92:.86),h=innerHeight*(innerHeight<480?.68:.82),p=Math.min(w/(l*.62),h/(n*.86))*scz;
+  /* sul telefono, in piedi, le lettere si allungano per riempire lo schermo */
+  var su=stretto()?Math.min(2.3,innerHeight*.62/(p*n*.86)):1;og.setTransform(ax,0,0,ay*su,W_/2,H_/2);og.font='500 '+p+'px "DM Mono",monospace';og.textAlign='center';og.textBaseline='middle';og.lineJoin='round';og.lineWidth=p*(l>4?.085:.05);v(1);
+  scr.forEach(function(s,i){var y=(i-(n-1)/2)*p*.86+p*.03;og.fillText(s,0,y);og.strokeText(s,0,y)})};
+function liscia(q){return q<=0?0:q>=1?1:q*q*(3-2*q)}
+/* quanto è grande un disegno, anche mentre si muove: sinistra, alto, destra, basso (in unità del disegno) */
+var ingombri={},pz=document.createElement('canvas'),pg=pz.getContext('2d',{willReadFrequently:true});pz.width=240;pz.height=160;
+function ingombro(f){if(ingombri[f])return ingombri[f];var o=og,q=tempo,n=ndita,b=[120,80,-120,-80],i,d;og=pg;ndita=5;pg.setTransform(1,0,0,1,120,80);
+  for(i=0;i<8;i++){tempo=i*.4;pg.save();D[f]();pg.restore()}
+  og=o;tempo=q;ndita=n;d=pg.getImageData(0,0,240,160).data;pg.setTransform(1,0,0,1,0,0);pg.clearRect(0,0,240,160);
+  for(i=0;i<38400;i++)if(d[i*4+3]>40){var x=i%240-120,y=(i/240|0)-80;b=[Math.min(b[0],x),Math.min(b[1],y),Math.max(b[2],x+1),Math.max(b[3],y+1)]}
+  return ingombri[f]=b}
+function figura(s){if(!Array.isArray(s.f))return ingombro(s.f);if(!s.insieme)return ingombro(s.f[qp][1]);
+  return s.f.map(function(k){return ingombro(k[1])}).reduce(function(a,b){return[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])]})}
+/* lo spazio che le parole lasciano libero: di fianco sul computer, sopra negli altri casi */
+function spazio(){var m=Math.min(innerWidth,innerHeight)*.06;return!stretto()&&/lato/.test(fil.className)?[m,m,fil.offsetLeft-innerWidth*.035,innerHeight-m,1]:[m,m,innerWidth-m,fil.offsetTop-innerHeight*.035,0]}
+function righe(){var r=[1e9,0];[].forEach.call(fil.children,function(e){r=[Math.min(r[0],e.offsetLeft),Math.max(r[1],e.offsetLeft+e.offsetWidth)]});return r}
+/* con le parole il disegno prende tutto lo spazio libero, così non si toccano su nessuno schermo; senza parole si misura sullo schermo intero */
+function inquadra(){
+  var s=FILM[qn];if(!s)return;var T=stretto(),q=liscia(qt/s.d),z=(T&&s.zt)||s.z||[1,1],Z=z[0]+(z[1]-z[0])*q;
+  var a=(T&&s.ct)||s.c||[.5,.5],b=T&&(s.ct2||s.ct)||s.c2||a,x=a[0]+(b[0]-a[0])*q,y=a[1]+(b[1]-a[1])*q,k=s.k||[0,0],u,X,Y,tr=0,tq=0;
+  if(s.trema!==undefined){var e=qt-s.trema;if(e>=0&&e<.2){tr=(Math.random()-.5)*26*(1-e/.2);tq=(Math.random()-.5)*20*(1-e/.2)}}
+  scz=s.cresce?1+.07*q:1;
+  if(s.t&&s.f&&s.f!=='lontani'&&(T||!s.attorno)){
+    if(s.alterna&&!(qp%2))Z*=.8;
+    var l=spazio(),f=figura(s),w=f[2]-f[0],h=f[3]-f[1],lw=l[2]-l[0],lh=l[3]-l[1];u=Math.min(lw/w,lh/h)*Z;
+    X=l[0]+(lw-w*u)*x-f[0]*u;Y=l[1]+(lh-h*u)*y-f[1]*u;
+    /* anche mentre si ingrandisce, il lato verso le parole non passa mai il confine */
+    if(l[4])X=Math.min(X,l[2]-f[2]*u);else Y=Math.min(Y,l[3]-f[3]*u)}
+  else{
+    if(s.attorno){var r=righe();u=Math.max((r[1]-r[0])*1.2/43,fil.offsetHeight*1.15/54)*Z}
+    else{if(T&&!s.zt)Z=Math.min(Z,1);u=Math.min(innerWidth*.94,innerHeight*(T?.62:.8))*Z/100}
+    X=x*innerWidth-k[0]*u;Y=y*innerHeight-k[1]*u}
+  w=100*u/.98;area={x:X+tr-w/2,y:Y+tq-w/2,w:w,h:w};scala=u;vie=[];
+  if(s.piove&&s.t){var p=righe(),v0=fil.offsetTop;vie=[[fil.offsetLeft+p[0]-cw*2,v0-ch,fil.offsetLeft+p[1]+cw*2,v0+fil.offsetHeight+ch,.1]]}}
+/* stacco secco: il disegno nuovo c'è subito, senza volo */
+function stacca(f){forma=f;ritaglia();salda();om.fill(0);lR=0}
+function parola(s){fil.className='';fil.textContent='';if(!s.t)return;fil.className=(stretto()&&s.pt||s.p)+(s.muto?' muto':'');s.t.split(' ').forEach(function(p,i){if(i)fil.appendChild(document.createTextNode(' '));var b=document.createElement('b');b.textContent=p;b.style.animationDelay=i*110+'ms';fil.appendChild(b)})}
+function scena(n){qn=n;qt=0;qp=0;var s=FILM[n];if(!s){titoliDiCoda();return}
+  parola(s);  ndita=0;scr=s.s?s.s[stretto()?1:0]:null;qf=s.s?'scritta':Array.isArray(s.f)?s.f[0][1]:s.f||null;inquadra();
+  if(s.volo&&qf){mostra(qf);cadono=[]}else stacca(qf)}
+function motore(dt){if(sosta)return;var s=FILM[qn],i;qt+=dt;
+  if(qt>=s.d){var r=qt-s.d;scena(qn+1);if(!girando)return;qt=r;s=FILM[qn]}
+  if(s.conta)ndita=Math.min(5,1+Math.floor(qt/s.conta));
+  if(Array.isArray(s.f)){for(i=s.f.length-1;i>0&&qt<s.f[i][0];)i--;if(i!==qp){qp=i;inquadra();stacca(s.f[i][1])}}
+  inquadra();if(!voli.length||s.d)ritaglia();if(s.conta){cl.set(tl);cr.set(tr_)}}
+function ciak(){clearTimeout(orol);clearTimeout(seq);clearInterval(timer);spegni();document.body.classList.remove('fine');
+  ['apre','nome','motto','lingue','frase','nav','scrivi','nati','dopo','domanda'].forEach(function(k){$(k).hidden=true});$('titolo').textContent='';
+  document.body.classList.add('film');girando=true;dentro=true;auto=false;ci=-1;era_=false;sosta=false;$('sosta').textContent=TX.pausa;lum.fill(0);fil.hidden=false;$('regia').hidden=false;document.body.classList.add('invito');clearTimeout(inv);inv=setTimeout(function(){document.body.classList.remove('invito')},3700);scena(0)}
+/* il finale è quello del sito: il cassetto si apre, il pesce esce, si scrive l'idea */
+function titoliDiCoda(){girando=false;fil.hidden=$('regia').hidden=true;document.body.classList.remove('film','tocca','invito');dentro=false;auto=true;stacca(null);vai(IDEE.length-1,IDEE[IDEE.length-1].p.length-1)}
+var via=0,vista=0,inv=0;function tocca(e){if(!girando)return;if(!document.body.classList.contains('tocca')&&e.pointerType!=='mouse')vista=performance.now();document.body.classList.add('tocca');clearTimeout(via);via=setTimeout(function(){if(!sosta)document.body.classList.remove('tocca')},2600)}
+$('sosta').onclick=function(){sosta=!sosta;this.textContent=sosta?TX.riprendi:TX.pausa;document.body.classList.toggle('ferma',sosta);tocca()};
+$('salta').textContent=TX.salta;
+/* anche durante lo spot si passa all'altra lingua: riparte dall'inizio, nell'altra lingua */
+if(altra){var al=altra.cloneNode(true);al.setAttribute('href',altraBase);$('regia').insertBefore(al,$('sosta'))}
+$('salta').onclick=function(){titoliDiCoda();$('domanda').focus({preventScroll:true})};
+/* il tocco che fa comparire i comandi non deve anche premerli (se si vedono già, invece sì) */
+addEventListener('click',function(e){if(girando&&e.detail>0&&performance.now()-vista<350&&e.target.closest('#regia,footer')&&!(e.target.closest('#regia')&&document.body.classList.contains('invito'))){e.preventDefault();e.stopPropagation()}},true);
+['pointermove','pointerdown','focusin'].forEach(function(k){addEventListener(k,tocca,{passive:true})});
+addEventListener('keydown',function(e){if(girando&&e.key==='Escape')$('salta').click();if(girando&&e.key===' '&&e.target===document.body){e.preventDefault();$('sosta').click()}});
+addEventListener('resize',function(){ingombri={};if(girando){inquadra();ritaglia();salda()}});
+/* nel film si ridisegnano solo le lettere cambiate dall'istante prima: a vista è uguale, ma un telefono lento lavora molto meno.
+   La luce rossa sta in uno strato suo, dietro. Con le lettere in volo, il mouse che le sposta o schermi a ingrandimento non intero si ridisegna tutto, come sul sito */
+var alone=document.createElement('div'),lume=document.createElement('i'),gia=null,giaDi=null,disegnaTutto=disegna;
+alone.id='alone';alone.hidden=true;alone.appendChild(lume);cv.parentNode.insertBefore(alone,cv);
+disegna=function(){
+  var aw=cw*dpr,ah=ch*dpr,i,j,k=0,q,z,m,h,u,x,y,s=FILM[qn],piove=s&&s.piove||0;
+  if(!girando||voli.length||cadono.length||semi.length||onde.length||spinta>.02||performance.now()-mosso<900||aw%1||ah%1){if(gia){gia=null;alone.hidden=true}disegnaTutto();return}
+  luce();if(!gia||giaDi!==atl){gia=new Int32Array(lum.length).fill(-1);giaDi=atl;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);alone.hidden=false}
+  lume.style.transform=lR>4?'translate('+(lX-256)+'px,'+(lY-256)+'px) scale('+lR/256+')':'scale(0)';
+  for(j=0;j<rows;j++)for(i=0;i<cols;i++,k++){q=0;z=0;
+    if(piove&&lum[k]>.01){x=i*cw;y=j*ch;q=lum[k]*piove;if(lR>4){u=Math.sqrt((x-lX)*(x-lX)+(y-lY)*(y-lY));if(u<lR*1.5)q*=1+1.5*(1-u/lR/1.5)}
+      for(m=0;m<vie.length;m++){h=vie[m];if(y>h[1]-ch&&y<h[3]&&x>h[0]-cw&&x<h[2]){q*=h[4];break}}}
+    if(cr[k]>cl[k]&&cr[k]>.08){z=1;q=Math.max(q*.5,cr[k])}else if(cl[k]>.08)q=Math.max(q,.18+cl[k]*.8);else if(om[k]>.05)q=Math.max(q,om[k]);
+    u=q<.05?-1:(z*LIV+Math.min(LIV-1,q*LIV|0))*256+car[k];if(u===gia[k])continue;gia[k]=u;
+    x=i*aw;y=j*ah;g.clearRect(x,y,aw,ah);if(u>=0)g.drawImage(atl,car[k]*aw,(u>>8)*ah,aw,ah,x,y,aw,ah)}};
+/* chi ha fermato il movimento rivede la storia a quadri fermi, non il film */
+var ripeti=$('rivedi').onclick,fermo=$('f').onclick;
+$('rivedi').onclick=function(){if(calmo||ferma)ripeti();else ciak()};
+/* la storia intera (cantiere/storia.py) resta nella stessa pagina: si apre dal finale */
+$('intera').onclick=ripeti;if(!calmo)$('rivedi').textContent=TX.rivedi_spot;
+$('f').onclick=function(){if(girando)titoliDiCoda();fermo()};
+if(!calmo&&!location.hash)document.body.classList.add('film');
 })();
 </script>
 </body>
