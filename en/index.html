@@ -70,7 +70,6 @@ h1 b.on{color:#fff;text-shadow:0 0 .08em #d7ffe4,0 0 .35em #35e07a;transition-du
 .campo:focus-within{box-shadow:inset 2px 0 #35e07a,inset -2px 0 #35e07a,inset 0 2px #35e07a}
 /* largo quanto la scritta più lunga: quando diventa «Copiato» non si stringe */
 .bot{grid-area:b;min-width:calc(15ch + 26px);min-height:52px;padding:0 12px;background:#35e07a;color:#050807;font-size:17px;white-space:nowrap}
-.bot:hover{background:#6cf0a0}
 .bot.fatta,.bot.fatta:hover{background:#050807;color:#9ff0bd;box-shadow:inset 0 0 0 1px #35e07a}
 /* sotto il bottone c'è una riga sola: l'indirizzo, oppure quanti caratteri restano, oppure cosa è successo. Il posto è sempre lo stesso */
 .esito{margin-top:14px;min-height:2.9em;font-size:14px;line-height:1.45;color:#9ff0bd;text-wrap:balance}
@@ -182,6 +181,41 @@ nav{padding-bottom:6px}
 @media (max-width:599px) and (max-height:620px){.fine #frase{font-size:20px;margin-bottom:6px}.esito{margin-top:8px}.fine #nati{margin-top:4px}}
 @media (min-width:821px) and (min-height:481px){.esito{font-size:16px}}
 @media (max-height:480px) and (min-width:560px){.esito{margin-top:4px;min-height:2.7em;font-size:12px;line-height:1.35}.fine #nati{margin-top:0}}
+/* ---------- I DETTAGLI (29 dicembre 2026, sera). Un giro solo: le lettere salgono dal campo al pesce e, quando si copia, scendono dal pesce al bottone ---------- */
+::selection{background:#35e07a;color:#050807}
+/* il campo: una riga di testo sta a metà, allineata alla scritta del bottone; il cursore a blocco dice dove si scrive; la linea si accende quando si entra */
+.campo{align-content:center;min-height:68px;cursor:text;border:0;background:linear-gradient(#35e07a,#35e07a) no-repeat 0 100%/0 3px,linear-gradient(#1c7541,#1c7541) no-repeat 0 100%/100% 2px,#050807;transition:background-size .4s cubic-bezier(.2,.7,.2,1)}
+.campo:focus-within{box-shadow:none;background-size:100% 3px,100% 2px,auto}
+#idea,#eco{min-height:calc(1lh + 8px)}
+.campo::before{content:"";grid-area:1/1;align-self:center;width:.56em;height:1.15em;margin-left:12px;font-size:20px;background:#35e07a;visibility:hidden;pointer-events:none}
+.campo:has(#idea:placeholder-shown)::before{visibility:visible}
+#idea:placeholder-shown{text-indent:.95em;caret-color:transparent}
+/* fermo = ti aspetto, lampeggia = si può scrivere */
+body:not(.fermo) .campo:focus-within::before{animation:c 1.1s steps(1) infinite}
+/* il bottone dice la verità: vuoto finché non c'è un'idea, pieno appena c'è qualcosa da copiare, chiaro quando è copiato */
+.bot{color:#9ff0bd;background:linear-gradient(#35e07a,#35e07a) no-repeat 0 0/0 100%,rgba(5,8,7,.86);box-shadow:inset 0 0 0 2px #1f7f47;transition:background-size .4s cubic-bezier(.2,.7,.2,1),color .1s .1s,box-shadow .2s,transform .1s}
+.bot.pronto{color:#050807;background-size:100% 100%,auto;box-shadow:inset 0 0 0 2px #35e07a}
+/* il chiaro entra da sinistra, insieme alle lettere che arrivano dal pesce */
+.bot.fatta,.bot.fatta:hover{color:#050807;background:linear-gradient(#d7ffe4,#d7ffe4) no-repeat 0 0/100% 100%,#35e07a;box-shadow:none;transition:none;animation:arriva .22s .4s linear backwards}
+@keyframes arriva{from{background-size:0 100%}}
+.fermo .bot.fatta{animation:none}
+.bot:active{transform:translateY(2px)}
+@media (hover:hover){.bot:hover{background-color:rgba(5,8,7,.86);box-shadow:inset 0 0 0 2px #35e07a}.bot.pronto:not(.fatta):hover{background-image:linear-gradient(#6cf0a0,#6cf0a0);box-shadow:inset 0 0 0 2px #6cf0a0}}
+/* copiato: l'indirizzo si accende, è il passo dopo. Niente linea: qui la linea vuol dire collegamento */
+#mail{color:#9ff0bd;transition:color .3s .6s}
+.copiata #mail{color:#fff}
+/* i collegamenti sono tutti uguali: linea sottile, che si accende quando ci si passa sopra */
+#lingue a,#dopo button,.corta a,#info,#f{text-decoration-thickness:1px;text-decoration-color:rgba(156,196,173,.6);text-underline-offset:4px}
+#lingue a:hover,#dopo button:hover,.corta a:hover,#info:hover,#f:hover{color:#fff;text-decoration-color:#35e07a}
+.nato:hover b,.nato:focus-visible b{text-shadow:none;border-color:#35e07a}
+.corta a,.corta button{margin:0 -4px}
+.corta button{padding-left:4px;padding-right:4px}
+.fine footer{background:none}
+@media (max-width:559px){#lingue a{padding:14px;margin:-14px}.campo{min-height:58px}.campo::before{margin-left:8px;font-size:16px}.bot{margin-top:12px}}
+@media (max-width:350px){.campo{min-height:52px}.bot{margin-top:8px}}
+@media (max-height:480px) and (min-width:560px){.campo{min-height:48px}.campo::before{margin-left:8px;font-size:16px}}
+.bassa .campo{min-height:0}
+@media (prefers-reduced-motion:reduce){.campo,.bot,#mail{transition:none}.bot.fatta{animation:none}.bot:active{transform:none}}
 .film header,.film nav,.film #apre{display:none!important}
 .film main{position:static}
 .film footer{position:fixed;left:0;right:0;bottom:0;opacity:0;transition:opacity .25s}
@@ -265,7 +299,7 @@ nav{padding-bottom:6px}
    IDEE: n = una parola, a = anno, s = segno della scia, p = passi [frase, disegno o più disegni in fila, attesa in più].
    Protagonista: Giuseppe, in prima persona. Un passo solo se l'immagine cambia; circa due secondi l'uno; frasi fino a 38 caratteri.
    Regola: c'è un solo oggetto rosso ed è l'idea. Nasce punto, esce storta come sesto dito, finisce pesce. */
-var TX={"titolo":"I have ideas. I can't code.","descrizione":"Entrepreneur. With AI I take an idea all the way to a prototype you can try. Before AI, there was a food truck.","og_descrizione":"With AI I get them out of the drawer. Here is how I got there.","og_locale":"en_US","sotto_nome":"I get ideas out of the drawer","storia":"My story with AI","chi":"Entrepreneur. With AI I take an idea all the way to a prototype you can try.","senza_js":"Turn on JavaScript to watch the animated story.","guarda":"Watch the story","nati":"My projects","e_":"and","nuova_scheda":"opens in a new tab","tappe":"Chapters","indietro":"Previous step","avanti":"Next step","pausa":"Pause","riprendi":"Resume","ricomincia":"Replay","ferma":"Stop the animation","riavvia":"Restart the animation","tutto":"The whole story","fatto":"Made with AI","fatto_lungo":"Text, drawings and page made with AI, guided and checked by a person.","info":"Info","chiudi":"Close","fino_a":"to","mese_lungo":"December","mese_breve":"Dec.","pioggia":["AIGENERATED","IDEA","TRY","HAND","RETRY","PAPER"],"alfabeto":"AIGENRTDPOVMSCYH01","email":"info@vedeasy.com\n\nHi Giuseppe,\nI just watched your story with AI. Here's my idea:\n\n{idea}\n\nDo you think it could become something people can try?","contesto":"What it does and who it's for, in one sentence.","idea_label":"Your idea, in one sentence","idea_segnaposto":"What it does and who it's for","ancora":"{n} left","vuoto":"The fish is empty. Write your idea.","mandamela":"Then email it to","invia":"Paste and send to","copia_idea":"Copy message","copiata":"Copied","incolla":"Copied. Paste it into a new email and move the address to the \"To\" field.","copia_idea_no":"It didn't copy. Your idea is selected: copy it and email it to me.","troppo_uno":"The fish is full: 1 character stays outside, but gets copied.","troppo":"The fish is full: {n} characters stay outside, but get copied.","rivedi":"Watch it again","torna":"Back to the story","salta":"Skip","rivedi_spot":"Watch it again","cf":"Tax code:","piva":"VAT no.:","via":"Via Aosta 4, 20155 Milan, Italy","privacy":"Privacy"},
+var TX={"titolo":"I have ideas. I can't code.","descrizione":"Entrepreneur. With AI I take an idea all the way to a prototype you can try. Before AI, there was a food truck.","og_descrizione":"With AI I get them out of the drawer. Here is how I got there.","og_locale":"en_US","sotto_nome":"I get ideas out of the drawer","storia":"My story with AI","chi":"Entrepreneur. With AI I take an idea all the way to a prototype you can try.","senza_js":"Turn on JavaScript to watch the animated story.","guarda":"Watch the story","nati":"My projects","e_":"and","nuova_scheda":"opens in a new tab","tappe":"Chapters","indietro":"Previous step","avanti":"Next step","pausa":"Pause","riprendi":"Resume","ricomincia":"Replay","ferma":"Stop the animation","riavvia":"Restart the animation","tutto":"The whole story","fatto":"Made with AI","fatto_lungo":"Text, drawings and page made with AI, guided and checked by a person.","info":"Info","chiudi":"Close","fino_a":"to","mese_lungo":"December","mese_breve":"Dec.","pioggia":["AIGENERATED","IDEA","TRY","HAND","RETRY","PAPER"],"alfabeto":"AIGENRTDPOVMSCYH01","email":"info@vedeasy.com\n\nHi Giuseppe,\nI just watched your story with AI. Here's my idea:\n\n{idea}\n\nDo you think it could become something people can try?","contesto":"What it does and who it's for, in one sentence.","idea_label":"Your idea, in one sentence","idea_segnaposto":"What it does and who it's for","ancora":"{n} left","vuoto":"The fish is empty. Write your idea.","mandamela":"Then email it to","invia":"Paste and send to","copia_idea":"Copy message","copiata":"Copied","incolla":"Copied. Paste it into a new email and move the address to the \"To\" field.","copia_idea_no":"It didn't copy. Your idea is selected: copy it and email it to me.","troppo_uno":"The fish is full: 1 character stays outside, but gets copied.","troppo":"The fish is full: {n} characters stay outside, but get copied.","rivedi":"Watch it again","torna":"Back to the story","salta":"Skip","rivedi_spot":"Watch it again","cf":"Tax code:","piva":"VAT no.:","rea":"Milan Business Register · REA MI 2763418","via":"Via Aosta 4, 20155 Milan, Italy","privacy":"Privacy"},
 IDEE=[{"n":"Before","a":"2015 > 2022","s":".","p":[["In 2015 I built a food truck network.",["furgone"],0],["In 2020 I put lunch in smart lockers.",["locker"],200],["In 2022 I sold the startup.",["furgonevia"],300],["I have ideas, but I can't code.",["graffe"],200]]},{"n":"Mistake","a":"2023","s":":","p":[["In 2023 I asked AI for a hand.",["mano6"],300],["I got one. With six fingers.",["mano6r"],700],["Wrong. But it wasn't there before.",["ditofine"],400]]},{"n":"Trials","a":"2023 > 2025","s":"-","p":[["I kept trying, day after day.",["mano5","giorni"],0],["I made images, voices, music.",["imm","onda","nota"],0],["All that trying became a method.",["metodo"],100]]},{"n":"Words","a":"2025 > 2026","s":"=","p":[["I built a prototype just by talking.",["fumetto","prova"],0],["It felt like I had superpowers.",["potere"],600],["And I still can't code.",["graffe2"],0]]},{"n":"Method","a":"2026","s":"+","p":[["My method, in agencies and companies.",["tavolo"],500],["Their ideas, stuck in a drawer.",["cassetto"],500],["They become things you can try.",["premi"],0]]},{"n":"Idea","a":"December 2026","s":"*","p":[["AI can clone a voice.",["voce","voce2"],0],["How do I know it's really you?",["chi"],400],["My idea: scratch a card, read a word.",["tessera","tessera","umano"],300]]},{"n":"Next","a":"now","s":"#","p":[["AI has changed the rules of the game.",["pedone","regina"],300],["Got an idea stuck in a drawer?",["aperto","libero"],1500]]}];
 var W='AIGENERATED',$=function(i){return document.getElementById(i)},cv=$('c'),g=cv.getContext('2d'),t=$('t'),r=$('r'),pb=$('p');
 var calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,ferma=calmo,dentro=false;
@@ -369,14 +403,15 @@ punto:function(){x(1);C(0,0,10+2.2*Math.sin(tempo*4))},
 griglia:function(){for(var k=0;k<100;k++){if(k===55)x(1);else v(.5+.45*Math.abs(Math.sin(tempo*1.2+k*1.7)));R(-48+(k%10)*9.8,-48+(k/10|0)*9.8,6.2,6.2,1)}},
 grigliauna:function(){for(var k=0;k<100;k++){if(k===55)x(1);else v(.17);R(-48+(k%10)*9.8,-48+(k/10|0)*9.8,6.2,6.2,1)}},
 pesce:function(){og.save();og.translate(9+Math.sin(tempo*1.1)*5,Math.sin(tempo*1.9)*4);corpo();og.restore()},
-libero:function(){og.save();og.translate(pX+scatto(),pY);og.scale(Math.abs(verso)<.12?.12*gr:verso*gr,gr);corpo();og.restore()}};
-function corpo(){var q=29,w=Math.sin(tempo*7)*4;x(.72);P([[-54,-25+w],[-54,25+w],[-14,0]]);x(1);C(0,0,q);x(.72);og.beginPath();og.moveTo(0,0);og.arc(0,0,q,0,1.571);og.fill();buca(function(){C(13,-9,8)});v(1);C(13,-9,6.6);buca(function(){C(15,-9,3)})}
+libero:function(){og.save();og.translate(pX+scatto(),pY);og.scale(Math.abs(verso)<.12?.12*gr:verso*gr,gr);corpo(true);og.restore()}};
+/* con occhio=true resta solo il buco: l'occhio lo disegna occhio(), sopra */
+function corpo(occhio){var q=29,w=Math.sin(tempo*7+fase)*(4+3*foga);x(.72);P([[-54,-25+w],[-54,25+w],[-14,0]]);x(1);C(0,0,q);x(.72);og.beginPath();og.moveTo(0,0);og.arc(0,0,q,0,1.571);og.fill();buca(function(){C(13,-9,occhio?7.4:8)});if(occhio)return;v(1);C(13,-9,6.6);buca(function(){C(15,-9,3)})}
 /* alla fine il pesce è libero: gira da solo e segue il mouse o il dito */
-var gr=.74,pX=0,pY=0,verso=1,meta=1,scala=1;
-function nuota(){var pieno=lett.length>0;gr+=((pieno?1:area.w/scala<125?.52:.74)-gr)*.14;var lx=Math.max(4,area.w/scala/2-54*gr),ly=Math.max(2,area.h/scala/2-33*gr),a,b;
+var gr=.74,pX=0,pY=0,verso=1,meta=1,scala=1,foga=0,fase=0,mira=0,sopra=false;
+function nuota(){var pieno=lett.length>0,attende=!pieno&&inCampo();gr+=((pieno?1:area.w/scala<125?.52:attende?.86:.74)-gr)*.14;var lx=Math.max(4,area.w/scala/2-54*gr),ly=Math.max(2,area.h/scala/2-33*gr),a,b;
   /* con le parole dentro il pesce sta fermo al centro, testa a destra, e non segue il mouse */
-  if(pieno){a=12;b=0}else if(mx>-1e3&&my<area.y+area.h+40){a=(mx-area.x-area.w/2)/scala;b=(my-area.y-area.h/2)/scala}else{a=Math.sin(tempo*.42)*lx;b=Math.sin(tempo*.71)*ly*.7}
-  if(!pieno){a=Math.max(-lx,Math.min(lx,a));b=Math.max(-ly,Math.min(ly,b))}if(pieno)meta=1;else if(Math.abs(a-pX)>3)meta=a>pX?1:-1;
+  if(pieno||attende){a=pieno?12:12*gr;b=attende?Math.sin(tempo*1.6)*1.5:0}else if(mx>-1e3&&my<area.y+area.h+40){a=(mx-area.x-area.w/2)/scala;b=(my-area.y-area.h/2)/scala}else{a=Math.sin(tempo*.42)*lx;b=Math.sin(tempo*.71)*ly*.7}
+  if(!pieno){a=Math.max(-lx,Math.min(lx,a));b=Math.max(-ly,Math.min(ly,b))}if(pieno||attende)meta=1;else if(Math.abs(a-pX)>3)meta=a>pX?1:-1;
   pX+=Math.max(-1.5,Math.min(1.5,(a-pX)*.07));pY+=Math.max(-1,Math.min(1,(b-pY)*.06));verso+=(meta-verso)*.16}
 function bot2(){v(.9);R(-3,-46,6,16);R(-34,-30,68,64,11);buca(function(){C(-14,-4,8);C(14,-4,8);R(-14,16,28,6,3)})}
 var VIVE={gente:1,metodo:1,team:1,flusso:1,bussola:1,chi:1,libero:1,onda:1,voce:1,voce2:1,squadra:1,griglia:1,punto:1,graffe:1,giorni:1,fumetto:1,potere:1,tavolo:1,manoidea:1,passa:1,difesa:1};
@@ -450,7 +485,7 @@ function passo(){
   for(var yy=v0;yy<=v1;yy++)for(var xx=x0;xx<=x1;xx++){var u=Math.hypot(xx*cw-mx,yy*ch-my);if(u<q){var k=yy*cols+xx,s=.75*(1-u/q);if(lum[k]<s){lum[k]=s;if(Math.random()<.2)car[k]=mischia()}}}
   for(var o=onde.length-1;o>=0;o--){var e=onde[o];e.r+=26;e.f*=.95;for(i=0;i<n;i++){u=Math.hypot((i%cols)*cw-e.x,(i/cols|0)*ch-e.y);if(Math.abs(u-e.r)<16&&lum[i]<e.f){lum[i]=e.f;car[i]=mischia()}}if(e.f<.08)onde.splice(o,1)}
   /* le lettere scartate cadono, quelle nuove arrivano */
-  tempo+=.042;if(forma==='libero'&&!voli.length)nuota();if(VIVE[forma]&&!girando)ritaglia();
+  tempo+=.042;foga*=.92;fase+=.4*foga;mira+=((sopra&&lett.length&&!$('prendi').classList.contains('fatta')?1:0)-mira)*.22;if(forma==='libero'&&!voli.length)nuota();if(VIVE[forma]&&!girando)ritaglia();
   volo(performance.now());
   for(j=cadono.length-1;j>=0;j--){var z=cadono[j];z.v+=.045;z.y+=z.v;z.l*=.95;if(z.y>rows||z.l<.08)cadono.splice(j,1)}
   for(k=0;k<n;k++){om[k]*=.965;if(att[k])continue;cl[k]+=(tl[k]-cl[k])*.45;cr[k]+=(tr_[k]-cr[k])*.45;if((cl[k]>.1||cr[k]>.1)&&Math.random()<.025)car[k]=mischia()}
@@ -471,23 +506,26 @@ function luce(){var a=0,b=0,n=0,k;for(k=0;k<cr.length;k++)if(cr[k]>.15&&cr[k]>cl
 /* le lettere del disegno si scostano dal mouse, dal dito e dalle onde */
 var sx=0,sy=0,spinta=0,mosso=0;
 function scosta(a,b){sx=sy=0;if(ferma)return;var q=innerWidth<600?52:92,u=Math.hypot(a-mx,b-my),f;if(forma!=='libero'&&u<q&&u>0&&spinta>.02){f=(1-u/q)*spinta;f*=f*q*.62;sx+=(a-mx)/u*f;sy+=(b-my)/u*f}
-  for(var o=0;o<onde.length;o++){var e=onde[o];u=Math.hypot(a-e.x,b-e.y);if(u>0&&Math.abs(u-e.r)<60){f=(1-Math.abs(u-e.r)/60)*e.f*30;sx+=(a-e.x)/u*f;sy+=(b-e.y)/u*f}}}
+  for(var o=0;o<onde.length;o++){var e=onde[o];u=Math.hypot(a-e.x,b-e.y);if(u>0&&Math.abs(u-e.r)<60){f=(1-Math.abs(u-e.r)/60)*e.f*30;sx+=(a-e.x)/u*f;sy+=(b-e.y)/u*f}}
+  /* dove arriva una lettera il corpo si increspa */
+  for(o=0;o<colpi.length;o++){e=colpi[o];u=Math.hypot(a-e.x,b-e.y);f=Math.abs(u-e.r);if(u>0&&f<24){f=(1-f/24)*e.f;sx+=(a-e.x)/u*f;sy+=(b-e.y)/u*f}}}
 function disegna(){
   g.setTransform(1,0,0,1,0,0);g.fillStyle='#050807';g.fillRect(0,0,cv.width,cv.height);
   spinta+=((performance.now()-mosso<900?1:0)-spinta)*.12;luce();if(lR>4){var G=g.createRadialGradient(lX*dpr,lY*dpr,0,lX*dpr,lY*dpr,lR*dpr);G.addColorStop(0,'rgba(255,84,52,.23)');G.addColorStop(.45,'rgba(255,84,52,.08)');G.addColorStop(1,'rgba(255,84,52,0)');g.fillStyle=G;g.fillRect((lX-lR)*dpr,(lY-lR)*dpr,2*lR*dpr,2*lR*dpr)}
-  var aw=cw*dpr,ah=ch*dpr,fondo=lett.length&&forma==='libero'?.3:1,quieta=area&&document.body.classList.contains('fine')?innerHeight<=480&&innerWidth>=560?2:1:0;
+  var aw=cw*dpr,ah=ch*dpr,fondo=1-.35*mira,posti=assesta(),quieta=area&&document.body.classList.contains('fine')?innerHeight<=480&&innerWidth>=560?2:1:0;
   for(var j=0;j<rows;j++)for(var i=0;i<cols;i++){var k=j*cols+i,a=i*cw,b=j*ch,q=lum[k]*(girando?(FILM[qn]&&FILM[qn].piove)||0:dentro?CALMA[ci]||.2:1),z=0,pieno=0;if(lR>4){var u=Math.hypot(a-lX,b-lY);if(u<lR*1.5)q*=1+1.5*(1-u/lR/1.5)}
     for(var m=0;m<vie.length;m++){var h=vie[m];if(b>h[1]-ch&&b<h[3]&&a>h[0]-cw&&a<h[2]){q*=h[4];break}}
     if(cr[k]>cl[k]&&cr[k]>.08){z=pieno=1;q=Math.max(q*.5,cr[k])*fondo}else if(cl[k]>.08)pieno=1,q=Math.max(q,.18+cl[k]*.8);else if(om[k]>.05)q=Math.max(q,om[k]);
     /* nel finale la pioggia resta attorno al pesce e si spegne prima dei testi */
     if(quieta&&!pieno)q*=Math.max(0,Math.min(1,quieta===2?(area.x+area.w-a)/60:(area.y+area.h-b)/70));
+    for(m=0;m<posti.length;m++){h=posti[m];if(b+ch/2>h[1]&&b+ch/2<h[3]&&a+cw/2>h[0]&&a+cw/2<h[2]){q*=.13;break}}
     if(q<.05)continue;
     if(pieno){scosta(a+cw/2,b+ch/2);a+=sx;b+=sy}
     g.drawImage(atl,car[k]*aw,(z*LIV+Math.min(LIV-1,q*LIV|0))*ah,aw,ah,a*dpr,b*dpr,aw,ah)}
   cadono.forEach(function(e){g.drawImage(atl,e.g*aw,(e.l*.6*LIV|0)*ah,aw,ah,e.x*aw,e.y*ah,aw,ah)});
   var t=performance.now()-volaDa;voli.forEach(function(e){if(!att[e.k])return;var q=posto(e,t);g.drawImage(atl,e.g*aw,((e.r?LIV:0)+LIV-(e.r?1:2))*ah,aw,ah,q[0]*aw,q[1]*ah,aw,ah)});
   if(semi.length)cadeSeme(performance.now());
-  parole()
+  occhio();parole()
 }
 var ult=0;
 function giro(ora){if(ferma)return;requestAnimationFrame(giro);if(document.hidden)return;if(ora-ult>=(girando?30:38)){var dt=Math.min(.12,(ora-ult)/1000);ult=ora;if(girando)motore(dt);passo();disegna()}else if(voli.length||semi.length||inVolo()){volo(ora);disegna()}}
@@ -557,9 +595,9 @@ $('ava').onclick=function(){manda(1)};$('ind').onclick=function(){manda(-1)};$('
 addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey||/^(INPUT|TEXTAREA)$/.test(e.target.tagName)||(e.target.closest&&e.target.closest('#scrivi,#nati,#dopo,footer')))return;if(e.key==='ArrowRight')manda(1);else if(e.key==='ArrowLeft'&&dentro)manda(-1)});
 
 /* ---------- LA TUA IDEA: le lettere scritte volano nel pesce e ci restano ---------- */
-var MAX=70,idea=$('idea'),eco=$('eco'),lett=[],cascate=[],scritto=[],guizzo=0,schema=null;
+var MAX=70,idea=$('idea'),eco=$('eco'),lett=[],cascate=[],scritto=[],guizzo=0,schema=null,colpi=[],partenze=[];
 function scatto(){var q=(performance.now()-guizzo)/700;return q>=0&&q<1&&area?Math.sin(q*Math.PI)*24/scala:0}
-function inVolo(){var o=performance.now();return cascate.length>0||o-guizzo<700||lett.some(function(e){return o-e.t<560})}
+function inVolo(){var o=performance.now();return cascate.length>0||partenze.length>0||colpi.length>0||o-guizzo<700||lett.some(function(e){return o-e.t<560})}
 /* righe dentro il corpo del pesce, sotto l'occhio: posizioni in pixel rispetto al centro.
    Se lo spazio è poco (tastiera aperta) si usa tutto il corpo e poi anche un po' oltre: nessuna lettera si perde */
 function impagina(s,R){
@@ -605,7 +643,7 @@ function scrivo(){
 }
 /* negli ultimi 20 caratteri si dice quanti ne restano; oltre 70 non si taglia niente, si dice quanti restano fuori dal pesce */
 function conto(){
-  var n=quanti(),t='';$('verbo').textContent=TX.mandamela;
+  var n=quanti(),t='';$('verbo').textContent=TX.mandamela;$('scrivi').classList.remove('copiata');$('prendi').classList.toggle('pronto',!!idea.value.trim());
   var di=n-MAX;$('scrivi').classList.toggle('troppo',di>0);
   $('conta').textContent=di<=0&&di>=-20?TX.ancora.replace('{n}',-di):'';
   if(di>0)t=di===1?TX.troppo_uno:TX.troppo.replace('{n}',di);
@@ -613,24 +651,50 @@ function conto(){
   /* a chi ascolta si dice solo quando smette di scrivere, non a ogni lettera */
   if(di>=-20&&n)detto=setTimeout(function(){$('voce').textContent=t||$('conta').textContent},900);
 }
+/* dove sta il pesce adesso, e le strisce che le parole già arrivate occupano nel suo corpo: lì le lettere a caso si spengono */
+var pcx=0,pcy=0;
+function assesta(){
+  var o=performance.now(),i,e,q,z={},esce=[];
+  colpi=colpi.filter(function(e){var k=(o-e.t)/340;e.r=k*105;e.f=(1-k)*8;return k<1});
+  if(!lett.length||forma!=='libero'||!area)return esce;
+  var R=29*scala*gr;pcx=area.x+area.w/2+(pX+scatto())*scala;pcy=area.y+area.h/2+pY*scala;
+  if(!schema||Math.abs(schema.R-R)>1){schema=impagina(scritto,R);schema.R=R}
+  for(i=0;i<lett.length;i++){e=lett[i];q=schema.p[i];if(!q||e.c===' '||(e.da&&!ferma&&o-e.t<500))continue;var h=z[q[1]];if(!h)esce.push(h=z[q[1]]=[1e9,pcy+q[1]-schema.fs*.62,-1e9,pcy+q[1]+schema.fs*.6]);h[0]=Math.min(h[0],pcx+q[0]-schema.fs*.62);h[2]=Math.max(h[2],pcx+q[0]+schema.fs*.62)}
+  return esce}
+/* l'occhio è una lettera, la O: guarda chi muove il mouse, il campo mentre si scrive, il bottone quando ci si passa sopra. Ogni tanto si chiude */
+var sgX=0,sgY=0,palpebra=0;
+function occhio(){
+  if(forma!=='libero'||!area||voli.length)return;
+  var o=performance.now(),k=scala*gr,x=area.x+area.w/2+(pX+scatto())*scala+13*verso*k,y=area.y+area.h/2+pY*scala-9*k,l=Math.max(.12,Math.abs(verso)),tx=x+verso*50,ty=y,q=sopra?$('prendi'):inCampo()?$('riga'):null,u;
+  if(q){q=q.getBoundingClientRect();tx=q.left+q.width*(sopra?.5:.3);ty=q.top}else if(mx>-1e3){tx=mx;ty=my}
+  u=Math.hypot(tx-x,ty-y)||1;var m=ferma?1:.2,f=Math.min(1,u/60);sgX+=((tx-x)/u*f-sgX)*m;sgY+=((ty-y)/u*f-sgY)*m;
+  if(o>palpebra+130)palpebra=o+4000+Math.random()*5000;var chiuso=!ferma&&o>palpebra;
+  g.save();g.translate(x*dpr,y*dpr);g.scale(l*dpr,dpr);/* con un'idea dentro il bianco è solo delle parole */g.fillStyle=lett.length?'#ffc9bb':'#fff';
+  if(chiuso)g.fillRect(-4.6*k,-.7*k,9.2*k,1.4*k);
+  else{var a=lett.length?.84:1;g.font='500 '+(15.5*k*a)+'px "DM Mono",monospace';g.textAlign='center';g.textBaseline='alphabetic';g.save();g.scale(1.3,1);g.fillText('O',0,5.4*k*a);g.restore();g.beginPath();g.arc(sgX*1.2*k*a,sgY*2*k*a,1.45*k*a,0,7);g.fill()}
+  g.restore()}
+/* copiando, una copia delle lettere scende dal pesce nel bottone: quello che si vede nel pesce è quello che si copia */
+function raccogli(){var o=performance.now(),v=lett.filter(function(e){return e.c!==' '&&e.px!==undefined}),n=v.length;partenze=v.map(function(e,i){return{c:e.c,x:e.px,y:e.py,t:o+i/n*220,s:(i+.5)/n}})}
 /* le parole si disegnano sopra il pesce e si muovono con lui */
 function parole(){
   var i,e,o=performance.now();
   if(cascate.length){g.textAlign='center';g.textBaseline='middle';g.font='500 '+(13*dpr)+'px "DM Mono",monospace';
     for(i=cascate.length-1;i>=0;i--){e=cascate[i];e.v+=.9;e.y+=e.v;e.l*=.9;if(e.l<.08){cascate.splice(i,1);continue}g.fillStyle='rgba(255,122,94,'+e.l.toFixed(2)+')';g.fillText(e.c,e.x*dpr,e.y*dpr)}}
-  if(!lett.length||forma!=='libero'||!area)return;
-  var R=29*scala*gr,cx=area.x+area.w/2+(pX+scatto())*scala,cy=area.y+area.h/2+pY*scala;
-  if(!schema||Math.abs(schema.R-R)>1){schema=impagina(scritto,R);schema.R=R}
+  if(!lett.length||forma!=='libero'||!area||!schema){partenze=[];return}
+  var cx=pcx,cy=pcy;
   g.textAlign='center';g.textBaseline='middle';g.font='500 '+(schema.fs*dpr)+'px "DM Mono",monospace';g.lineJoin='round';g.lineWidth=4.5*dpr;g.strokeStyle='rgba(5,8,7,.9)';
   var su=[];
   for(i=0;i<lett.length;i++){e=lett[i];var q=schema.p[i];if(!q){e.px=undefined;continue}
     if(e.x===null||ferma){e.x=q[0];e.y=q[1]}else{e.x+=(q[0]-e.x)*.35;e.y+=(q[1]-e.y)*.35}
-    var x=cx+e.x,y=cy+e.y,k=(o-e.t)/500,rosa=1;
-    if(e.da&&k<1&&!ferma){if(k<0)continue;var s=k*k*(3-2*k);x=e.da[0]+(x-e.da[0])*s;y=e.da[1]+(y-e.da[1])*s-Math.sin(k*3.1416)*26;rosa=s}
+    var x=cx+e.x,y=cy+e.y,k=(o-e.t)/500;
+    if(e.da&&k<1&&!ferma){if(k<0)continue;var s=k*k*(3-2*k);x=e.da[0]+(x-e.da[0])*s;y=e.da[1]+(y-e.da[1])*s-Math.sin(k*3.1416)*26}
+    /* arrivata: il corpo si increspa e la coda batte più forte */
+    else if(e.da&&!e.giu){e.giu=1;if(!ferma&&e.c!==' '){foga=Math.min(1.3,foga+.35);colpi.push({x:x,y:y,t:o,r:0,f:8});if(colpi.length>5)colpi.shift()}}
     e.px=x;e.py=y;if(e.c===' ')continue;
-    su.push([e.c,x*dpr,y*dpr,'rgb(255,'+Math.round(255-96*rosa)+','+Math.round(255-118*rosa)+')'])}
+    su.push([e.c,x*dpr,y*dpr])}
   su.forEach(function(k){g.strokeText(k[0],k[1],k[2])});
-  su.forEach(function(k){g.fillStyle=k[3];g.fillText(k[0],k[1],k[2])})
+  g.fillStyle='#fff';su.forEach(function(k){g.fillText(k[0],k[1],k[2])});
+  if(partenze.length){var h=$('prendi').getBoundingClientRect();g.fillStyle='#d7ffe4';partenze=partenze.filter(function(e){var k=(o-e.t)/480,s;if(k>=1)return false;if(k>0){s=k*k*(3-2*k);var x=e.x+(h.left+h.width*(.14+.72*e.s)-e.x)*s,y=e.y+(h.top+h.height/2-e.y)*s-Math.sin(k*3.1416)*22;g.strokeText(e.c,x*dpr,y*dpr);g.fillText(e.c,x*dpr,y*dpr)}return true})}
 }
 /* ---------- IL FINALE: la pagina non spedisce niente, l'idea si copia e la si manda per email ---------- */
 var detto=0;
@@ -638,7 +702,10 @@ var detto=0;
 function dico(q,voce){$('detta').textContent=q;$('detta').classList.toggle('viva',!!q);
   /* svuotata e riscritta: così anche il secondo tocco uguale viene letto */
   if(voce){clearTimeout(detto);$('voce').textContent='';detto=setTimeout(function(){$('voce').textContent=voce},80)}}
-function scritta(b,q,torna){clearTimeout(b.t);b.textContent=q;b.classList.toggle('fatta',q!==torna);if(q!==torna)b.t=setTimeout(function(){scritta(b,torna,torna)},2500)}
+/* la scritta del bottone si compone lettera per lettera, come il resto della pagina; chi ascolta sente solo quella finita */
+function componi(b,q){if(b.q===q)return;var prima=b.q;b.q=q;clearInterval(b.m);b.setAttribute('aria-label',q);if(ferma||prima===undefined){b.textContent=q;return}
+  var n=0;b.m=setInterval(function(){n+=1.3;b.textContent=q.split('').map(function(l,i){return i<n||l===' '?l:GL[mischia()].toLowerCase()}).join('');if(n>=q.length){clearInterval(b.m);b.textContent=q}},30)}
+function scritta(b,q,torna){clearTimeout(b.t);componi(b,q);b.classList.toggle('fatta',q!==torna);if(q!==torna)b.t=setTimeout(function(){scritta(b,torna,torna)},2500)}
 function riposo(){scritta($('prendi'),TX.copia_idea,TX.copia_idea);conto()}
 /* prima la strada nuova; se manca o rifiuta (pagina senza https, browser dentro altre app) si passa da un campo fuori vista e si prova la vecchia */
 function copiaTesto(t,si,no){
@@ -653,7 +720,7 @@ function prendi(){
   var q=idea.value.trim();
   if(!q){dico(TX.vuoto,TX.vuoto);idea.focus({preventScroll:true});return}
   copiaTesto(TX.email.replace('{idea}',function(){return q}),function(){
-    scritta($('prendi'),TX.copiata,TX.copia_idea);dico('',TX.incolla);$('conta').textContent='';$('verbo').textContent=TX.invia;if(!ferma)guizzo=performance.now();
+    scritta($('prendi'),TX.copiata,TX.copia_idea);dico('',TX.incolla);$('conta').textContent='';$('verbo').textContent=TX.invia;$('scrivi').classList.add('copiata');if(!ferma){guizzo=performance.now();raccogli()}
     if(idea.selectionStart!==idea.selectionEnd)idea.setSelectionRange(idea.value.length,idea.value.length);
     /* sul telefono la tastiera si chiude, così si vede cosa fare adesso */
     if(document.activeElement===idea&&matchMedia('(pointer:coarse)').matches)$('prendi').focus({preventScroll:true})
@@ -663,6 +730,10 @@ idea.addEventListener('input',function(){scritta($('prendi'),TX.copia_idea,TX.co
 idea.addEventListener('scroll',function(){eco.scrollTop=idea.scrollTop});
 idea.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(!e.repeat)prendi()}});
 $('prendi').onclick=prendi;
+/* col mouse sul bottone il pesce si abbassa e restano accese le parole: è quello che si sta per copiare */
+$('prendi').addEventListener('pointerenter',function(e){sopra=e.pointerType==='mouse'});$('prendi').addEventListener('pointerleave',function(){sopra=false});
+/* tutto il campo è cliccabile, non solo la riga scritta */
+document.querySelector('.campo').addEventListener('mousedown',function(e){if(e.target!==idea){e.preventDefault();idea.focus({preventScroll:true})}});
 /* quando il finale cambia altezza il pesce si rimette nello spazio che resta */
 function sistema(){if(!dentro||!document.body.classList.contains('fine'))return;luoghi();ritaglia();if(ferma){salda();disegna()}}
 if(window.ResizeObserver){var guarda=new ResizeObserver(sistema);guarda.observe($('scrivi'));guarda.observe($('frase'))}
@@ -709,7 +780,7 @@ function avvia(){if(calmo)$('entra').className='si';stato();prepara();
 function parti(){if(document.body.classList.contains('film')){ciak();return}auto=true;var q=document.activeElement===$('entra');vai(0,0);if(q)pb.focus({preventScroll:true})}
 
 /* ---------- LO SPOT IN FORMA DI FILM: inquadrature, stacchi secchi, niente interfaccia ---------- */
-var FILM=[{"d": 0.4}, {"d": 1.9, "f": "conta", "conta": 0.3, "z": [1.9, 1.98], "zt": [1.3, 1.36], "k": [-6, -8], "c": [0.5, 0.5], "ct": [0.5, 0.47]}, {"d": 1.2, "f": "conta6", "trema": 0, "z": [1.9, 1.06], "zt": [1.3, 0.98], "k": [-2, -6], "c": [0.5, 0.5], "ct": [0.5, 0.47]}, {"d": 0.2}, {"d": 1.2, "f": "punto", "z": [0.76, 0.9], "c": [0.5, 0.8], "zt": [0.6, 0.72], "ct": [0.5, 0.5], "pt": "basso", "t": "I have ideas.", "p": "titolo giu"}, {"d": 1.9, "f": "parentesi", "attorno": 1, "z": [1.25, 1.04], "zt": [0.9, 0.98], "pt": "basso", "t": "I can't code.", "p": "titolo mezzo"}, {"d": 0.5, "s": [["2015"], ["20", "15"]]}, {"d": 2.0, "f": "furgone", "z": [0.86, 0.92], "c": [0.08, 0.5], "c2": [0.8, 0.5], "t": "I build a food truck network.", "p": "basso"}, {"d": 0.5, "s": [["2020"], ["20", "20"]]}, {"d": 2.0, "f": "locker", "z": [0.9, 0.97], "t": "I put lunch in smart lockers.", "p": "basso"}, {"d": 0.5, "s": [["2022"], ["20", "22"]]}, {"d": 1.4, "f": "furgonevia", "z": [0.94, 0.7], "c": [0.5, 0.5], "c2": [1, 0.4], "zt": [1, 0.8], "t": "I sell the startup.", "p": "basso"}, {"d": 0.5, "s": [["2023"], ["20", "23"]]}, {"d": 1.6, "t": "I ask AI for a hand.", "p": "titolo"}, {"d": 1.9, "f": [[0, "mano6"], [0.7, "mano6r"]], "trema": 0.7, "z": [0.94, 1], "t": "Here it is. With six fingers.", "p": "lato"}, {"d": 1.8, "f": "ditofine", "z": [1, 2.3], "c": [0.5, 0.5], "c2": [1, 0.1], "zt": [1, 1.35], "ct": [0.5, 0.5], "ct2": [1, 1], "t": "It wasn't there before.", "p": "lato"}, {"d": 1.4, "f": [[0, "giorni"], [0.35, "imm"], [0.7, "onda"], [1.05, "nota"]], "alterna": 1, "t": "I try again, every day.", "p": "basso"}, {"d": 1.7, "f": [[0, "volto"], [0.35, "episodi"], [0.7, "schermo"], [1.05, "mano5"]], "alterna": 1, "t": "For almost two years.", "p": "basso"}, {"d": 1.5, "f": "metodo", "volo": 1, "z": [0.92, 0.92], "piove": 0.5, "t": "A method is born.", "p": "basso"}, {"d": 0.9, "f": "fumetto", "z": [0.92, 0.98], "t": "I talk.", "p": "lato"}, {"d": 1.6, "f": "prova", "z": [0.96, 0.96], "t": "I build a prototype.", "p": "lato"}, {"d": 0.3}, {"d": 1.3, "f": "potere", "z": [0.84, 1.06], "c": [0.5, 1], "t": "It feels like having", "p": "basso"}, {"d": 1.5, "s": [["SUPER", "POWERS"], ["SUPER", "POWERS"]], "cresce": 1}, {"d": 2.0, "f": "graffe2", "z": [1, 1], "t": "And I still can't code.", "p": "lato"}, {"d": 2.4, "f": "tavolo", "z": [1, 1], "t": "My method, in agencies and companies.", "p": "lato"}, {"d": 1.9, "f": "cassetto", "z": [0.9, 1], "t": "Their ideas, in a drawer.", "p": "lato"}, {"d": 1.7, "f": "premi", "z": [1.5, 1.42], "c": [1, 0.6], "zt": [1.16, 1.1], "ct": [0.5, 1], "t": "They become things to try.", "p": "lato"}, {"d": 1.8, "f": [[0, "voce"], [0.8, "voci"]], "insieme": 1, "t": "AI can clone a voice.", "p": "basso"}, {"d": 1.8, "f": "lontani", "z": [1.2, 1.2], "zt": [1, 1], "t": "Is it really you?", "p": "titolo mezzo"}, {"d": 2.8, "f": "tessera", "z": [0.92, 1], "t": "My idea: scratch a card, read a word.", "p": "lato"}, {"d": 1.35, "f": "conta", "conta": 0.2, "z": [0.97, 1], "muto": 1, "t": "It still takes something human.", "p": "lato"}, {"d": 2.4, "f": "palmo", "volo": 1, "z": [1, 1], "t": "It still takes something human.", "p": "lato"}, {"d": 0.3}];
+var FILM=[{"d": 0.4}, {"d": 1.9, "f": "conta", "conta": 0.3, "z": [1.9, 1.98], "zt": [1.3, 1.36], "k": [-6, -8], "c": [0.5, 0.5], "ct": [0.5, 0.47]}, {"d": 1.2, "f": "conta6", "trema": 0, "z": [1.9, 1.06], "zt": [1.3, 0.98], "k": [-2, -6], "c": [0.5, 0.5], "ct": [0.5, 0.47]}, {"d": 0.2}, {"d": 1.2, "f": "punto", "z": [0.76, 0.9], "c": [0.5, 0.8], "zt": [0.6, 0.72], "ct": [0.5, 0.5], "pt": "basso", "t": "I have ideas.", "p": "titolo giu"}, {"d": 1.9, "f": "parentesi", "attorno": 1, "z": [1.25, 1.04], "zt": [0.9, 0.98], "pt": "basso", "t": "I can't code.", "p": "titolo mezzo"}, {"d": 0.5, "s": [["2015"], ["20", "15"]]}, {"d": 2.0, "f": "furgone", "z": [0.86, 0.92], "c": [0.08, 0.5], "c2": [0.8, 0.5], "t": "I build a food truck network.", "p": "basso"}, {"d": 0.5, "s": [["2020"], ["20", "20"]]}, {"d": 2.0, "f": "locker", "z": [0.9, 0.97], "t": "I put lunch in smart lockers.", "p": "basso"}, {"d": 0.5, "s": [["2022"], ["20", "22"]]}, {"d": 1.4, "f": "furgonevia", "z": [0.94, 0.7], "c": [0.5, 0.5], "c2": [1, 0.4], "zt": [1, 0.8], "t": "I sell the startup.", "p": "basso"}, {"d": 0.5, "s": [["2023"], ["20", "23"]]}, {"d": 1.6, "t": "I ask AI for a hand.", "p": "titolo"}, {"d": 1.9, "f": [[0, "mano6"], [0.7, "mano6r"]], "trema": 0.7, "z": [0.94, 1], "t": "Here it is. With six fingers.", "p": "lato"}, {"d": 1.8, "f": "ditofine", "z": [1, 2.3], "c": [0.5, 0.5], "c2": [1, 0.1], "zt": [1, 1.35], "ct": [0.5, 0.5], "ct2": [1, 1], "t": "It wasn't there before.", "p": "lato"}, {"d": 1.4, "f": [[0, "giorni"], [0.35, "imm"], [0.7, "onda"], [1.05, "nota"]], "alterna": 1, "t": "I try again, every day.", "p": "basso"}, {"d": 1.7, "f": [[0, "volto"], [0.35, "episodi"], [0.7, "schermo"], [1.05, "mano5"]], "alterna": 1, "t": "For almost two years.", "p": "basso"}, {"d": 1.5, "f": "metodo", "volo": 1, "z": [0.92, 0.92], "piove": 0.5, "t": "A method is born.", "p": "basso"}, {"d": 0.9, "f": "fumetto", "z": [0.92, 0.98], "t": "I talk.", "p": "lato"}, {"d": 1.6, "f": "prova", "z": [0.96, 0.96], "t": "I build a prototype.", "p": "lato"}, {"d": 0.3}, {"d": 1.3, "f": "potere", "z": [0.84, 1.06], "c": [0.5, 1], "zt": [0.84, 1], "t": "It feels like having", "p": "basso"}, {"d": 1.5, "s": [["SUPER", "POWERS"], ["SUPER", "POWERS"]], "cresce": 1}, {"d": 2.0, "f": "graffe2", "z": [1, 1], "t": "And I still can't code.", "p": "lato"}, {"d": 2.4, "f": "tavolo", "z": [1, 1], "t": "My method, in agencies and companies.", "p": "lato"}, {"d": 1.9, "f": "cassetto", "z": [0.9, 1], "t": "Their ideas, in a drawer.", "p": "lato"}, {"d": 1.7, "f": "premi", "z": [1.1, 1.16], "c": [0.6, 0], "zt": [0.94, 1], "ct": [0.5, 1], "t": "They become things to try.", "p": "lato"}, {"d": 1.8, "f": [[0, "voce"], [0.8, "voci"]], "insieme": 1, "t": "AI can clone a voice.", "p": "basso"}, {"d": 1.8, "f": "lontani", "z": [1.2, 1.2], "zt": [1, 1], "t": "Is it really you?", "p": "titolo mezzo"}, {"d": 2.8, "f": "tessera", "z": [0.92, 1], "t": "My idea: scratch a card, read a word.", "p": "lato"}, {"d": 1.35, "f": "conta", "conta": 0.2, "z": [0.97, 1], "muto": 1, "t": "It still takes something human.", "p": "lato"}, {"d": 2.4, "f": "palmo", "volo": 1, "z": [1, 1], "t": "It still takes something human.", "p": "lato"}, {"d": 0.3}];
 var fil=$('film'),qn=-1,qt=0,qp=0,qf=null,ndita=0,sosta=false,scr=null,scz=1;
 function stretto(){return innerWidth<innerHeight*.8}
 /* le dita si accendono una alla volta: pollice, quattro dita, e la sesta è rossa */
@@ -723,7 +794,7 @@ D.parentesi=function(){v(.9);graffa()};
 /* due persone ai bordi, il vuoto in mezzo */
 D.lontani=function(){var q=innerWidth/scala/2;if(!stretto()){persona(20-q,0,.95);persona(q-20,0,.95);return}
   /* in piedi: una sopra e una sotto le parole, grandi quanto lo spazio che resta */
-  var a=fil.offsetHeight/2/scala+5,b=innerHeight/2/scala-5,k=Math.min(1,(b-a)/67),y=(a+b)/2;T(17-q,-y,k,function(){persona(0,2.7,.95)});T(q-17,y,k,function(){persona(0,2.7,.95)})};
+  var a=fil.offsetHeight/2/scala+5,b=(innerHeight/2-tetto)/scala-5,k=Math.min(1,(b-a)/67),y=(a+b)/2;T(17-q,-y,k,function(){persona(0,2.7,.95)});T(q-17,y,k,function(){persona(0,2.7,.95)})};
 /* la stessa voce due volte: affiancate a computer, una sopra l'altra sul telefono */
 D.voci=function(){if(stretto()){D.voce2();return}[-56,56].forEach(function(k){T(k,0,1,function(){onda(0,64,.95,false)})});x(1);C(0,0,5.5+Math.sin(tempo*4))};
 /* parole enormi fatte di caratteri, a tutto schermo */
@@ -742,7 +813,9 @@ function ingombro(f){if(ingombri[f])return ingombri[f];var o=og,q=tempo,n=ndita,
 function figura(s){if(!Array.isArray(s.f))return ingombro(s.f);if(!s.insieme)return ingombro(s.f[qp][1]);
   return s.f.map(function(k){return ingombro(k[1])}).reduce(function(a,b){return[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])]})}
 /* lo spazio che le parole lasciano libero: di fianco sul computer, sopra negli altri casi */
-function spazio(){var m=Math.min(innerWidth,innerHeight)*.06;return!stretto()&&/lato/.test(fil.className)?[m,m,fil.offsetLeft-innerWidth*.035,innerHeight-m,1]:[m,m,innerWidth-m,fil.offsetTop-innerHeight*.035,0]}
+/* su un telefono la barra in alto (o la tacca) può coprire la pagina: quanto spazio porta via lo dice il posto dei comandi */
+var tetto=0;function barra(){tetto=Math.max(0,(parseFloat(getComputedStyle($('regia')).top)||14)-14)}
+function spazio(){var m=Math.min(innerWidth,innerHeight)*.06,s=m+tetto;return!stretto()&&/lato/.test(fil.className)?[m,s,fil.offsetLeft-innerWidth*.035,innerHeight-m,1]:[m,s,innerWidth-m,fil.offsetTop-innerHeight*.035,0]}
 function righe(){var r=[1e9,0];[].forEach.call(fil.children,function(e){r=[Math.min(r[0],e.offsetLeft),Math.max(r[1],e.offsetLeft+e.offsetWidth)]});return r}
 /* con le parole il disegno prende tutto lo spazio libero, così non si toccano su nessuno schermo; senza parole si misura sullo schermo intero */
 function inquadra(){
@@ -775,7 +848,7 @@ function motore(dt){if(sosta)return;var s=FILM[qn],i;qt+=dt;
   inquadra();if(!voli.length||s.d)ritaglia();if(s.conta){cl.set(tl);cr.set(tr_)}}
 function ciak(){clearTimeout(orol);clearTimeout(seq);clearInterval(timer);spegni();document.body.classList.remove('fine');
   ['apre','nome','motto','lingue','frase','nav','scrivi','nati','dopo','domanda'].forEach(function(k){$(k).hidden=true});$('titolo').textContent='';
-  document.body.classList.add('film');girando=true;dentro=true;auto=false;ci=-1;era_=false;sosta=false;$('sosta').textContent=TX.pausa;lum.fill(0);fil.hidden=false;$('regia').hidden=false;scena(0)}
+  document.body.classList.add('film');girando=true;dentro=true;auto=false;ci=-1;era_=false;sosta=false;$('sosta').textContent=TX.pausa;lum.fill(0);fil.hidden=false;$('regia').hidden=false;barra();scena(0)}
 /* il finale è quello del sito: il cassetto si apre, il pesce esce, si scrive l'idea */
 function titoliDiCoda(){girando=false;fil.hidden=$('regia').hidden=true;document.body.classList.remove('film','ferma');dentro=false;auto=true;stacca(null);vai(IDEE.length-1,IDEE[IDEE.length-1].p.length-1)}
 var vista=0,giu=null;$('regia').className='nudi';
@@ -790,7 +863,7 @@ $('salta').onclick=function(){titoliDiCoda();$('domanda').focus({preventScroll:t
 /* il tocco che ferma lo spot non deve anche premere il comando che gli compare sotto */
 addEventListener('click',function(e){if(girando&&e.detail>0&&performance.now()-vista<350&&e.target.closest('#regia,footer')){e.preventDefault();e.stopPropagation()}},true);
 addEventListener('keydown',function(e){if(girando&&e.key==='Escape')$('salta').click();if(girando&&e.key===' '&&e.target===document.body){e.preventDefault();$('sosta').click()}});
-addEventListener('resize',function(){ingombri={};if(girando){inquadra();ritaglia();salda()}});
+addEventListener('resize',function(){ingombri={};if(girando){barra();inquadra();ritaglia();salda()}});
 /* nel film si ridisegnano solo le lettere cambiate dall'istante prima: a vista è uguale, ma un telefono lento lavora molto meno.
    La luce rossa sta in uno strato suo, dietro. Con le lettere in volo, il mouse che le sposta o schermi a ingrandimento non intero si ridisegna tutto, come sul sito */
 var alone=document.createElement('div'),lume=document.createElement('i'),gia=null,giaDi=null,disegnaTutto=disegna;
