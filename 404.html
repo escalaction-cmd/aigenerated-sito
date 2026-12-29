@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>Giuseppe Castronovo, la mia storia con l&#x27;AI</title>
+<title>Ho idee. Non so scrivere codice.</title>
 <meta name="description" content="Imprenditore. Con l&#x27;AI porto un&#x27;idea fino a un prototipo che si può provare. Prima dell&#x27;AI c&#x27;era un food truck.">
-<meta property="og:title" content="Giuseppe Castronovo, la mia storia con l&#x27;AI">
-<meta property="og:description" content="Non so scrivere codice. Con l&#x27;AI porto le idee fuori dal cassetto. Ecco come ci sono arrivato.">
+<meta property="og:title" content="Ho idee. Non so scrivere codice.">
+<meta property="og:description" content="Con l&#x27;AI le porto fuori dal cassetto. Ecco come ci sono arrivato.">
 <meta property="og:locale" content="it_IT">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aigenerated.it/">
@@ -205,8 +205,11 @@ nav{padding-bottom:6px}
 #regia{pointer-events:auto;position:fixed;z-index:3;top:calc(14px + env(safe-area-inset-top));right:18px;display:flex;gap:8px}
 #regia>*{opacity:0;display:inline-flex;align-items:center;text-decoration:none;transition:opacity .25s;min-height:44px;padding:0 14px;color:#d7ffe4;background:rgba(5,8,7,.86);border:1px solid rgba(156,196,173,.5);font:inherit;font-size:14px;cursor:pointer}
 .tocca #regia>*,#regia:focus-within>*,.invito #regia>*{opacity:1}
-/* a movimento fermo lo spot non c'è: resta un bottone solo, che apre già la storia intera */
-.fermo #intera{display:none}
+/* durante lo spot non si vede nessun comando (Giuseppe, 29 dicembre 2026): si tocca lo schermo per fermarlo, e solo allora compaiono, in piccolo e senza riquadro. Con la tastiera, anche quando ci si arriva con Tab */
+.film:has(.nudi):not(.ferma) footer:not(:focus-within),.film #regia.nudi:not(:has(:focus-visible))>*{pointer-events:none}
+.film.ferma footer,.film.ferma #regia>*,.film #regia:has(:focus-visible)>*{opacity:1;pointer-events:auto!important}
+.film #regia.nudi{pointer-events:none}
+.nudi>*{border:0!important;background:rgba(5,8,7,.72)!important;text-decoration:underline!important;text-underline-offset:4px}
 </style>
 </head>
 <body>
@@ -218,7 +221,7 @@ nav{padding-bottom:6px}
 <main>
 <div id="apre">
 <h1><span class="sr">AIGENERATED</span><span id="t" aria-hidden="true">AIGENERATED</span></h1>
-<p class="sr">Giuseppe Castronovo, la mia storia con l&#x27;AI</p>
+<p class="sr">La mia storia con l&#x27;AI</p>
 <noscript><style>#entra,#f,.corta{display:none!important}#piede{display:block!important;position:static!important}body{height:auto!important}main{flex:1 0 auto}#apre{position:static;padding:24px 20px}.senza a{display:inline-block;padding:10px 8px;color:#9ff0bd}.senza a[aria-current]{display:none}</style><p class="sotto">Giuseppe Castronovo</p><p class="chi">Imprenditore. Con l&#x27;AI porto un&#x27;idea fino a un prototipo che si può provare.</p><p class="senza">La storia animata si vede con JavaScript acceso.</p><p class="senza"><a href="/privacy.html">Privacy</a> <a href="/" hreflang="it" lang="it" aria-label="Italiano" aria-current="true">IT</a><a href="/en/" hreflang="en" lang="en" aria-label="English">EN</a></p></noscript>
 <button id="entra" type="button">Guarda la storia</button>
 </div>
@@ -237,7 +240,7 @@ nav{padding-bottom:6px}
 <p class="riga-esito" id="detta"></p>
 </div>
 <p id="nati" hidden><span class="et">I miei progetti</span> <span><a class="nato" href="https://vedeasy.com" target="_blank" rel="noopener" aria-label="vedeasy.com, si apre in una scheda nuova">vedeasy.com</a><a class="nato" href="https://www.grattaparola.com" target="_blank" rel="noopener" aria-label="grattaparola.com, si apre in una scheda nuova">grattaparola.com</a></span></p>
-<p id="dopo" hidden><button type="button" id="rivedi">Rivedi la storia</button><button type="button" id="intera">La storia intera</button></p>
+<p id="dopo" hidden><button type="button" id="rivedi">Rivedi la storia</button></p>
 <p class="sr" id="voce" aria-live="polite"></p>
 <ol class="sr" id="tutto" aria-label="Tutto il racconto"></ol>
 </main>
@@ -265,8 +268,8 @@ nav{padding-bottom:6px}
    IDEE: n = una parola, a = anno, s = segno della scia, p = passi [frase, disegno o più disegni in fila, attesa in più].
    Protagonista: Giuseppe, in prima persona. Un passo solo se l'immagine cambia; circa due secondi l'uno; frasi fino a 38 caratteri.
    Regola: c'è un solo oggetto rosso ed è l'idea. Nasce punto, esce storta come sesto dito, finisce pesce. */
-var TX={"titolo":"Giuseppe Castronovo, la mia storia con l'AI","descrizione":"Imprenditore. Con l'AI porto un'idea fino a un prototipo che si può provare. Prima dell'AI c'era un food truck.","og_descrizione":"Non so scrivere codice. Con l'AI porto le idee fuori dal cassetto. Ecco come ci sono arrivato.","og_locale":"it_IT","sotto_nome":"Porto le idee fuori dal cassetto","storia":"Giuseppe Castronovo, la mia storia con l'AI","chi":"Imprenditore. Con l'AI porto un'idea fino a un prototipo che si può provare.","senza_js":"La storia animata si vede con JavaScript acceso.","guarda":"Guarda la storia","nati":"I miei progetti","e_":"e","nuova_scheda":"si apre in una scheda nuova","tappe":"Le tappe","indietro":"Passo indietro","avanti":"Passo avanti","pausa":"Pausa","riprendi":"Riprendi","ricomincia":"Ricomincia","ferma":"Ferma il movimento","riavvia":"Riavvia il movimento","tutto":"Tutto il racconto","fatto":"Fatto con l'AI","fatto_lungo":"Testi, disegni e pagina realizzati con l'AI, con la guida e il controllo di una persona.","info":"Info","chiudi":"Chiudi","fino_a":"a","mese_lungo":"dicembre","mese_breve":"dic.","pioggia":["AIGENERATED","IDEA","PROVA","MANO","RIPROVA","CARTA"],"alfabeto":"AIGENRTDPOVMSC01","email":"info@vedeasy.com\n\nCiao Giuseppe,\nho visto la tua storia con l'AI. La mia idea è questa:\n\n{idea}\n\nSecondo te può diventare qualcosa da provare?","contesto":"Dimmi cosa fa e per chi, in una frase che stia nel pesce.","idea_label":"La tua idea, in una frase","idea_segnaposto":"la tua idea","ancora":"ancora {n}","vuoto":"Il pesce è vuoto. Scrivi la tua idea.","mandamela":"Mandamela a","copia_idea":"Copia messaggio","copiata":"Copiato","incolla":"Copiato. Incollalo in una nuova email e sposta l'indirizzo nel campo «A».","copia_idea_no":"Copia non riuscita. L'idea è selezionata: copiala e mandamela.","troppo_uno":"Il pesce è pieno: 1 carattere resta fuori, ma si copia.","troppo":"Il pesce è pieno: {n} caratteri restano fuori, ma si copiano.","rivedi":"Rivedi la storia","torna":"Torna alla storia","salta":"Salta","rivedi_spot":"Rivedi lo spot","intera":"La storia intera","cf":"C.F.:","piva":"P.IVA:","via":"Via Aosta n°4, 20155 Milano","privacy":"Privacy"},
-IDEE=[{"n":"Prima","a":"2015 > 2022","s":".","p":[["Nel 2015 fondo una rete di food truck.",["punto","furgone"],0],["Nel 2020 metto il pranzo in un locker.",["locker"],200],["Nel 2022 vendo la startup.",["furgonevia"],0],["Ho idee, ma non so scrivere codice.",["graffe"],300]]},{"n":"Errore","a":"2023","s":":","p":[["Nel 2023 chiedo una mano all'AI.",["mano6"],0],["Eccola. Con sei dita.",["mano6r"],300],["Sbagliata. Ma un attimo fa non c'era.",["ditofine"],400]]},{"n":"Prove","a":"2023 > 2025","s":"-","p":[["Riprovo ogni giorno.",["mano6r","mano5"],0],["Quasi due anni così. Niente corsi.",["giorni"],0],["Creo immagini, voci, musica.",["imm","onda","nota"],0],["Poi una miniserie in sei episodi.",["episodi"],0],["Dalle prove nasce un metodo.",["metodo"],300],["I tool cambiano. Il metodo resta.",["flusso","bussola"],300]]},{"n":"Parola","a":"2025 > 2026","s":"=","p":[["Costruisco un prototipo parlando.",["fumetto","prova"],0],["Mi sento con i super poteri.",["potere"],300],["E ancora non so scrivere codice.",["graffe2"],200],["Oltre venti assistenti AI. Decido io.",["squadra"],0]]},{"n":"Metodo","a":"2026","s":"+","p":[["Porto il metodo in agenzie e aziende.",["team","tavolo"],500],["Le loro idee, ferme in un cassetto.",["cassetto"],200],["Diventano cose da provare.",["manoidea","premi"],0],["Poi passano a chi sviluppa.",["passa"],0]]},{"n":"Idea","a":"dicembre 2026","s":"*","p":[["E un'idea tutta mia?",["punto"],0],["L'AI può clonare una voce.",["voce","voce2"],0],["Come so che sei davvero tu?",["chi"],300],["Martedì penso a una risposta.",["difesa"],0],["È di carta. Una parola da grattare.",["tessera"],300],["Venerdì deposito la domanda.",["deposito"],0],["La mia regola: usare l'AI",["griglia"],200],["per trovare dove serve ancora",["cerca"],200],["qualcosa di umano.",["umano"],700]]},{"n":"Domani","a":"adesso","s":"#","p":[["Dove mi porterà?",["punto"],0],["Idee sullo schermo. Idee tra le mani.",["prova","tocca"],300],["L'AI ha cambiato le regole del gioco.",["pedone","regina"],600],["Per me, e per chi ha un'idea.",["gente"],300],["Hai un'idea ferma in un cassetto?",["aperto","libero"],1500]]}];
+var TX={"titolo":"Ho idee. Non so scrivere codice.","descrizione":"Imprenditore. Con l'AI porto un'idea fino a un prototipo che si può provare. Prima dell'AI c'era un food truck.","og_descrizione":"Con l'AI le porto fuori dal cassetto. Ecco come ci sono arrivato.","og_locale":"it_IT","sotto_nome":"Porto le idee fuori dal cassetto","storia":"La mia storia con l'AI","chi":"Imprenditore. Con l'AI porto un'idea fino a un prototipo che si può provare.","senza_js":"La storia animata si vede con JavaScript acceso.","guarda":"Guarda la storia","nati":"I miei progetti","e_":"e","nuova_scheda":"si apre in una scheda nuova","tappe":"Le tappe","indietro":"Passo indietro","avanti":"Passo avanti","pausa":"Pausa","riprendi":"Riprendi","ricomincia":"Ricomincia","ferma":"Ferma il movimento","riavvia":"Riavvia il movimento","tutto":"Tutto il racconto","fatto":"Fatto con l'AI","fatto_lungo":"Testi, disegni e pagina realizzati con l'AI, con la guida e il controllo di una persona.","info":"Info","chiudi":"Chiudi","fino_a":"a","mese_lungo":"dicembre","mese_breve":"dic.","pioggia":["AIGENERATED","IDEA","PROVA","MANO","RIPROVA","CARTA"],"alfabeto":"AIGENRTDPOVMSC01","email":"info@vedeasy.com\n\nCiao Giuseppe,\nho visto la tua storia con l'AI. La mia idea è questa:\n\n{idea}\n\nSecondo te può diventare qualcosa da provare?","contesto":"Dimmi cosa fa e per chi, in una frase che stia nel pesce.","idea_label":"La tua idea, in una frase","idea_segnaposto":"la tua idea","ancora":"ancora {n}","vuoto":"Il pesce è vuoto. Scrivi la tua idea.","mandamela":"Mandamela a","copia_idea":"Copia messaggio","copiata":"Copiato","incolla":"Copiato. Incollalo in una nuova email e sposta l'indirizzo nel campo «A».","copia_idea_no":"Copia non riuscita. L'idea è selezionata: copiala e mandamela.","troppo_uno":"Il pesce è pieno: 1 carattere resta fuori, ma si copia.","troppo":"Il pesce è pieno: {n} caratteri restano fuori, ma si copiano.","rivedi":"Rivedi la storia","torna":"Torna alla storia","salta":"Salta","rivedi_spot":"Rivedi lo spot","cf":"C.F.:","piva":"P.IVA:","via":"Via Aosta n°4, 20155 Milano","privacy":"Privacy"},
+IDEE=[{"n":"Prima","a":"2015 > 2022","s":".","p":[["Nel 2015 fondo una rete di food truck.",["furgone"],0],["Nel 2020 metto il pranzo in un locker.",["locker"],200],["Nel 2022 vendo la startup.",["furgonevia"],300],["Ho idee, ma non so scrivere codice.",["graffe"],200]]},{"n":"Errore","a":"2023","s":":","p":[["Nel 2023 chiedo una mano all'AI.",["mano6"],300],["Eccola. Con sei dita.",["mano6r"],700],["Sbagliata. Ma un attimo fa non c'era.",["ditofine"],400]]},{"n":"Prove","a":"2023 > 2025","s":"-","p":[["Riprovo ogni giorno.",["mano5","giorni"],0],["Creo immagini, voci, musica.",["imm","onda","nota"],0],["Dalle prove nasce un metodo.",["metodo"],100]]},{"n":"Parola","a":"2025 > 2026","s":"=","p":[["Costruisco un prototipo parlando.",["fumetto","prova"],0],["Mi sento con i super poteri.",["potere"],600],["E ancora non so scrivere codice.",["graffe2"],0]]},{"n":"Metodo","a":"2026","s":"+","p":[["Porto il metodo in agenzie e aziende.",["tavolo"],500],["Le loro idee, ferme in un cassetto.",["cassetto"],500],["Diventano cose da provare.",["premi"],0]]},{"n":"Idea","a":"dicembre 2026","s":"*","p":[["L'AI può clonare una voce.",["voce","voce2"],0],["Come so che sei davvero tu?",["chi"],400],["La mia idea: una parola da grattare.",["tessera","tessera","umano"],300]]},{"n":"Domani","a":"adesso","s":"#","p":[["L'AI ha cambiato le regole del gioco.",["pedone","regina"],300],["Hai un'idea ferma in un cassetto?",["aperto","libero"],1500]]}];
 var W='AIGENERATED',$=function(i){return document.getElementById(i)},cv=$('c'),g=cv.getContext('2d'),t=$('t'),r=$('r'),pb=$('p');
 var calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,ferma=calmo,dentro=false;
 var GL=TX.alfabeto,PAROLE=TX.pioggia,CALMA=[.4,.4,.36,.28,.24,.22,.2],LIV=12,dpr,cw,ch,cols,rows,lum,car,gocce,atl,vie=[],mx=-1e4,my=-1e4,onde=[],lettere=[];
@@ -775,18 +778,20 @@ function motore(dt){if(sosta)return;var s=FILM[qn],i;qt+=dt;
   inquadra();if(!voli.length||s.d)ritaglia();if(s.conta){cl.set(tl);cr.set(tr_)}}
 function ciak(){clearTimeout(orol);clearTimeout(seq);clearInterval(timer);spegni();document.body.classList.remove('fine');
   ['apre','nome','motto','lingue','frase','nav','scrivi','nati','dopo','domanda'].forEach(function(k){$(k).hidden=true});$('titolo').textContent='';
-  document.body.classList.add('film');girando=true;dentro=true;auto=false;ci=-1;era_=false;sosta=false;$('sosta').textContent=TX.pausa;lum.fill(0);fil.hidden=false;$('regia').hidden=false;document.body.classList.add('invito');clearTimeout(inv);inv=setTimeout(function(){document.body.classList.remove('invito')},3700);scena(0)}
+  document.body.classList.add('film');girando=true;dentro=true;auto=false;ci=-1;era_=false;sosta=false;$('sosta').textContent=TX.pausa;lum.fill(0);fil.hidden=false;$('regia').hidden=false;scena(0)}
 /* il finale è quello del sito: il cassetto si apre, il pesce esce, si scrive l'idea */
-function titoliDiCoda(){girando=false;fil.hidden=$('regia').hidden=true;document.body.classList.remove('film','tocca','invito');dentro=false;auto=true;stacca(null);vai(IDEE.length-1,IDEE[IDEE.length-1].p.length-1)}
-var via=0,vista=0,inv=0;function tocca(e){if(!girando)return;if(!document.body.classList.contains('tocca')&&e.pointerType!=='mouse')vista=performance.now();document.body.classList.add('tocca');clearTimeout(via);via=setTimeout(function(){if(!sosta)document.body.classList.remove('tocca')},2600)}
-$('sosta').onclick=function(){sosta=!sosta;this.textContent=sosta?TX.riprendi:TX.pausa;document.body.classList.toggle('ferma',sosta);tocca()};
+function titoliDiCoda(){girando=false;fil.hidden=$('regia').hidden=true;document.body.classList.remove('film','ferma');dentro=false;auto=true;stacca(null);vai(IDEE.length-1,IDEE[IDEE.length-1].p.length-1)}
+var vista=0,giu=null;$('regia').className='nudi';
+$('sosta').onclick=function(){sosta=!sosta;this.textContent=sosta?TX.riprendi:TX.pausa;document.body.classList.toggle('ferma',sosta);if(sosta)vista=performance.now()};
+/* un tocco o un clic sullo schermo ferma lo spot, un altro lo fa ripartire */
+addEventListener('pointerdown',function(e){giu=girando&&e.button===0&&!e.target.closest('#regia,footer')?[e.clientX,e.clientY]:null},{passive:true});
+addEventListener('pointerup',function(e){if(giu&&girando&&Math.abs(e.clientX-giu[0])+Math.abs(e.clientY-giu[1])<14)$('sosta').onclick();giu=null},{passive:true});
 $('salta').textContent=TX.salta;
 /* anche durante lo spot si passa all'altra lingua: riparte dall'inizio, nell'altra lingua */
 if(altra){var al=altra.cloneNode(true);al.setAttribute('href',altraBase);$('regia').insertBefore(al,$('sosta'))}
 $('salta').onclick=function(){titoliDiCoda();$('domanda').focus({preventScroll:true})};
-/* il tocco che fa comparire i comandi non deve anche premerli (se si vedono già, invece sì) */
-addEventListener('click',function(e){if(girando&&e.detail>0&&performance.now()-vista<350&&e.target.closest('#regia,footer')&&!(e.target.closest('#regia')&&document.body.classList.contains('invito'))){e.preventDefault();e.stopPropagation()}},true);
-['pointermove','pointerdown','focusin'].forEach(function(k){addEventListener(k,tocca,{passive:true})});
+/* il tocco che ferma lo spot non deve anche premere il comando che gli compare sotto */
+addEventListener('click',function(e){if(girando&&e.detail>0&&performance.now()-vista<350&&e.target.closest('#regia,footer')){e.preventDefault();e.stopPropagation()}},true);
 addEventListener('keydown',function(e){if(girando&&e.key==='Escape')$('salta').click();if(girando&&e.key===' '&&e.target===document.body){e.preventDefault();$('sosta').click()}});
 addEventListener('resize',function(){ingombri={};if(girando){inquadra();ritaglia();salda()}});
 /* nel film si ridisegnano solo le lettere cambiate dall'istante prima: a vista è uguale, ma un telefono lento lavora molto meno.
@@ -807,8 +812,7 @@ disegna=function(){
 /* chi ha fermato il movimento rivede la storia a quadri fermi, non il film */
 var ripeti=$('rivedi').onclick,fermo=$('f').onclick;
 $('rivedi').onclick=function(){if(calmo||ferma)ripeti();else ciak()};
-/* la storia intera (cantiere/storia.py) resta nella stessa pagina: si apre dal finale */
-$('intera').onclick=ripeti;if(!calmo)$('rivedi').textContent=TX.rivedi_spot;
+$('rivedi').textContent=TX.rivedi_spot;
 $('f').onclick=function(){if(girando)titoliDiCoda();fermo()};
 if(!calmo&&!location.hash)document.body.classList.add('film');
 })();
