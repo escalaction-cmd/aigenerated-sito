@@ -18,6 +18,7 @@
 <link rel="canonical" href="https://aigenerated.it/">
 <link rel="alternate" hreflang="it" href="https://aigenerated.it/">
 <link rel="alternate" hreflang="en" href="https://aigenerated.it/en/">
+<link rel="alternate" hreflang="zh-Hans" href="https://aigenerated.it/zh/">
 <link rel="alternate" hreflang="x-default" href="https://aigenerated.it/">
 <meta name="theme-color" content="#050807">
 <meta name="color-scheme" content="dark">
@@ -39,6 +40,8 @@ header em{font-style:normal;color:#9ff0bd;text-align:right;white-space:nowrap}
 #lingue a{display:inline-block;pointer-events:auto;color:#fff;text-decoration:underline;text-underline-offset:4px;padding:0 6px;margin:0 -6px;line-height:1.3}
 #lingue a{padding-top:12px;margin-top:-12px}
 #lingue a[aria-current]{display:none}
+/* cinese: DM Mono non ha gli ideogrammi, si usano i caratteri già nel telefono o nel computer (nessun file in più) */
+html:lang(zh-Hans) body{font-family:"DM Mono","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif}
 main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 20px 14px;pointer-events:none}
 #apre{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 20px}
 h1{font-size:clamp(34px,13.2vw,176px);font-weight:500;line-height:1;white-space:nowrap;font-variant-ligatures:none}
@@ -64,6 +67,9 @@ h1 b.on{color:#fff;text-shadow:0 0 .08em #d7ffe4,0 0 .35em #35e07a;transition-du
 #eco b{font-weight:500;color:#ff7a5e}
 .troppo #eco{visibility:visible}
 .troppo #idea{-webkit-text-fill-color:transparent}
+/* con il pinyin, mentre si compone, la copia colorata è indietro: si mostra quello che si sta scrivendo */
+.troppo.compone #idea{-webkit-text-fill-color:#fff}
+.troppo.compone #eco{visibility:hidden}
 #idea::placeholder{color:#8ac7a3;opacity:1}
 /* la cornice sta dentro il campo; il bordo trasparente si vede solo con i colori ad alto contrasto del sistema */
 #idea:focus-visible{outline:2px solid transparent}
@@ -211,7 +217,8 @@ body:not(.fermo) .campo:focus-within::before{animation:c 1.1s steps(1) infinite}
 .corta a,.corta button{margin:0 -4px}
 .corta button{padding-left:4px;padding-right:4px}
 .fine footer{background:none}
-@media (max-width:559px){#lingue a{padding:14px;margin:-14px}.campo{min-height:58px}.campo::before{margin-left:8px;font-size:16px}.bot{margin-top:12px}}
+#lingue a:not([aria-current])~a:not([aria-current]){margin-left:8px}
+@media (max-width:559px){#lingue a{padding:14px;margin:-14px}#lingue a:not([aria-current])~a:not([aria-current]){margin-left:2px}.campo{min-height:58px}.campo::before{margin-left:8px;font-size:16px}.bot{margin-top:12px}}
 @media (max-width:350px){.campo{min-height:52px}.bot{margin-top:8px}}
 @media (max-height:480px) and (min-width:560px){.campo{min-height:48px}.campo::before{margin-left:8px;font-size:16px}}
 .bassa .campo{min-height:0}
@@ -221,6 +228,8 @@ body:not(.fermo) .campo:focus-within::before{animation:c 1.1s steps(1) infinite}
 .film footer{position:fixed;left:0;right:0;bottom:0;opacity:0;transition:opacity .25s}
 .film.tocca footer,.film footer:focus-within{opacity:1}
 #film{position:fixed;z-index:2;color:#fff;font-weight:500;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;pointer-events:none;text-shadow:0 0 6px #050807,0 0 18px #050807,0 0 34px #050807,0 0 34px #050807}
+/* gli ideogrammi vogliono righe più larghe e nessuna stretta tra le lettere. I pezzi sono attaccati, quindi l'ombra sta dietro a tutto il blocco: quella di ogni pezzo sbiadiva il vicino */
+html:lang(zh-Hans) #film{letter-spacing:0;line-height:1.24;text-shadow:none;filter:drop-shadow(0 0 5px #050807) drop-shadow(0 0 16px #050807) drop-shadow(0 0 28px #050807)}
 #film b{display:inline-block;font-weight:500;animation:colpo .11s ease-out both}
 @keyframes colpo{0%{opacity:0;transform:scale(1.28)}30%{opacity:1}100%{opacity:1;transform:none}}
 .ferma #film b{animation-play-state:paused}
@@ -248,14 +257,14 @@ body:not(.fermo) .campo:focus-within::before{animation:c 1.1s steps(1) infinite}
 <body>
 <canvas id="c" aria-hidden="true"></canvas>
 <header>
-<div class="testa"><span id="nome" hidden>Giuseppe Castronovo</span><span class="dx"><em id="titolo"></em><span id="lingue" hidden><a href="/" hreflang="it" lang="it" aria-label="Italiano" aria-current="true">IT</a><a href="/en/" hreflang="en" lang="en" aria-label="English">EN</a></span></span></div>
+<div class="testa"><span id="nome" hidden>Giuseppe Castronovo</span><span class="dx"><em id="titolo"></em><span id="lingue" hidden><a href="/" hreflang="it" lang="it" aria-label="Italiano" aria-current="true">IT</a><a href="/en/" hreflang="en" lang="en" aria-label="English">EN</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" aria-label="中文">中文</a></span></span></div>
 <div class="testa"><small id="motto" hidden>Porto le idee fuori dal cassetto</small><p id="dopo" hidden><button type="button" id="rivedi">Rivedi la storia</button></p></div>
 </header>
 <main>
 <div id="apre">
 <h1><span class="sr">AIGENERATED</span><span id="t" aria-hidden="true">AIGENERATED</span></h1>
 <p class="sr">La mia storia con l&#x27;AI</p>
-<noscript><style>#entra,#f,.corta{display:none!important}#piede{display:block!important;position:static!important}body{height:auto!important}main{flex:1 0 auto}#apre{position:static;padding:24px 20px}.senza a{display:inline-block;padding:10px 8px;color:#9ff0bd}.senza a[aria-current]{display:none}</style><p class="sotto">Giuseppe Castronovo</p><p class="chi">Imprenditore. Con l&#x27;AI porto un&#x27;idea fino a un prototipo che si può provare.</p><p class="senza">La storia animata si vede con JavaScript acceso.</p><p class="senza"><a href="/privacy.html">Privacy</a> <a href="/" hreflang="it" lang="it" aria-label="Italiano" aria-current="true">IT</a><a href="/en/" hreflang="en" lang="en" aria-label="English">EN</a></p></noscript>
+<noscript><style>#entra,#f,.corta{display:none!important}#piede{display:block!important;position:static!important}body{height:auto!important}main{flex:1 0 auto}#apre{position:static;padding:24px 20px}.senza a{display:inline-block;padding:10px 8px;color:#9ff0bd}.senza a[aria-current]{display:none}</style><p class="sotto">Giuseppe Castronovo</p><p class="chi">Imprenditore. Con l&#x27;AI porto un&#x27;idea fino a un prototipo che si può provare.</p><p class="senza">La storia animata si vede con JavaScript acceso.</p><p class="senza"><a href="/privacy.html">Privacy</a> <a href="/" hreflang="it" lang="it" aria-label="Italiano" aria-current="true">IT</a><a href="/en/" hreflang="en" lang="en" aria-label="English">EN</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" aria-label="中文">中文</a></p></noscript>
 <button id="entra" type="button">Guarda la storia</button>
 </div>
 <p id="film" aria-hidden="true" hidden></p>
@@ -299,8 +308,9 @@ body:not(.fermo) .campo:focus-within::before{animation:c 1.1s steps(1) infinite}
    IDEE: n = una parola, a = anno, s = segno della scia, p = passi [frase, disegno o più disegni in fila, attesa in più].
    Protagonista: Giuseppe, in prima persona. Un passo solo se l'immagine cambia; circa due secondi l'uno; frasi fino a 38 caratteri.
    Regola: c'è un solo oggetto rosso ed è l'idea. Nasce punto, esce storta come sesto dito, finisce pesce. */
-var TX={"titolo":"Ho idee. Non so scrivere codice.","descrizione":"Imprenditore. Con l'AI porto un'idea fino a un prototipo che si può provare. Prima dell'AI c'era un food truck.","og_descrizione":"Con l'AI le porto fuori dal cassetto. Ecco come ci sono arrivato.","og_locale":"it_IT","sotto_nome":"Porto le idee fuori dal cassetto","storia":"La mia storia con l'AI","chi":"Imprenditore. Con l'AI porto un'idea fino a un prototipo che si può provare.","senza_js":"La storia animata si vede con JavaScript acceso.","guarda":"Guarda la storia","nati":"I miei progetti","e_":"e","nuova_scheda":"si apre in una scheda nuova","tappe":"Le tappe","indietro":"Passo indietro","avanti":"Passo avanti","pausa":"Pausa","riprendi":"Riprendi","ricomincia":"Ricomincia","ferma":"Ferma il movimento","riavvia":"Riavvia il movimento","tutto":"Tutto il racconto","fatto":"Fatto con l'AI","fatto_lungo":"Testi, disegni e pagina realizzati con l'AI, con la guida e il controllo di una persona.","info":"Info","chiudi":"Chiudi","fino_a":"a","mese_lungo":"dicembre","mese_breve":"dic.","pioggia":["AIGENERATED","IDEA","PROVA","MANO","RIPROVA","CARTA"],"alfabeto":"AIGENRTDPOVMSC01","email":"info@vedeasy.com\n\nCiao Giuseppe,\nho visto la tua storia con l'AI. La mia idea è questa:\n\n{idea}\n\nSecondo te può diventare qualcosa da provare?","contesto":"Dimmi cosa fa e per chi, in una frase.","idea_label":"La tua idea, in una frase","idea_segnaposto":"Cosa fa e per chi?","ancora":"ancora {n}","vuoto":"Il pesce è vuoto. Scrivi la tua idea.","mandamela":"Poi mandamela a","invia":"Incolla e invia a","copia_idea":"Copia messaggio","copiata":"Copiato","incolla":"Copiato. Incollalo in una nuova email e sposta l'indirizzo nel campo «A».","copia_idea_no":"Copia non riuscita. L'idea è selezionata: copiala e mandamela.","troppo_uno":"Il pesce è pieno: 1 carattere resta fuori, ma si copia.","troppo":"Il pesce è pieno: {n} caratteri restano fuori, ma si copiano.","rivedi":"Rivedi la storia","torna":"Torna alla storia","salta":"Salta","rivedi_spot":"Rivedi lo spot","cf":"C.F.:","piva":"P.IVA:","rea":"Registro Imprese di Milano · REA MI 2763418","via":"Via Aosta n°4, 20155 Milano","privacy":"Privacy"},
+var TX={"titolo":"Ho idee. Non so scrivere codice.","descrizione":"Imprenditore. Con l'AI porto un'idea fino a un prototipo che si può provare. Prima dell'AI c'era un food truck.","og_descrizione":"Con l'AI le porto fuori dal cassetto. Ecco come ci sono arrivato.","og_locale":"it_IT","sotto_nome":"Porto le idee fuori dal cassetto","storia":"La mia storia con l'AI","chi":"Imprenditore. Con l'AI porto un'idea fino a un prototipo che si può provare.","senza_js":"La storia animata si vede con JavaScript acceso.","guarda":"Guarda la storia","nati":"I miei progetti","e_":"e","nuova_scheda":"si apre in una scheda nuova","tappe":"Le tappe","indietro":"Passo indietro","avanti":"Passo avanti","pausa":"Pausa","riprendi":"Riprendi","ricomincia":"Ricomincia","ferma":"Ferma il movimento","riavvia":"Riavvia il movimento","tutto":"Tutto il racconto","fatto":"Fatto con l'AI","fatto_lungo":"Testi, disegni e pagina realizzati con l'AI, con la guida e il controllo di una persona.","info":"Info","chiudi":"Chiudi","fino_a":"a","mese_lungo":"dicembre","mese_breve":"dic.","pioggia":["AIGENERATED","IDEA","PROVA","MANO","RIPROVA","CARTA"],"alfabeto":"AIGENRTDPOVMSC01","cjk":false,"email":"info@vedeasy.com\n\nCiao Giuseppe,\nho visto la tua storia con l'AI. La mia idea è questa:\n\n{idea}\n\nSecondo te può diventare qualcosa da provare?","contesto":"Dimmi cosa fa e per chi, in una frase.","idea_label":"La tua idea, in una frase","idea_segnaposto":"Cosa fa e per chi?","ancora":"ancora {n}","vuoto":"Il pesce è vuoto. Scrivi la tua idea.","mandamela":"Poi mandamela a","invia":"Incolla e invia a","copia_idea":"Copia messaggio","copiata":"Copiato","incolla":"Copiato. Incollalo in una nuova email e sposta l'indirizzo nel campo «A».","copia_idea_no":"Copia non riuscita. L'idea è selezionata: copiala e mandamela.","troppo_uno":"Il pesce è pieno: 1 carattere resta fuori, ma si copia.","troppo":"Il pesce è pieno: {n} caratteri restano fuori, ma si copiano.","rivedi":"Rivedi la storia","torna":"Torna alla storia","salta":"Salta","rivedi_spot":"Rivedi lo spot","cf":"C.F.:","piva":"P.IVA:","rea":"Registro Imprese di Milano · REA MI 2763418","via":"Via Aosta n°4, 20155 Milano","privacy":"Privacy"},
 IDEE=[{"n":"Prima","a":"2015 > 2022","s":".","p":[["Nel 2015 fondo una rete di food truck.",["furgone"],0],["Nel 2020 metto il pranzo in un locker.",["locker"],200],["Nel 2022 vendo la startup.",["furgonevia"],300],["Ho idee, ma non so scrivere codice.",["graffe"],200]]},{"n":"Errore","a":"2023","s":":","p":[["Nel 2023 chiedo una mano all'AI.",["mano6"],300],["Eccola. Con sei dita.",["mano6r"],700],["Sbagliata. Ma un attimo fa non c'era.",["ditofine"],400]]},{"n":"Prove","a":"2023 > 2025","s":"-","p":[["Riprovo ogni giorno.",["mano5","giorni"],0],["Creo immagini, voci, musica.",["imm","onda","nota"],0],["Dalle prove nasce un metodo.",["metodo"],100]]},{"n":"Parola","a":"2025 > 2026","s":"=","p":[["Costruisco un prototipo parlando.",["fumetto","prova"],0],["Mi sento con i super poteri.",["potere"],600],["E ancora non so scrivere codice.",["graffe2"],0]]},{"n":"Metodo","a":"2026","s":"+","p":[["Porto il metodo in agenzie e aziende.",["tavolo"],500],["Le loro idee, ferme in un cassetto.",["cassetto"],500],["Diventano cose da provare.",["premi"],0]]},{"n":"Idea","a":"dicembre 2026","s":"*","p":[["L'AI può clonare una voce.",["voce","voce2"],0],["Come so che sei davvero tu?",["chi"],400],["La mia idea: una parola da grattare.",["tessera","tessera","umano"],300]]},{"n":"Domani","a":"adesso","s":"#","p":[["L'AI ha cambiato le regole del gioco.",["pedone","regina"],300],["Hai un'idea ferma in un cassetto?",["aperto","libero"],1500]]}];
+var CARA='"DM Mono","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",monospace';
 var W='AIGENERATED',$=function(i){return document.getElementById(i)},cv=$('c'),g=cv.getContext('2d'),t=$('t'),r=$('r'),pb=$('p');
 var calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,ferma=calmo,dentro=false;
 var GL=TX.alfabeto,PAROLE=TX.pioggia,CALMA=[.4,.4,.36,.28,.24,.22,.2],LIV=12,dpr,cw,ch,cols,rows,lum,car,gocce,atl,vie=[],mx=-1e4,my=-1e4,onde=[],lettere=[];
@@ -598,20 +608,30 @@ addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey||/^(INP
 var MAX=70,idea=$('idea'),eco=$('eco'),lett=[],cascate=[],scritto=[],guizzo=0,schema=null,colpi=[],partenze=[];
 function scatto(){var q=(performance.now()-guizzo)/700;return q>=0&&q<1&&area?Math.sin(q*Math.PI)*24/scala:0}
 function inVolo(){var o=performance.now();return cascate.length>0||partenze.length>0||colpi.length>0||o-guizzo<700||lett.some(function(e){return o-e.t<560})}
+/* un ideogramma è largo quasi il doppio di una lettera: nel pesce si contano le larghezze, non i segni */
+var IDEOGRAMMA=/[\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\ufe30-\ufe4f\uff00-\uff60]|[\ud840-\ud87f][\udc00-\udfff]/,CHIUDE=/^[，。、！？：；）」』》”’]$/;
+function largh(c){return IDEOGRAMMA.test(c)?1.75:1}
+function somma(s,da,a){var q=0;for(var j=da;j<a;j++)q+=largh(s[j]);return q}
 /* righe dentro il corpo del pesce, sotto l'occhio: posizioni in pixel rispetto al centro.
    Se lo spazio è poco (tastiera aperta) si usa tutto il corpo e poi anche un po' oltre: nessuna lettera si perde */
 function impagina(s,R){
+  /* per le lettere latine tutto resta come prima */
   var modi=[{su:.04,giu:.93,min:9},{su:-.2,giu:.98,min:8},{su:-.72,giu:.93,min:8},{su:0,giu:1e4,min:8,largo:2.4}],esce;
   /* ultima strada: righe larghe quanto serve per stare in altezza, centrate sul pesce */
-  if(area){var righe=Math.max(1,Math.floor((area.h-2)/9.3)),serve=Math.ceil(s.length/righe*1.35)*4.8;modi[3].largo=Math.min(area.w*.86,Math.max(R*2.4,serve))/R}
+  if(area){var righe=Math.max(1,Math.floor((area.h-2)/9.3)),serve=Math.ceil(somma(s,0,s.length)/righe*1.35)*4.8;modi[3].largo=Math.min(area.w*.86,Math.max(R*2.4,serve))/R}
   for(var m=0;m<modi.length;m++){var M=modi[m];
     for(var fs=Math.max(M.min,Math.min(21,R*.15));fs>=M.min;fs--){
       var p=[],da=0,riga=0,w=fs*.6,alt=fs*1.16;
       while(da<s.length){
         var y=R*M.su+alt*(riga+.55),orlo=Math.max(Math.abs(y-fs*.45),Math.abs(y+fs*.45));if(y+fs*.45>R*M.giu)break;
-        var largo=M.largo?R*M.largo:2*Math.sqrt(Math.max(0,R*R-orlo*orlo))*.94,max=Math.max(4,Math.floor(largo/w)),a=Math.min(s.length,da+max);
-        if(a<s.length){var sp=s.lastIndexOf(' ',a);if(sp>da)a=sp}
-        var n=a-da;for(var j=da;j<a;j++)p[j]=[(j-da-(n-1)/2)*w,y];
+        var largo=M.largo?R*M.largo:2*Math.sqrt(Math.max(0,R*R-orlo*orlo))*.94,max=Math.max(4,Math.floor(largo/w)),a=da,n=0;
+        while(a<s.length&&n+largh(s[a])<=max){n+=largh(s[a]);a++}
+        if(a<s.length){
+          /* le parole latine vanno a capo sullo spazio; tra ideogrammi si va a capo dove si è, ma una riga non comincia con la punteggiatura */
+          if(largh(s[a])>1||largh(s[a-1])>1){while(a>da+1&&CHIUDE.test(s[a]))a--}
+          else{var sp=s.lastIndexOf(' ',a);if(sp>da)a=sp}
+        }
+        n=somma(s,da,a);var x=-n/2*w;for(var j=da;j<a;j++){var l=largh(s[j]);p[j]=[x+l*w/2,y];x+=l*w}
         da=a;if(s[da]===' '){p[da]=[(n+1)/2*w,y];da++}riga++
       }
       if(M.largo)p.forEach(function(k){k[1]-=riga*alt/2});
@@ -678,11 +698,11 @@ function raccogli(){var o=performance.now(),v=lett.filter(function(e){return e.c
 /* le parole si disegnano sopra il pesce e si muovono con lui */
 function parole(){
   var i,e,o=performance.now();
-  if(cascate.length){g.textAlign='center';g.textBaseline='middle';g.font='500 '+(13*dpr)+'px "DM Mono",monospace';
+  if(cascate.length){g.textAlign='center';g.textBaseline='middle';g.font='500 '+(13*dpr)+'px '+CARA;
     for(i=cascate.length-1;i>=0;i--){e=cascate[i];e.v+=.9;e.y+=e.v;e.l*=.9;if(e.l<.08){cascate.splice(i,1);continue}g.fillStyle='rgba(255,122,94,'+e.l.toFixed(2)+')';g.fillText(e.c,e.x*dpr,e.y*dpr)}}
   if(!lett.length||forma!=='libero'||!area||!schema){partenze=[];return}
   var cx=pcx,cy=pcy;
-  g.textAlign='center';g.textBaseline='middle';g.font='500 '+(schema.fs*dpr)+'px "DM Mono",monospace';g.lineJoin='round';g.lineWidth=4.5*dpr;g.strokeStyle='rgba(5,8,7,.9)';
+  g.textAlign='center';g.textBaseline='middle';g.font='500 '+(schema.fs*dpr)+'px '+CARA;g.lineJoin='round';g.lineWidth=4.5*dpr;g.strokeStyle='rgba(5,8,7,.9)';
   var su=[];
   for(i=0;i<lett.length;i++){e=lett[i];var q=schema.p[i];if(!q){e.px=undefined;continue}
     if(e.x===null||ferma){e.x=q[0];e.y=q[1]}else{e.x+=(q[0]-e.x)*.35;e.y+=(q[1]-e.y)*.35}
@@ -726,9 +746,13 @@ function prendi(){
     if(document.activeElement===idea&&matchMedia('(pointer:coarse)').matches)$('prendi').focus({preventScroll:true})
   },function(){scritta($('prendi'),TX.copia_idea,TX.copia_idea);idea.focus({preventScroll:true});idea.setSelectionRange(0,idea.value.length);dico(TX.copia_idea_no,TX.copia_idea_no)})
 }
-idea.addEventListener('input',function(){scritta($('prendi'),TX.copia_idea,TX.copia_idea);scrivo()});
+function digita(){scritta($('prendi'),TX.copia_idea,TX.copia_idea);scrivo()}
+/* in cinese, mentre si compone con il pinyin, le lettere latine non entrano nel pesce: si aspetta l'ideogramma */
+idea.addEventListener('input',function(e){if(!(TX.cjk&&e.isComposing))digita()});
+idea.addEventListener('compositionstart',function(){if(TX.cjk)$('scrivi').classList.add('compone')});
+idea.addEventListener('compositionend',function(){if(TX.cjk){$('scrivi').classList.remove('compone');digita()}});
 idea.addEventListener('scroll',function(){eco.scrollTop=idea.scrollTop});
-idea.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(!e.repeat)prendi()}});
+idea.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();if(!e.repeat)prendi()}});
 $('prendi').onclick=prendi;
 /* col mouse sul bottone il pesce si abbassa e restano accese le parole: è quello che si sta per copiare */
 $('prendi').addEventListener('pointerenter',function(e){sopra=e.pointerType==='mouse'});$('prendi').addEventListener('pointerleave',function(){sopra=false});
@@ -742,9 +766,9 @@ if(window.ResizeObserver){var guarda=new ResizeObserver(sistema);guarda.observe(
 function tocco(f){cv.style.touchAction=f==='libero'&&!lett.length&&document.documentElement.scrollHeight<=innerHeight?'none':''}
 
 /* ---------- RIVEDI, LINGUA ---------- */
-var voluto=false,altra=document.querySelector('#lingue a:not([aria-current])'),altraBase=altra&&altra.getAttribute('href');
-/* l'altra lingua si apre allo stesso passo: le storie hanno gli stessi 35 passi */
-function lingua(c,q){if(altra)altra.href=altraBase+(ferma?(voluto?'?voluto':'?fermo'):auto?'?vivo':'')+'#'+c+'-'+q}
+var voluto=false,altre=[].slice.call(document.querySelectorAll('#lingue a:not([aria-current])')),altreBase=altre.map(function(a){return a.getAttribute('href')});
+/* le altre lingue si aprono allo stesso passo: le storie hanno gli stessi 35 passi */
+function lingua(c,q){altre.forEach(function(a,i){a.href=altreBase[i]+(ferma?(voluto?'?voluto':'?fermo'):auto?'?vivo':'')+'#'+c+'-'+q})}
 $('rivedi').onclick=function(){auto=!calmo&&!voluto;if(!calmo&&!voluto)sblocca();vai(0,0);pb.focus({preventScroll:true})};
 
 /* ---------- LA TASTIERA DEL TELEFONO ---------- */
@@ -798,10 +822,10 @@ D.lontani=function(){var q=innerWidth/scala/2;if(!stretto()){persona(20-q,0,.95)
 /* la stessa voce due volte: affiancate a computer, una sopra l'altra sul telefono */
 D.voci=function(){if(stretto()){D.voce2();return}[-56,56].forEach(function(k){T(k,0,1,function(){onda(0,64,.95,false)})});x(1);C(0,0,5.5+Math.sin(tempo*4))};
 /* parole enormi fatte di caratteri, a tutto schermo */
-D.scritta=function(){var W_=oc.width,H_=oc.height,n=scr.length,l=Math.max.apply(null,scr.map(function(s){return s.length})),ax=SS/cw,ay=SS/ch,w=innerWidth*(stretto()?.92:.86),h=innerHeight*(innerHeight<480?.68:.82),p=Math.min(w/(l*.62),h/(n*.86))*scz;
+D.scritta=function(){var W_=oc.width,H_=oc.height,c=TX.cjk,n=scr.length,l=Math.max.apply(null,scr.map(function(s){return s.length})),ax=SS/cw,ay=SS/ch,w=innerWidth*(stretto()?.92:.86),h=innerHeight*(innerHeight<480?.68:.82),p=Math.min(w/(l*(c?1.02:.62)),h/(n*(c?1.05:.86)))*scz;
   /* sul telefono, in piedi, le lettere si allungano per riempire lo schermo */
-  var su=stretto()?Math.min(2.3,innerHeight*.62/(p*n*.86)):1;og.setTransform(ax,0,0,ay*su,W_/2,H_/2);og.font='500 '+p+'px "DM Mono",monospace';og.textAlign='center';og.textBaseline='middle';og.lineJoin='round';og.lineWidth=p*(l>4?.085:.05);v(1);
-  scr.forEach(function(s,i){var y=(i-(n-1)/2)*p*.86+p*.03;og.fillText(s,0,y);og.strokeText(s,0,y)})};
+  var su=stretto()&&!c?Math.min(2.3,innerHeight*.62/(p*n*.86)):1;og.setTransform(ax,0,0,ay*su,W_/2,H_/2);og.font='500 '+p+'px '+CARA;og.textAlign='center';og.textBaseline='middle';og.lineJoin='round';og.lineWidth=p*(c?.02:l>4?.085:.05);v(1);
+  scr.forEach(function(s,i){var y=(i-(n-1)/2)*p*(c?1.02:.86)+p*.03;og.fillText(s,0,y);og.strokeText(s,0,y)})};
 function liscia(q){return q<=0?0:q>=1?1:q*q*(3-2*q)}
 /* quanto è grande un disegno, anche mentre si muove: sinistra, alto, destra, basso (in unità del disegno) */
 var ingombri={},pz=document.createElement('canvas'),pg=pz.getContext('2d',{willReadFrequently:true});pz.width=240;pz.height=160;
@@ -837,7 +861,7 @@ function inquadra(){
   if(s.piove&&s.t){var p=righe(),v0=fil.offsetTop;vie=[[fil.offsetLeft+p[0]-cw*2,v0-ch,fil.offsetLeft+p[1]+cw*2,v0+fil.offsetHeight+ch,.1]]}}
 /* stacco secco: il disegno nuovo c'è subito, senza volo */
 function stacca(f){forma=f;ritaglia();salda();om.fill(0);lR=0}
-function parola(s){fil.className='';fil.textContent='';if(!s.t)return;fil.className=(stretto()&&s.pt||s.p)+(s.muto?' muto':'');s.t.split(' ').forEach(function(p,i){if(i)fil.appendChild(document.createTextNode(' '));var b=document.createElement('b');b.textContent=p;b.style.animationDelay=i*110+'ms';fil.appendChild(b)})}
+function parola(s){fil.className='';fil.textContent='';if(!s.t)return;fil.className=(stretto()&&s.pt||s.p)+(s.muto?' muto':'');s.t.split(' ').forEach(function(p,i){if(i&&!TX.cjk)fil.appendChild(document.createTextNode(' '));var b=document.createElement('b');b.textContent=p;b.style.animationDelay=i*110+'ms';fil.appendChild(b)})}
 function scena(n){qn=n;qt=0;qp=0;var s=FILM[n];if(!s){titoliDiCoda();return}
   parola(s);  ndita=0;scr=s.s?s.s[stretto()?1:0]:null;qf=s.s?'scritta':Array.isArray(s.f)?s.f[0][1]:s.f||null;inquadra();
   if(s.volo&&qf){mostra(qf);cadono=[]}else stacca(qf)}
@@ -857,8 +881,8 @@ $('sosta').onclick=function(){sosta=!sosta;this.textContent=sosta?TX.riprendi:TX
 addEventListener('pointerdown',function(e){giu=girando&&e.button===0&&!e.target.closest('#regia,footer')?[e.clientX,e.clientY]:null},{passive:true});
 addEventListener('pointerup',function(e){if(giu&&girando&&Math.abs(e.clientX-giu[0])+Math.abs(e.clientY-giu[1])<14)$('sosta').onclick();giu=null},{passive:true});
 $('salta').textContent=TX.salta;
-/* anche durante lo spot si passa all'altra lingua: riparte dall'inizio, nell'altra lingua */
-if(altra){var al=altra.cloneNode(true);al.setAttribute('href',altraBase);$('regia').insertBefore(al,$('sosta'))}
+/* anche durante lo spot si passa a un'altra lingua: riparte dall'inizio, in quella lingua */
+altre.forEach(function(a,i){var al=a.cloneNode(true);al.setAttribute('href',altreBase[i]);$('regia').insertBefore(al,$('sosta'))});
 $('salta').onclick=function(){titoliDiCoda();$('domanda').focus({preventScroll:true})};
 /* il tocco che ferma lo spot non deve anche premere il comando che gli compare sotto */
 addEventListener('click',function(e){if(girando&&e.detail>0&&performance.now()-vista<350&&e.target.closest('#regia,footer')){e.preventDefault();e.stopPropagation()}},true);
