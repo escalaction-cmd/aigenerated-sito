@@ -253,6 +253,18 @@ html:lang(zh-Hans) #film{letter-spacing:0;line-height:1.24;text-shadow:none;filt
 .film:has(.nudi):not(.ferma) footer:not(:focus-within),.film #regia.nudi:not(:has(:focus-visible))>*{pointer-events:none}
 .film.ferma footer,.film.ferma #regia>*,.film #regia:has(:focus-visible)>*{opacity:1;pointer-events:auto!important}
 .film #regia.nudi{pointer-events:none}
+/* il suono: la riga che invita (solo nei primi secondi) e la dichiarazione mentre parlano le voci */
+#suono{pointer-events:auto;position:fixed;z-index:4;top:calc(14px + env(safe-area-inset-top));right:18px;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;color:#d7ffe4;background:rgba(5,8,7,.72);border:0;font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;animation:appare .25s both}
+#suono.attesa{opacity:.55}
+@keyframes appare{from{opacity:0}}
+#aivoci{position:fixed;z-index:3;top:calc(18px + env(safe-area-inset-top));left:0;right:0;margin:0;padding:0 12px;text-align:center;color:#d7ffe4;font-size:14px;pointer-events:none;text-shadow:0 0 6px #050807,0 0 14px #050807}
+#aivoci b{display:block;font-weight:500;font-size:18px;color:#fff;margin-bottom:2px}
+#suono[hidden],#aivoci[hidden]{display:none}
+.ferma #aivoci{visibility:hidden}
+/* con la tastiera i comandi si vedono anche mentre le voci parlano: la dichiarazione scende sotto di loro */
+body:has(#regia :focus-visible) #suono{visibility:hidden}
+body:has(#regia :focus-visible) #aivoci{top:calc(124px + env(safe-area-inset-top))}
+#regia{flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 36px)}
 .nudi>*{border:0!important;background:rgba(5,8,7,.72)!important;text-decoration:underline!important;text-underline-offset:4px}
 </style>
 </head>
@@ -270,7 +282,11 @@ html:lang(zh-Hans) #film{letter-spacing:0;line-height:1.24;text-shadow:none;filt
 <button id="entra" type="button">Guarda la storia</button>
 </div>
 <p id="film" aria-hidden="true" hidden></p>
-<p id="regia" hidden><button id="sosta" type="button"></button><button id="salta" type="button"></button></p>
+<button id="suono" type="button" hidden></button>
+<p id="aivoci" hidden></p>
+<audio id="traccia" preload="none" src="suono/spot-it.m4a"></audio>
+<p class="sr" id="copione"></p>
+<p id="regia" hidden><button id="audio" type="button"></button><button id="sosta" type="button"></button><button id="salta" type="button"></button></p>
 <p id="frase" hidden aria-hidden="true"><span><span id="r"></span><i></i></span></p>
 <h2 class="sr" id="domanda" tabindex="-1" hidden></h2>
 <div id="scrivi" role="group" aria-labelledby="domanda" hidden>
@@ -301,7 +317,7 @@ html:lang(zh-Hans) #film{letter-spacing:0;line-height:1.24;text-shadow:none;filt
 <a href="mailto:info@vedeasy.com">info@vedeasy.com</a>
 </address>
 <p class="nati">I miei progetti: <a href="https://vedeasy.com" target="_blank" rel="noopener">Vedeasy</a> e <a href="https://www.grattaparola.com" target="_blank" rel="noopener">Grattaparola</a></p>
-<p class="fatto">Testi, disegni e pagina realizzati con l&#x27;AI, con la guida e il controllo di una persona. <button id="f" type="button">Ferma il movimento</button></p>
+<p class="fatto">Testi, disegni, musica, suoni, voci e pagina realizzati con l&#x27;AI, con la guida e il controllo di una persona. <button id="f" type="button">Ferma il movimento</button></p>
 </div>
 </footer>
 <script>
@@ -310,7 +326,7 @@ html:lang(zh-Hans) #film{letter-spacing:0;line-height:1.24;text-shadow:none;filt
    IDEE: n = una parola, a = anno, s = segno della scia, p = passi [frase, disegno o più disegni in fila, attesa in più].
    Protagonista: Giuseppe, in prima persona. Un passo solo se l'immagine cambia; circa due secondi l'uno; frasi fino a 38 caratteri.
    Regola: c'è un solo oggetto rosso ed è l'idea. Nasce punto, esce storta come sesto dito, finisce pesce. */
-var TX={"titolo":"Ho idee. Non so scrivere codice.","descrizione":"Imprenditore. Con l'AI porto un'idea fino a un prototipo che si può provare. Prima dell'AI c'era un food truck.","og_descrizione":"Con l'AI le porto fuori dal cassetto. Ecco come ci sono arrivato.","og_locale":"it_IT","sotto_nome":"Porto le idee fuori dal cassetto","storia":"La mia storia con l'AI","chi":"Imprenditore. Con l'AI porto un'idea fino a un prototipo che si può provare.","senza_js":"La storia animata si vede con JavaScript acceso.","guarda":"Guarda la storia","nati":"I miei progetti","e_":"e","nuova_scheda":"si apre in una scheda nuova","tappe":"Le tappe","indietro":"Passo indietro","avanti":"Passo avanti","pausa":"Pausa","riprendi":"Riprendi","ricomincia":"Ricomincia","ferma":"Ferma il movimento","riavvia":"Riavvia il movimento","tutto":"Tutto il racconto","fatto":"Fatto con l'AI","fatto_lungo":"Testi, disegni e pagina realizzati con l'AI, con la guida e il controllo di una persona.","info":"Info","chiudi":"Chiudi","fino_a":"a","mese_lungo":"dicembre","mese_breve":"dic.","pioggia":["AIGENERATED","IDEA","PROVA","MANO","RIPROVA","CARTA"],"alfabeto":"AIGENRTDPOVMSC01","cjk":false,"email":"info@vedeasy.com\n\nCiao Giuseppe,\nho visto la tua storia con l'AI. La mia idea è questa:\n\n{idea}\n\nSecondo te può diventare qualcosa da provare?","contesto":"Dimmi cosa fa e per chi, in una frase.","idea_label":"La tua idea, in una frase","idea_segnaposto":"Cosa fa e per chi?","ancora":"ancora {n}","vuoto":"Il pesce è vuoto. Scrivi la tua idea.","mandamela":"Poi mandamela a","invia":"Incolla e invia a","copia_idea":"Copia messaggio","copiata":"Copiato","incolla":"Copiato. Incollalo in una nuova email e sposta l'indirizzo nel campo «A».","copia_idea_no":"Copia non riuscita. L'idea è selezionata: copiala e mandamela.","troppo_uno":"Il pesce è pieno: 1 carattere resta fuori, ma si copia.","troppo":"Il pesce è pieno: {n} caratteri restano fuori, ma si copiano.","rivedi":"Rivedi la storia","torna":"Torna alla storia","salta":"Salta","rivedi_spot":"Rivedi lo spot","cf":"C.F.:","piva":"P.IVA:","rea":"Registro Imprese di Milano · REA MI 2763418","via":"Via Aosta n°4, 20155 Milano","privacy":"Privacy"},
+var TX={"titolo":"Ho idee. Non so scrivere codice.","descrizione":"Imprenditore. Con l'AI porto un'idea fino a un prototipo che si può provare. Prima dell'AI c'era un food truck.","og_descrizione":"Con l'AI le porto fuori dal cassetto. Ecco come ci sono arrivato.","og_locale":"it_IT","sotto_nome":"Porto le idee fuori dal cassetto","storia":"La mia storia con l'AI","chi":"Imprenditore. Con l'AI porto un'idea fino a un prototipo che si può provare.","senza_js":"La storia animata si vede con JavaScript acceso.","guarda":"Guarda la storia","nati":"I miei progetti","e_":"e","nuova_scheda":"si apre in una scheda nuova","tappe":"Le tappe","indietro":"Passo indietro","avanti":"Passo avanti","pausa":"Pausa","riprendi":"Riprendi","ricomincia":"Ricomincia","ferma":"Ferma il movimento","riavvia":"Riavvia il movimento","tutto":"Tutto il racconto","fatto":"Fatto con l'AI","fatto_lungo":"Testi, disegni, musica, suoni, voci e pagina realizzati con l'AI, con la guida e il controllo di una persona.","info":"Info","chiudi":"Chiudi","fino_a":"a","mese_lungo":"dicembre","mese_breve":"dic.","pioggia":["AIGENERATED","IDEA","PROVA","MANO","RIPROVA","CARTA"],"alfabeto":"AIGENRTDPOVMSC01","cjk":false,"email":"info@vedeasy.com\n\nCiao Giuseppe,\nho visto la tua storia con l'AI. La mia idea è questa:\n\n{idea}\n\nSecondo te può diventare qualcosa da provare?","contesto":"Dimmi cosa fa e per chi, in una frase.","idea_label":"La tua idea, in una frase","idea_segnaposto":"Cosa fa e per chi?","ancora":"ancora {n}","vuoto":"Il pesce è vuoto. Scrivi la tua idea.","mandamela":"Poi mandamela a","invia":"Incolla e invia a","copia_idea":"Copia messaggio","copiata":"Copiato","incolla":"Copiato. Incollalo in una nuova email e sposta l'indirizzo nel campo «A».","copia_idea_no":"Copia non riuscita. L'idea è selezionata: copiala e mandamela.","troppo_uno":"Il pesce è pieno: 1 carattere resta fuori, ma si copia.","troppo":"Il pesce è pieno: {n} caratteri restano fuori, ma si copiano.","rivedi":"Rivedi la storia","torna":"Torna alla storia","salta":"Salta","suono_accendi":"Accendi il suono","suono_togli":"Togli il suono","suono_rimetti":"Rimetti il suono","suono_acceso":"Suono acceso","voci_ai":"Due voci fatte con l'AI","voce_1":"«Sono io.»","voce_2":"«No. Sono io.»","rivedi_spot":"Rivedi lo spot","cf":"C.F.:","piva":"P.IVA:","rea":"Registro Imprese di Milano · REA MI 2763418","via":"Via Aosta n°4, 20155 Milano","privacy":"Privacy"},
 IDEE=[{"n":"Prima","a":"2015 > 2022","s":".","p":[["Nel 2015 fondo una rete di food truck.",["furgone"],0],["Nel 2020 metto il pranzo in un locker.",["locker"],200],["Nel 2022 vendo la startup.",["furgonevia"],300],["Ho idee, ma non so scrivere codice.",["graffe"],200]]},{"n":"Errore","a":"2023","s":":","p":[["Nel 2023 chiedo una mano all'AI.",["mano6"],300],["Eccola. Con sei dita.",["mano6r"],700],["Sbagliata. Ma un attimo fa non c'era.",["ditofine"],400]]},{"n":"Prove","a":"2023 > 2025","s":"-","p":[["Riprovo ogni giorno.",["mano5","giorni"],0],["Creo immagini, voci, musica.",["imm","onda","nota"],0],["Dalle prove nasce un metodo.",["metodo"],100]]},{"n":"Parola","a":"2025 > 2026","s":"=","p":[["Costruisco un prototipo parlando.",["fumetto","prova"],0],["Mi sento con i super poteri.",["potere"],600],["E ancora non so scrivere codice.",["graffe2"],0]]},{"n":"Metodo","a":"2026","s":"+","p":[["Porto il metodo in agenzie e aziende.",["tavolo"],500],["Le loro idee, ferme in un cassetto.",["cassetto"],500],["Diventano cose da provare.",["premi"],0]]},{"n":"Idea","a":"dicembre 2026","s":"*","p":[["L'AI può clonare una voce.",["voce","voce2"],0],["Come so che sei davvero tu?",["chi"],400],["La mia idea: una parola da grattare.",["tessera","tessera","umano"],300]]},{"n":"Domani","a":"adesso","s":"#","p":[["L'AI ha cambiato le regole del gioco.",["pedone","regina"],300],["Hai un'idea ferma in un cassetto?",["aperto","libero"],1500]]}];
 var CARA='"DM Mono","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",monospace';
 var W='AIGENERATED',$=function(i){return document.getElementById(i)},cv=$('c'),g=cv.getContext('2d'),t=$('t'),r=$('r'),pb=$('p');
@@ -821,6 +837,14 @@ D.parentesi=function(){v(.9);graffa()};
 D.lontani=function(){var q=innerWidth/scala/2;if(!stretto()){persona(20-q,0,.95);persona(q-20,0,.95);return}
   /* in piedi: una sopra e una sotto le parole, grandi quanto lo spazio che resta */
   var a=fil.offsetHeight/2/scala+5,b=(innerHeight/2-tetto)/scala-5,k=Math.min(1,(b-a)/67),y=(a+b)/2;T(17-q,-y,k,function(){persona(0,2.7,.95)});T(q-17,y,k,function(){persona(0,2.7,.95)})};
+/* il locker si colora quando si chiude lo sportello, la tessera si scopre a ogni grattata: stessi secondi del suono */
+var casella=D.locker,carta=D.tessera;
+D.locker=function(){casella();if(girando&&forma==='locker'&&qt<1.2){v(.85);R(1.9,-19.1,17.2,17.2,1.5);buca(function(){R(13.5,-13.5,3,6,1)})}};
+D.tessera=function(){carta();if(!girando||forma!=='tessera')return;
+  var n=(qt>=.5)+(qt>=.9)+(qt>=1.3),k=(n-3)*10,s=Math.max(0,(qt-1.9)/.35);
+  v(.95);R(-22,-12,44,22,2);
+  if(n){x(1);P([[-22,-12],[10+k,-12],[4+k,-4],[9+k,1],[3+k,10],[-22,10]])}
+  if(s<1){v(1-.5*s);[[-20,13],[-12,17],[-7,13],[0,18],[4,13],[10,16]].slice(0,n*2).forEach(function(b){R(b[0]-30*s,b[1],4,4,1)})}};
 /* la stessa voce due volte: affiancate a computer, una sopra l'altra sul telefono */
 D.voci=function(){if(stretto()){D.voce2();return}[-56,56].forEach(function(k){T(k,0,1,function(){onda(0,64,.95,false)})});x(1);C(0,0,5.5+Math.sin(tempo*4))};
 /* parole enormi fatte di caratteri, a tutto schermo */
@@ -867,25 +891,28 @@ function parola(s){fil.className='';fil.textContent='';if(!s.t)return;fil.classN
 function scena(n){qn=n;qt=0;qp=0;var s=FILM[n];if(!s){titoliDiCoda();return}
   parola(s);  ndita=0;scr=s.s?s.s[stretto()?1:0]:null;qf=s.s?'scritta':Array.isArray(s.f)?s.f[0][1]:s.f||null;inquadra();
   if(s.volo&&qf){mostra(qf);cadono=[]}else stacca(qf)}
-function motore(dt){if(sosta)return;var s=FILM[qn],i;qt+=dt;
+function motore(dt){if(sosta)return;var s=FILM[qn],i;
+  /* a suono acceso l'orologio è la traccia: il film la segue, e se lei aspetta aspetta anche lui */
+  if(suono&&!daCapo&&!au.paused)dt=Math.max(0,au.currentTime-secondi());
+  qt+=dt;
   if(qt>=s.d){var r=qt-s.d;scena(qn+1);if(!girando)return;qt=r;s=FILM[qn]}
   if(s.conta)ndita=Math.min(5,1+Math.floor(qt/s.conta));
   if(Array.isArray(s.f)){for(i=s.f.length-1;i>0&&qt<s.f[i][0];)i--;if(i!==qp){qp=i;inquadra();stacca(s.f[i][1])}}
-  inquadra();if(!voli.length||s.d)ritaglia();if(s.conta){cl.set(tl);cr.set(tr_)}}
+  inquadra();if(!voli.length||s.d)ritaglia();if(s.conta){cl.set(tl);cr.set(tr_)}guida()}
 function ciak(){clearTimeout(orol);clearTimeout(seq);clearInterval(timer);spegni();document.body.classList.remove('fine');
   ['apre','nome','motto','lingue','frase','nav','scrivi','nati','dopo','domanda'].forEach(function(k){$(k).hidden=true});$('titolo').textContent='';
-  document.body.classList.add('film');girando=true;dentro=true;auto=false;ci=-1;era_=false;sosta=false;$('sosta').textContent=TX.pausa;lum.fill(0);fil.hidden=false;$('regia').hidden=false;barra();scena(0)}
+  document.body.classList.add('film');girando=true;dentro=true;auto=false;ci=-1;era_=false;sosta=false;$('sosta').textContent=TX.pausa;lum.fill(0);fil.hidden=false;$('regia').hidden=false;barra();copione();scritte();scena(0);guida()}
 /* il finale è quello del sito: il cassetto si apre, il pesce esce, si scrive l'idea */
-function titoliDiCoda(){girando=false;fil.hidden=$('regia').hidden=true;document.body.classList.remove('film','ferma');dentro=false;auto=true;stacca(null);vai(IDEE.length-1,IDEE[IDEE.length-1].p.length-1)}
+function titoliDiCoda(){girando=false;fil.hidden=$('regia').hidden=$('suono').hidden=$('aivoci').hidden=true;$('copione').textContent='';document.body.classList.remove('film','ferma');dentro=false;auto=true;stacca(null);vai(IDEE.length-1,IDEE[IDEE.length-1].p.length-1)}
 var vista=0,giu=null;$('regia').className='nudi';
-$('sosta').onclick=function(){sosta=!sosta;this.textContent=sosta?TX.riprendi:TX.pausa;document.body.classList.toggle('ferma',sosta);if(sosta)vista=performance.now()};
+$('sosta').onclick=function(e){if(e&&e.detail>0)this.blur();sosta=!sosta;this.textContent=sosta?TX.riprendi:TX.pausa;document.body.classList.toggle('ferma',sosta);if(sosta){vista=performance.now();invita=false;$('suono').hidden=true}if(suono){if(sosta)au.pause();else suona()}};
 /* un tocco o un clic sullo schermo ferma lo spot, un altro lo fa ripartire */
-addEventListener('pointerdown',function(e){giu=girando&&e.button===0&&!e.target.closest('#regia,footer')?[e.clientX,e.clientY]:null},{passive:true});
+addEventListener('pointerdown',function(e){giu=girando&&e.button===0&&!e.target.closest('#regia,#suono,footer')?[e.clientX,e.clientY]:null},{passive:true});
 addEventListener('pointerup',function(e){if(giu&&girando&&Math.abs(e.clientX-giu[0])+Math.abs(e.clientY-giu[1])<14)$('sosta').onclick();giu=null},{passive:true});
 $('salta').textContent=TX.salta;
 /* anche durante lo spot si passa a un'altra lingua: riparte dall'inizio, in quella lingua */
 altre.forEach(function(a,i){var al=a.cloneNode(true);al.setAttribute('href',altreBase[i]);$('regia').insertBefore(al,$('sosta'))});
-$('salta').onclick=function(){titoliDiCoda();$('domanda').focus({preventScroll:true})};
+$('salta').onclick=function(){titoliDiCoda();au.pause();$('domanda').focus({preventScroll:true})};
 /* il tocco che ferma lo spot non deve anche premere il comando che gli compare sotto */
 addEventListener('click',function(e){if(girando&&e.detail>0&&performance.now()-vista<350&&e.target.closest('#regia,footer')){e.preventDefault();e.stopPropagation()}},true);
 addEventListener('keydown',function(e){if(girando&&e.key==='Escape')$('salta').click();if(girando&&e.key===' '&&e.target===document.body){e.preventDefault();$('sosta').click()}});
@@ -907,9 +934,29 @@ disegna=function(){
     x=i*aw;y=j*ah;g.clearRect(x,y,aw,ah);if(u>=0)g.drawImage(atl,car[k]*aw,(u>>8)*ah,aw,ah,x,y,aw,ah)}};
 /* chi ha fermato il movimento rivede la storia a quadri fermi, non il film */
 var ripeti=$('rivedi').onclick,fermo=$('f').onclick;
-$('rivedi').onclick=function(){if(calmo||ferma)ripeti();else ciak()};
+$('rivedi').onclick=function(){if(calmo||ferma){ripeti();return}if(suono){au.currentTime=0;suona()}else invita=true;ciak()};
 $('rivedi').textContent=TX.rivedi_spot;
-$('f').onclick=function(){if(girando)titoliDiCoda();fermo()};
+$('f').onclick=function(){if(girando)titoliDiCoda();au.pause();fermo()};
+/* ---------- IL SUONO (1 gennaio 2027): una traccia per lingua, spenta finché chi guarda non la accende. Il finale è muto e non si salva nessuna preferenza ---------- */
+var au=$('traccia'),suono=false,mai=true,invita=true,daCapo=false,punta=false,scade=0;
+function secondi(){var t=qt,i;for(i=0;i<qn&&i<FILM.length;i++)t+=FILM[i].d;return t}
+function scritte(){$('audio').textContent=suono?TX.suono_togli:mai?TX.suono_accendi:TX.suono_rimetti;$('suono').textContent=TX.suono_accendi}
+/* la riga che invita sta solo nei primi secondi; la scritta sulle voci solo mentre parlano */
+function guida(){var t=secondi(),b=$('suono');b.hidden=!(invita&&girando&&t<6.8&&(t>=.4)||invita&&document.activeElement===b);$('aivoci').hidden=!(suono&&girando&&t>=37.7&&t<40.1);var p=t<38.45?TX.voce_1:TX.voce_1+' '+TX.voce_2,e=$('aivoci').firstChild;if(e.textContent!==p)e.textContent=p}
+function zitto(){suono=false;daCapo=false;clearTimeout(scade);au.pause();$('aivoci').hidden=true;$('suono').classList.remove('attesa');scritte()}
+function suona(){var p=au.play();if(p)p.catch(function(e){if(e.name!=='AbortError')zitto()})}
+/* capo: si riparte da capo, perché i cinque tocchi e il sesto dito aprono il racconto */
+function accendi(capo){suono=true;daCapo=capo;punta=!capo;au.currentTime=capo?0:secondi();suona();clearTimeout(scade);scade=setTimeout(function(){if(au.readyState<3){invita=false;$('suono').hidden=true;zitto()}},capo?4000:8000);scritte()}
+au.onplaying=function(){clearTimeout(scade);if(!suono)return;if(daCapo){daCapo=false;invita=false;$('suono').hidden=true;$('suono').classList.remove('attesa');if(girando)ciak()}else if(punta&&girando&&Math.abs(au.currentTime-secondi())>.3)au.currentTime=secondi();punta=false;if(mai){mai=false;$('voce').textContent=TX.suono_acceso}scritte()};
+/* telefonata, cuffie staccate: il suono si ferma da solo, e con lui il film */
+au.onpause=function(){if(suono&&girando&&!sosta&&!au.ended)$('sosta').onclick()};
+au.onerror=function(){invita=false;$('suono').hidden=true;zitto()};
+addEventListener('visibilitychange',function(){if(document.hidden&&girando&&suono&&!sosta)$('sosta').onclick()});
+$('suono').onclick=function(){this.classList.add('attesa');accendi(true)};
+$('audio').onclick=function(e){if(e&&e.detail>0)this.blur();if(suono){zitto();return}invita=false;$('suono').hidden=true;if(sosta)$('sosta').onclick();accendi(false)};
+/* le parole dello spot per chi usa un lettore di schermo: a video sono in un livello che i lettori saltano */
+function copione(){var q=0,detto=false,r=[];FILM.forEach(function(s){if(!detto&&q>37.6){detto=true;r.push(TX.voce_1+' '+TX.voce_2+' '+TX.voci_ai+(TX.cjk?'。':'.'))}var x=s.muto?'':s.t?(TX.cjk?s.t.replace(/ /g,''):s.t):s.s?s.s[0].join(' '):'';if(x)r.push(x);q+=s.d});$('copione').textContent=r.join(' ')}
+$('aivoci').innerHTML='<b></b><span></span>';$('aivoci').lastChild.textContent=TX.voci_ai;
 if(!calmo&&!location.hash)document.body.classList.add('film');
 })();
 </script>
